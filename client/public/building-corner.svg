@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#2c7ec4" />
+      <stop offset="55%" stop-color="#6cb6e8" />
+      <stop offset="100%" stop-color="#b8e0f8" />
+    </linearGradient>
+    <linearGradient id="faceLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#144b7a" />
+      <stop offset="45%" stop-color="#1d669c" />
+      <stop offset="100%" stop-color="#0d3558" />
+    </linearGradient>
+    <linearGradient id="faceRight" x1="0%" y1="0%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#4893c8" />
+      <stop offset="50%" stop-color="#76bae8" />
+      <stop offset="100%" stop-color="#2e74aa" />
+    </linearGradient>
+    <linearGradient id="glassGlareL" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#8bd0f5" stop-opacity="0.32" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#144b7a" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="glassGlareR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="55%" stop-color="#b9e6fa" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#2e74aa" stop-opacity="0.04" />
+    </linearGradient>
+    <clipPath id="leftClip">
+      <polygon points="315,75 0,395 0,720 315,720" />
+    </clipPath>
+    <clipPath id="rightClip">
+      <polygon points="315,75 600,455 600,720 315,720" />
+    </clipPath>
+  </defs>
+
+  <rect width="600" height="720" fill="url(#sky)" />
+
+  <!-- Left facade -->
+  <g clip-path="url(#leftClip)">
+    <polygon points="315,75 0,395 0,720 315,720" fill="url(#faceLeft)" />
+    <polygon points="315,180 60,440 60,640 315,520" fill="url(#glassGlareL)" />
+    <!-- Horizontal floor perspective lines -->
+    <g stroke="#08243d" stroke-width="2.2" opacity="0.65">
+      <line x1="315" y1="75" x2="-40" y2="436" />
+      <line x1="315" y1="125" x2="-40" y2="476" />
+      <line x1="315" y1="178" x2="-40" y2="518" />
+      <line x1="315" y1="234" x2="-40" y2="562" />
+      <line x1="315" y1="294" x2="-40" y2="608" />
+      <line x1="315" y1="358" x2="-40" y2="656" />
+      <line x1="315" y1="426" x2="-40" y2="706" />
+      <line x1="315" y1="498" x2="-40" y2="758" />
+      <line x1="315" y1="575" x2="-40" y2="812" />
+      <line x1="315" y1="658" x2="-40" y2="868" />
+    </g>
+    <!-- Vertical mullions -->
+    <g stroke="#0a2d4c" stroke-width="2" opacity="0.72">
+      <line x1="278" y1="100" x2="278" y2="720" />
+      <line x1="240" y1="130" x2="240" y2="720" />
+      <line x1="200" y1="165" x2="200" y2="720" />
+      <line x1="158" y1="205" x2="158" y2="720" />
+      <line x1="112" y1="250" x2="112" y2="720" />
+      <line x1="62" y1="300" x2="62" y2="720" />
+      <line x1="10" y1="355" x2="10" y2="720" />
+    </g>
+    <!-- Subtle sunlit vertical edge highlights -->
+    <g stroke="#7bc3ee" stroke-width="1" opacity="0.32">
+      <line x1="279.5" y1="100" x2="279.5" y2="720" />
+      <line x1="241.5" y1="130" x2="241.5" y2="720" />
+      <line x1="201.5" y1="165" x2="201.5" y2="720" />
+      <line x1="159.5" y1="205" x2="159.5" y2="720" />
+    </g>
+  </g>
+
+  <!-- Right facade -->
+  <g clip-path="url(#rightClip)">
+    <polygon points="315,75 600,455 600,720 315,720" fill="url(#faceRight)" />
+    <polygon points="315,120 560,445 560,670 315,490" fill="url(#glassGlareR)" />
+    <!-- Horizontal floor perspective lines -->
+    <g stroke="#1b4d78" stroke-width="2" opacity="0.55">
+      <line x1="315" y1="75" x2="640" y2="508" />
+      <line x1="315" y1="125" x2="640" y2="548" />
+      <line x1="315" y1="178" x2="640" y2="590" />
+      <line x1="315" y1="234" x2="640" y2="634" />
+      <line x1="315" y1="294" x2="640" y2="680" />
+      <line x1="315" y1="358" x2="640" y2="728" />
+      <line x1="315" y1="426" x2="640" y2="778" />
+      <line x1="315" y1="498" x2="640" y2="830" />
+      <line x1="315" y1="575" x2="640" y2="884" />
+      <line x1="315" y1="658" x2="640" y2="940" />
+    </g>
+    <!-- Vertical mullions -->
+    <g stroke="#1b4d78" stroke-width="1.8" opacity="0.6">
+      <line x1="348" y1="115" x2="348" y2="720" />
+      <line x1="383" y1="160" x2="383" y2="720" />
+      <line x1="420" y1="210" x2="420" y2="720" />
+      <line x1="460" y1="262" x2="460" y2="720" />
+      <line x1="504" y1="320" x2="504" y2="720" />
+      <line x1="552" y1="385" x2="552" y2="720" />
+    </g>
+    <!-- Crisp bright pane reflection edges -->
+    <g stroke="#dcf3ff" stroke-width="1.1" opacity="0.48">
+      <line x1="316" y1="76" x2="640" y2="509" />
+      <line x1="316" y1="179" x2="640" y2="591" />
+      <line x1="316" y1="295" x2="640" y2="681" />
+      <line x1="316" y1="427" x2="640" y2="779" />
+    </g>
+  </g>
+
+  <!-- Crisp central structural ridge -->
+  <line x1="315" y1="75" x2="315" y2="720" stroke="#0c3457" stroke-width="3.2" />
+  <line x1="316.5" y1="76" x2="316.5" y2="720" stroke="#bfe8ff" stroke-width="1.2" opacity="0.7" />
+</svg>

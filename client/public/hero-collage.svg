@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" fill="none">
+  <defs>
+    <linearGradient id="sheet" x1=".2" y1=".05" x2=".8" y2="1">
+      <stop stop-color="#063a55"/>
+      <stop offset=".3" stop-color="#08799a"/>
+      <stop offset=".68" stop-color="#16b5d0"/>
+      <stop offset="1" stop-color="#b8edf3"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".15" y1="0" x2=".9" y2="1">
+      <stop stop-color="#012f49"/>
+      <stop offset=".42" stop-color="#087c9d"/>
+      <stop offset=".75" stop-color="#27c7dc"/>
+      <stop offset="1" stop-color="#c7f5f8"/>
+    </linearGradient>
+    <linearGradient id="lower" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#d6f8fa" stop-opacity=".8"/>
+      <stop offset=".38" stop-color="#31c5d9" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#075574"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#eaffff" stop-opacity=".96"/>
+      <stop offset=".5" stop-color="#65e0ed" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#12a4c2" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".65" r=".58">
+      <stop stop-color="#a9f2f8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#a9f2f8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="150%" height="155%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/>
+      <feOffset dy="14" result="offset"/>
+      <feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="card-shadow" x="-20%" y="-25%" width="150%" height="165%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+      <feOffset dy="12" result="offset"/>
+      <feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="card-everra"><rect x="340" y="148" width="356" height="194" rx="25"/></clipPath>
+    <clipPath id="card-pacific"><rect x="720" y="108" width="390" height="216" rx="25"/></clipPath>
+    <clipPath id="card-ds"><rect x="310" y="386" width="352" height="190" rx="25"/></clipPath>
+    <clipPath id="card-wud"><rect x="686" y="368" width="372" height="194" rx="25"/></clipPath>
+    <clipPath id="card-profile"><rect x="430" y="610" width="438" height="148" rx="23"/></clipPath>
+  </defs>
+
+  <path d="M1200 0H1000C941 74 868 111 773 116C660 121 553 85 458 137C371 185 348 261 378 328C407 393 376 451 321 504C261 563 207 612 165 690C333 794 559 815 756 759C965 699 1115 556 1200 377V0Z" fill="url(#sheet)" filter="url(#soft-shadow)"/>
+  <path d="M1200 0H1000C941 74 868 111 773 116C660 121 553 85 458 137C371 185 348 261 378 328C407 393 376 451 321 504C261 563 207 612 165 690C333 794 559 815 756 759C965 699 1115 556 1200 377V0Z" fill="url(#glow)"/>
+
+  <path d="M1020 20C947 99 865 132 768 132C654 132 559 99 483 151C418 196 402 263 432 318C459 367 513 383 563 366C632 342 674 276 746 244C824 209 912 223 1004 267" stroke="url(#fold)" stroke-width="94" stroke-linecap="round" filter="url(#soft-shadow)"/>
+  <path d="M1008 18C934 96 858 126 765 126C657 126 562 94 490 147C428 193 413 253 439 304" stroke="url(#edge)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M438 306C468 358 519 374 568 356C633 333 676 271 747 240" stroke="#a5f5fa" stroke-width="5" stroke-linecap="round" opacity=".74"/>
+
+  <path d="M275 793C450 746 632 716 812 691C1001 664 1123 570 1200 447V820H275Z" fill="url(#lower)"/>
+  <path d="M310 787C487 739 654 711 822 685C1008 656 1128 560 1200 442" stroke="url(#edge)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M731 815C904 782 1046 704 1110 603C1162 522 1146 447 1200 382V820H731Z" fill="url(#fold)" opacity=".8"/>
+
+  <g filter="url(#card-shadow)">
+    <image href="/portfolio/everra-flyers.jpg" x="340" y="148" width="356" height="194" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-everra)"/>
+    <rect x="340.5" y="148.5" width="355" height="193" rx="25" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  </g>
+  <g filter="url(#card-shadow)">
+    <image href="/portfolio/pacific-profile.jpg" x="720" y="108" width="390" height="216" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-pacific)"/>
+    <rect x="720.5" y="108.5" width="389" height="215" rx="25" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  </g>
+  <g filter="url(#card-shadow)">
+    <image href="/portfolio/ds-cables-switchgear.jpg" x="310" y="386" width="352" height="190" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-ds)"/>
+    <rect x="310.5" y="386.5" width="351" height="189" rx="25" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  </g>
+  <g filter="url(#card-shadow)">
+    <image href="/portfolio/wudfactory.jpg" x="686" y="368" width="372" height="194" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-wud)"/>
+    <rect x="686.5" y="368.5" width="371" height="193" rx="25" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  </g>
+  <g filter="url(#card-shadow)">
+    <image href="/portfolio/portfolio-10.jpg" x="430" y="610" width="438" height="148" preserveAspectRatio="xMidYMid slice" clip-path="url(#card-profile)"/>
+    <rect x="430.5" y="610.5" width="437" height="147" rx="23" stroke="#fff" stroke-opacity=".86" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,100 @@
+@property --shiny-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.shiny-cta {
+  --shiny-angle: 0deg;
+  --shiny-bg: #06283c;
+  --shiny-accent: #12bfd4;
+  --shiny-glint: #d8fbff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(var(--shiny-bg), var(--shiny-bg)) padding-box,
+    conic-gradient(from var(--shiny-angle), transparent 0 72%, var(--shiny-accent) 80%, var(--shiny-glint) 84%, var(--shiny-accent) 88%, transparent 96%) border-box;
+  border: 1px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 5px 16px rgba(4, 72, 100, .2);
+  transition: box-shadow .3s ease, transform .2s ease;
+  animation: shiny-rotate 5s linear infinite;
+}
+
+.shiny-cta::before,
+.shiny-cta::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.shiny-cta::before {
+  background: radial-gradient(ellipse at 50% 120%, rgba(19, 191, 210, .8), transparent 62%);
+  opacity: .26;
+  transition: opacity .3s ease;
+}
+
+.shiny-cta::after {
+  inset: -150% -40%;
+  background: linear-gradient(110deg, transparent 44%, rgba(216, 251, 255, .42) 50%, transparent 56%);
+  transform: translateX(-55%) rotate(12deg);
+  transition: transform .8s cubic-bezier(.25, 1, .5, 1);
+}
+
+.shiny-cta span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shiny-cta:hover,
+.shiny-cta:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 8px 22px rgba(4, 72, 100, .28);
+  transform: translateY(-2px);
+}
+
+.shiny-cta:hover::before,
+.shiny-cta:focus-visible::before {
+  opacity: .65;
+}
+
+.shiny-cta:hover::after,
+.shiny-cta:focus-visible::after {
+  transform: translateX(55%) rotate(12deg);
+}
+
+.shiny-cta:active {
+  transform: translateY(0);
+}
+
+.shiny-cta.button-dark,
+.hero-actions .shiny-cta.button-dark {
+  color: #effbff;
+  background: linear-gradient(#072538, #072538) padding-box,
+    conic-gradient(from var(--shiny-angle), transparent 0 72%, var(--shiny-accent) 80%, var(--shiny-glint) 84%, var(--shiny-accent) 88%, transparent 96%) border-box;
+}
+
+.shiny-cta.button-dark:hover,
+.shiny-cta.button-dark:focus-visible {
+  color: #ffffff;
+  background: linear-gradient(#082d44, #082d44) padding-box,
+    conic-gradient(from var(--shiny-angle), transparent 0 72%, var(--shiny-accent) 80%, var(--shiny-glint) 84%, var(--shiny-accent) 88%, transparent 96%) border-box;
+}
+
+@keyframes shiny-rotate {
+  to { --shiny-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-cta,
+  .shiny-cta::before,
+  .shiny-cta::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

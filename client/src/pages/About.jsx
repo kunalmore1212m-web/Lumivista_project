@@ -1,4 +1,4 @@
-import heroArt from '../assets/about_Hero.png';
+import heroArt from '../assets/about_hero.png';
 import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf } from 'lucide-react';
 
 const highlights = [

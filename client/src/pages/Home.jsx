@@ -52,7 +52,7 @@ export default function App() {
           <p className="hero-description">A branding and digital marketing studio for businesses<br className="desktop-break" /> that want to stand out, grow faster and create a lasting impact.</p>
           <div className="hero-actions">
             <a className="button button--primary" href="/contact">Book a Free Call</a>
-            <a className="button button--secondary" href="#videos"><span className="play-icon"><Play size={11} fill="currentColor" /></span> Watch Showreel</a>
+            <a className="button button--secondary" href="/videos"><span className="play-icon"><Play size={11} fill="currentColor" /></span> Watch Showreel</a>
           </div>
           <div className="specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
         </div>

@@ -9,7 +9,7 @@ const links = [
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work' },
   { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Videos', href: '/#videos' },
+  { label: 'Videos', href: '/videos' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -30,7 +30,7 @@ export default function Navbar() {
         <nav className={`main-nav ${menuOpen ? 'main-nav--open' : ''}`} aria-label="Main navigation">
           {links.map(({ label, href }) => (
             <a
-              className={`nav-link${(label === 'Home' && pathname === '/') || (label === 'About' && pathname === '/about') || (label === 'Services' && pathname === '/services') || (label === 'Work' && pathname === '/work') || (label === 'Case Studies' && pathname === '/case-studies') || (label === 'Contact' && pathname === '/contact') ? ' nav-link--active' : ''}${label === 'Services' ? ' nav-link--services' : ''}`}
+              className={`nav-link${(label === 'Home' && pathname === '/') || (label === 'About' && pathname === '/about') || (label === 'Services' && pathname === '/services') || (label === 'Work' && pathname === '/work') || (label === 'Case Studies' && pathname === '/case-studies') || (label === 'Videos' && pathname === '/videos') || (label === 'Contact' && pathname === '/contact') ? ' nav-link--active' : ''}${label === 'Services' ? ' nav-link--services' : ''}`}
               href={href}
               key={label}
               onClick={closeMenu}

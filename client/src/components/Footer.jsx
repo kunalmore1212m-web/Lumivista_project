@@ -27,7 +27,7 @@ function Footer() {
           <a href="/about">About</a>
           <a href="/work">Work</a>
           <a href="/#case-studies">Case Studies</a>
-          <a href="/#videos">Videos</a>
+          <a href="/videos">Videos</a>
           <a href="/contact">Contact</a>
         </nav>
 

@@ -1,5 +1,83 @@
-function Videos() {
-  return null;
+import { useRef, useState } from 'react';
+import { ArrowUpRight, Play, X } from 'lucide-react';
+
+const portfolioImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
+  eager: true,
+  import: 'default',
+});
+
+const imageFor = (page) => portfolioImages[`../assets/work-projects/portfolio-${String(page).padStart(2, '0')}.jpg`];
+
+const films = [
+  { title: 'Pacific Solargy', kind: 'Campaign Film', image: 13, duration: '00:59' },
+  { title: 'DS Cables', kind: 'Brand Story', image: 5, duration: '01:12' },
+  { title: 'WudFactory', kind: 'Product Film', image: 8, duration: '01:05' },
+];
+
+function FilmCard({ film, featured = false, onPlay }) {
+  return (
+    <article className={`vid-card${featured ? ' vid-card--featured' : ''}`}>
+      <button
+        className="vid-card__image"
+        type="button"
+        style={{ backgroundImage: `url(${imageFor(film.image)})` }}
+        onClick={() => onPlay(film)}
+        aria-label={`Play ${film.title} ${film.kind}`}
+      >
+        <span className="vid-card__shade" />
+        <span className="vid-card__play" aria-hidden="true"><Play fill="currentColor" /></span>
+        {featured && <strong className="vid-card__title">{film.title} <span>- {film.kind}</span></strong>}
+        <span className="vid-card__duration">{film.duration}</span>
+        {!featured && <ArrowUpRight className="vid-card__arrow" aria-hidden="true" />}
+      </button>
+      {!featured && <div className="vid-card__caption"><h2>{film.title}</h2><p>{film.kind}</p></div>}
+    </article>
+  );
 }
 
-export default Videos;
+export default function Videos() {
+  const dialogRef = useRef(null);
+  const [activeFilm, setActiveFilm] = useState(null);
+
+  const openFilm = (film) => {
+    setActiveFilm(film);
+    dialogRef.current?.showModal();
+  };
+
+  return (
+    <main className="vid-page">
+      <section className="vid-hero" aria-labelledby="vid-heading">
+        <div className="vid-hero__inner">
+          <span className="vid-eyebrow">OUR VIDEOS</span>
+          <h1 id="vid-heading">Stories, Campaigns<br />and <span>Brand Films.</span></h1>
+          <p>A collection of our creative work, brand stories and marketing campaigns.</p>
+        </div>
+      </section>
+
+      <section className="vid-showcase" aria-label="Featured films">
+        <FilmCard
+          featured
+          film={{ title: 'Everra Cleantech', kind: 'Brand Film', image: 16, duration: '01:48' }}
+          onPlay={openFilm}
+        />
+        <div className="vid-grid">
+          {films.map((film) => <FilmCard key={film.title} film={film} onPlay={openFilm} />)}
+        </div>
+      </section>
+
+      <dialog className="vid-dialog" ref={dialogRef} onClick={(event) => {
+        if (event.target === dialogRef.current) dialogRef.current.close();
+      }}>
+        <div className="vid-dialog__top">
+          <p>{activeFilm ? `${activeFilm.title} - ${activeFilm.kind}` : 'Film preview'}</p>
+          <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close preview"><X /></button>
+        </div>
+        <div className="vid-dialog__message">
+          <span><Play fill="currentColor" aria-hidden="true" /></span>
+          <h2>Video preview coming soon</h2>
+          <p>We are preparing this film for viewing. Check back soon.</p>
+        </div>
+      </dialog>
+    </main>
+  );
+}

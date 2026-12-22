@@ -14,6 +14,7 @@ function requestConsultation(event) {
     `Email: ${form.get('email')}`,
     `Phone: ${form.get('phone')}`,
     `What do you need?: ${form.get('need')}`,
+    `Project description: ${form.get('description')}`,
   ].join('\n');
   window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -111,6 +112,14 @@ export default function Contact() {
               <option>Performance Marketing</option>
               <option>Other</option>
             </select>
+
+            <label className="visually-hidden" htmlFor="consultation-description">Project description</label>
+            <textarea
+              id="consultation-description"
+              name="description"
+              placeholder="Tell us about your project"
+              rows="4"
+            />
 
             <button type="submit">Send Message </button>
           </form>

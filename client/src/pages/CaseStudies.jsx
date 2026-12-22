@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
 
@@ -88,6 +88,7 @@ function CaseStudyDetail({ study }) {
 }
 
 export default function CaseStudies() {
+  const [showAllStudies, setShowAllStudies] = useState(false);
   const { slug } = useParams();
   const navigate = useNavigate();
   const selectedStudy = studies.find((item) => item.slug === slug) || studies.find((item) => item.slug === 'everra-cleantech');
@@ -107,7 +108,7 @@ export default function CaseStudies() {
             {/* <p>Select a company to see its project details above.</p> */}
           </header>
           <div className="cs-grid">
-            {studies.map((study) => (
+            {studies.slice(0, showAllStudies ? studies.length : 3).map((study) => (
               <CaseStudyCard
                 key={study.slug}
                 study={study}
@@ -116,6 +117,11 @@ export default function CaseStudies() {
               />
             ))}
           </div>
+          {!showAllStudies && studies.length > 3 && (
+            <button className="cs-show-more" type="button" onClick={() => setShowAllStudies(true)}>
+              Show more case studies <ChevronRight aria-hidden="true" />
+            </button>
+          )}
           <section className="closing-cta cs-closing-cta" aria-label="Book a discovery call">
             <div className="closing-cta__copy">
               <h2>Want results like this?</h2>

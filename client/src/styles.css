@@ -2887,10 +2887,16 @@ button {
 .vid-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(58px, 8vw, 96px) 24px clamp(42px, 6vw, 70px);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1920px;
+  min-height: clamp(280px, 19.8vw, 360px);
+  margin: 0 auto;
+  padding: 42px clamp(24px, 5%, 90px);
   background: linear-gradient(90deg, rgba(255,255,255,.97), rgba(255,255,255,.82) 52%, rgba(255,255,255,.3)), url('./assets/work_hero.png') center 46% / cover;
 }
-.vid-hero__inner, .vid-showcase { width: min(1120px, 100%); margin: 0 auto; }
+.vid-hero__inner { width: 100%; margin: 0 auto; }
 .vid-eyebrow {
   display: inline-flex; align-items: center; gap: 9px; margin-bottom: 17px;
   font-size: 11px; font-weight: 800; letter-spacing: .14em;
@@ -2899,7 +2905,11 @@ button {
 .vid-hero h1 { margin: 0; font-size: clamp(36px, 5.5vw, 64px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
 .vid-hero h1 span { color: var(--vid-cyan); }
 .vid-hero p { max-width: 440px; margin: 18px 0 0; color: var(--vid-muted); font-size: 15px; line-height: 1.65; }
-.vid-showcase { padding: 28px 24px 72px; }
+.vid-showcase {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  padding: 20px clamp(18px, 2.2vw, 34px) 40px;
+}
 .vid-card { min-width: 0; }
 .vid-card--featured { width: min(100%, 1080px); margin-inline: auto; }
 .vid-card__image {
@@ -3625,6 +3635,7 @@ button {
 }
 
 @media (max-width: 760px) {
+  .vid-hero { min-height: 270px; padding: 38px 22px; }
   .vid-showcase { padding: 20px 18px 52px; }
   .vid-card--featured .vid-card__image { aspect-ratio: 4 / 3; }
   .vid-grid { grid-template-columns: 1fr; gap: 18px; }

@@ -104,7 +104,7 @@ function Work() {
           <h2>Like what you see?</h2>
           <p>Let&apos;s talk about your brand.</p>
         </div>
-        <a className="closing-cta__button" href="/contact">Book a Free Call ↗</a>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
       </section>
     </main>
   );

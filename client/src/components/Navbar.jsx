@@ -28,17 +28,23 @@ export default function Navbar() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav className={`main-nav ${menuOpen ? 'main-nav--open' : ''}`} aria-label="Main navigation">
-          {links.map(({ label, href }) => (
-            <a
-              className={`nav-link${(label === 'Home' && pathname === '/') || (label === 'About' && pathname === '/about') || (label === 'Services' && pathname === '/services') || (label === 'Work' && pathname === '/work') || (label === 'Case Studies' && pathname === '/case-studies') || (label === 'Videos' && pathname === '/videos') || (label === 'Contact' && pathname === '/contact') ? ' nav-link--active' : ''}${label === 'Services' ? ' nav-link--services' : ''}`}
-              href={href}
-              key={label}
-              onClick={closeMenu}
-            >
-              {label}
-            </a>
-          ))}
-          <a className="header-cta" href="/contact" onClick={closeMenu}>Book a Free Call</a>
+          {links.map(({ label, href }) => {
+            const isActive =
+              pathname === href ||
+              (label === 'Case Studies' && pathname.startsWith('/case-study'));
+
+            return (
+              <Link
+                className={`nav-link${isActive ? ' nav-link--active' : ''}${label === 'Services' ? ' nav-link--services' : ''}`}
+                to={href}
+                key={label}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <Link className="header-cta" to="/contact" onClick={closeMenu}>Book a Free Call</Link>
         </nav>
       </header>
     </div>

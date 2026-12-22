@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import serviceHero from '../assets/service_hero.png';
 import { Layers3, ChartNoAxesCombined, Megaphone, ArrowRight, Check } from 'lucide-react';
 
@@ -52,7 +53,7 @@ function Services() {
               <ul>
                 {(points.length ? points : ['Social media management', 'Content strategy', 'SEO & website growth']).map((point) => <li key={point}><Check size={17} aria-hidden="true" />{point}</li>)}
               </ul>
-              <a className="service-row__link" href="/contact">Learn more <ArrowRight size={17} aria-hidden="true" /></a>
+              <Link className="service-row__link" to="/contact">Learn more <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
           </article>
         ))}
@@ -64,12 +65,12 @@ function Services() {
           <article className="services-expertise__card services-expertise__card--industrial">
             <h3>Industrial Branding</h3>
             <p>Identity systems, profiles, catalogs, packaging, signage and trade-show materials for manufacturing, engineering and B2B brands.</p>
-            <a href="/#work">See industrial work <span aria-hidden="true">→</span></a>
+            <Link to="/#work">See industrial work <span aria-hidden="true">→</span></Link>
           </article>
           <article className="services-expertise__card">
             <h3>Digital Branding</h3>
             <p>Consistent online branding through social media templates, ad creatives, website content and platform guidelines.</p>
-            <a href="/#work">See digital work <span aria-hidden="true">→</span></a>
+            <Link to="/#work">See digital work <span aria-hidden="true">→</span></Link>
           </article>
         </div>
       </section>
@@ -82,7 +83,7 @@ function Services() {
             <h3>Personalized brand solutions available.</h3>
             <p>Tell us what you need.</p>
           </div>
-          <a href="/contact">Contact Us <span aria-hidden="true">↗</span></a>
+          <Link to="/contact">Contact Us <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
     </main>

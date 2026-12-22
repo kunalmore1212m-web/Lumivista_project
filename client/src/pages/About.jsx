@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import heroArt from '../assets/about_hero.png';
 import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf } from 'lucide-react';
 
@@ -95,7 +96,7 @@ export default function About() {
             <h2>Let’s build a brand that shines.</h2>
             <p>Book a free 20-minute discovery call.</p>
           </div>
-          <a className="closing-cta__button" href="/contact">Book a Free Call ↗</a>
+          <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
         </section>
       </main>
   );

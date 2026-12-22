@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 
 function Footer() {
@@ -5,9 +6,9 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <a className="footer-logo" href="/" aria-label="Lumivista home">
+          <Link className="footer-logo" to="/" aria-label="Lumivista home">
             <img src={logo} alt="Lumivista — Illuminate. Inspire. Impact." />
-          </a>
+          </Link>
           <p>Brand navigators, not just designers. Branding, digital and performance marketing for growing businesses.</p>
           <nav className="footer-socials" aria-label="Social media">
             <a href="https://www.instagram.com/" aria-label="Instagram">
@@ -24,19 +25,19 @@ function Footer() {
 
         <nav className="footer-column" aria-label="Explore">
           <h2>Explore</h2>
-          <a href="/about">About</a>
-          <a href="/work">Work</a>
-          <a href="/#case-studies">Case Studies</a>
-          <a href="/videos">Videos</a>
-          <a href="/contact">Contact</a>
+          <Link to="/about">About</Link>
+          <Link to="/work">Work</Link>
+          <Link to="/case-studies">Case Studies</Link>
+          <Link to="/videos">Videos</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
 
         <nav className="footer-column" aria-label="Services">
           <h2>Services</h2>
-          <a href="/services">Branding &amp; Creative Design</a>
-          <a href="/services">Digital Marketing</a>
-          <a href="/services">Performance Marketing</a>
-          <a href="/services">Industrial Branding</a>
+          <Link to="/services">Branding &amp; Creative Design</Link>
+          <Link to="/services">Digital Marketing</Link>
+          <Link to="/services">Performance Marketing</Link>
+          <Link to="/services">Industrial Branding</Link>
         </nav>
 
         <address className="footer-column footer-contact">
@@ -49,7 +50,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>{'\u00a9'} {new Date().getFullYear()} Lumivista. All rights reserved.</p>
-        <a href="/">Back to top</a>
+        <Link to="/">Back to top</Link>
       </div>
     </footer>
   );

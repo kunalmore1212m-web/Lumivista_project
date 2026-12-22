@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Play, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
 import heroCollage from '../assets/heroCollage.webp';
 import architectureAccent from '../assets/architecture-accent.webp';
@@ -51,8 +52,8 @@ export default function App() {
           <h1 id="hero-title">Crafting Brands<br />That <span>Connect</span></h1>
           <p className="hero-description">A branding and digital marketing studio for businesses<br className="desktop-break" /> that want to stand out, grow faster and create a lasting impact.</p>
           <div className="hero-actions">
-            <a className="button button--primary" href="/contact">Book a Free Call</a>
-            <a className="button button--secondary" href="/videos"><span className="play-icon"><Play size={11} fill="currentColor" /></span> Watch Showreel</a>
+            <Link className="button button--primary" to="/contact">Book a Free Call</Link>
+            <Link className="button button--secondary" to="/videos"><span className="play-icon"><Play size={11} fill="currentColor" /></span> Watch Showreel</Link>
           </div>
           <div className="specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
         </div>
@@ -75,14 +76,14 @@ export default function App() {
         </div>
         <div className="service-grid" id="about">
           {services.map((service, index) => (
-            <a className={`service-card ${service.className}`} href="/contact" key={index}>
+            <Link className={`service-card ${service.className}`} to="/contact" key={index}>
               <span className="service-icon">{service.icon}</span>
               <span className="service-content">
                 <strong>{service.title}</strong>
                 <small>{service.description}</small>
               </span>
               <span className="service-arrow"><ArrowRight size={16} /></span>
-            </a>
+            </Link>
           ))}
         </div>
         <div className="expertise-feature">
@@ -101,7 +102,7 @@ export default function App() {
         </div>
         <div className="featured-work__grid">
           {featuredProjects.map((project) => (
-            <a className="project-card" href="/contact" key={project.name} aria-label={`${project.name}: ${project.category}`}>
+            <Link className="project-card" to="/contact" key={project.name} aria-label={`${project.name}: ${project.category}`}>
               <img src={project.image} alt={project.alt} loading="lazy" />
               <span className="project-card__shade" />
               <span className="project-card__details">
@@ -109,17 +110,17 @@ export default function App() {
                 <small>{project.category}</small>
               </span>
               <span className="project-card__arrow" aria-hidden="true"><ArrowRight size={17} /></span>
-            </a>
+            </Link>
           ))}
         </div>
-        <a className="featured-work__button" href="/work" id="case-studies">See Full Portfolio</a>
+        <Link className="featured-work__button" to="/work" id="case-studies">See Full Portfolio</Link>
       </section>
       <section className="closing-cta home-closing-cta" aria-labelledby="closing-cta-title">
         <div className="closing-cta__copy">
           <h2 id="closing-cta-title">Ready to build a brand that connects?</h2>
           <p>Tell us about your business. We reply within 24 hours.</p>
         </div>
-        <a className="closing-cta__button" href="/contact">Book a Free Call</a>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
       </section>
       <span id="videos" className="anchor-marker" />
       <span id="contact" className="anchor-marker" />

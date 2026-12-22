@@ -2911,7 +2911,7 @@ button {
   padding: 20px clamp(18px, 2.2vw, 34px) 40px;
 }
 .vid-card { min-width: 0; }
-.vid-card--featured { width: min(100%, 1080px); margin-inline: auto; }
+.vid-card--featured { width: min(900px, 100%); margin-inline: auto; }
 .vid-card__image {
   position: relative; isolation: isolate; display: block; width: 100%; overflow: hidden;
   aspect-ratio: 16 / 10; padding: 0; border: 0; border-radius: 15px;
@@ -2933,7 +2933,13 @@ button {
 .vid-card__title span { font-weight: 500; }
 .vid-card__duration { position: absolute; z-index: 1; right: 14px; bottom: 14px; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,.58); font-size: 11px; font-weight: 700; }
 .vid-card--featured .vid-card__duration { bottom: 20px; right: 22px; }
-.vid-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
+.vid-grid {
+  width: min(900px, 100%);
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
 .vid-grid .vid-card__play { width: 50px; height: 50px; }
 .vid-grid .vid-card__play svg { width: 17px; height: 17px; }
 .vid-card__arrow {

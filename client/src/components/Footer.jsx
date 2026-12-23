@@ -6,7 +6,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link className="footer-logo" to="/" aria-label="Lumivista home">
+          <Link className="footer-logo" to="/" target="_blank" rel="noopener noreferrer" aria-label="Lumivista home">
             <img src={logo} alt="Lumivista — Illuminate. Inspire. Impact." />
           </Link>
           <p>Brand navigators, not just designers. Branding, digital and performance marketing for growing businesses.</p>
@@ -28,19 +28,19 @@ function Footer() {
 
         <nav className="footer-column" aria-label="Explore">
           <h2>Explore</h2>
-          <Link to="/about">About</Link>
-          <Link to="/work">Work</Link>
-          <Link to="/case-studies">Case Studies</Link>
-          <Link to="/videos">Videos</Link>
-          <Link to="/contact">Contact</Link>
+          <Link to="/about" target="_blank" rel="noopener noreferrer">About</Link>
+          <Link to="/work" target="_blank" rel="noopener noreferrer">Work</Link>
+          <Link to="/case-studies" target="_blank" rel="noopener noreferrer">Case Studies</Link>
+          <Link to="/videos" target="_blank" rel="noopener noreferrer">Videos</Link>
+          <Link to="/contact" target="_blank" rel="noopener noreferrer">Contact</Link>
         </nav>
 
         <nav className="footer-column" aria-label="Services">
           <h2>Services</h2>
-          <Link to="/services">Branding &amp; Creative Design</Link>
-          <Link to="/services">Digital Marketing</Link>
-          <Link to="/services">Performance Marketing</Link>
-          <Link to="/services">Industrial Branding</Link>
+          <Link to="/services" target="_blank" rel="noopener noreferrer">Branding &amp; Creative Design</Link>
+          <Link to="/services" target="_blank" rel="noopener noreferrer">Digital Marketing</Link>
+          <Link to="/services" target="_blank" rel="noopener noreferrer">Performance Marketing</Link>
+          <Link to="/services" target="_blank" rel="noopener noreferrer">Industrial Branding</Link>
         </nav>
 
         <address className="footer-column footer-contact">
@@ -55,7 +55,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>{'\u00a9'} {new Date().getFullYear()} Lumivista. All rights reserved.</p>
-        <Link to="/">Back to top</Link>
+        <Link to="/" target="_blank" rel="noopener noreferrer">Back to top</Link>
       </div>
     </footer>
   );

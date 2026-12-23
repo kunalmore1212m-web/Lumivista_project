@@ -1,0 +1,83 @@
+:root {
+  --mors-space-1: 0.125rem;
+  --mors-space-2: 0.25rem;
+  --mors-space-3: 0.5rem;
+  --mors-space-4: 0.75rem;
+  --mors-space-5: 1rem;
+  --mors-space-6: 1.25rem;
+  --mors-space-7: 1.5rem;
+  --mors-space-8: 2rem;
+  --mors-duration-fast: 140ms;
+  --mors-duration-base: 220ms;
+  --mors-ease-standard: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mors-card {
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--mors-space-6);
+  border: 1px solid #dce8ed;
+  border-radius: 18px;
+  background: #fff;
+  color: #0b1f2d;
+  transition: transform var(--mors-duration-base) var(--mors-ease-standard),
+    border-color var(--mors-duration-fast) ease,
+    box-shadow var(--mors-duration-base) var(--mors-ease-standard),
+    background var(--mors-duration-fast) ease;
+}
+
+.mors-card--flat {
+  background: #f4f9fc;
+  box-shadow: none;
+}
+
+.mors-card--raised {
+  box-shadow: 0 8px 22px rgba(14, 61, 82, .08);
+}
+
+.mors-card--floating {
+  box-shadow: 0 18px 40px rgba(14, 61, 82, .16);
+}
+
+.mors-card--padding-none { padding: 0; }
+.mors-card--padding-sm { padding: var(--mors-space-4); }
+.mors-card--padding-lg { padding: var(--mors-space-8); }
+
+.mors-card--hover:hover,
+.mors-card--interactive:focus-visible {
+  transform: translateY(-4px);
+  border-color: #a9dbe7;
+  box-shadow: 0 16px 32px rgba(14, 83, 107, .14);
+}
+
+.mors-card--interactive {
+  cursor: pointer;
+}
+
+.mors-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mors-space-4);
+}
+
+.mors-card-heading { min-width: 0; }
+.mors-card-title { margin: 0; }
+.mors-card-subtitle { margin: var(--mors-space-2) 0 0; color: #60717c; }
+.mors-card-actions { flex: 0 0 auto; }
+.mors-card-body { min-width: 0; }
+.mors-card-footer { margin-top: auto; padding-top: var(--mors-space-5); }
+
+.mors-card-media {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mors-card { transition: none; }
+  .mors-card--hover:hover,
+  .mors-card--interactive:focus-visible { transform: none; }
+}

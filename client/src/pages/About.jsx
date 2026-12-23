@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import heroArt from '../assets/about_hero.png';
-import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf } from 'lucide-react';
+import heroArt from '../assets/aboutHero.png';
+import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf, Compass, Target, Pencil, Rocket } from 'lucide-react';
+import { Card, CardBody } from '../components/ui/mors-card';
 
 const highlights = [
   { icon: Lightbulb, text: <>Creative<br />Brand Thinking</> },
@@ -18,11 +19,11 @@ const reasons = [
 ];
 
 const processSteps = [
-  { title: 'Discover', description: 'We learn your business, audience and goals.', label: 'ILLUMINATE' },
-  { title: 'Define', description: 'Positioning, strategy and creative direction.', label: 'ILLUMINATE' },
-  { title: 'Design', description: 'Identity, visuals and content.', label: 'INSPIRE' },
-  { title: 'Deploy', description: 'Launch across print, digital and ad platforms.', label: 'IMPACT' },
-  { title: 'Deliver Results', description: 'Track, optimize and grow.', label: 'IMPACT' },
+  { title: 'Discover', description: 'We learn your business, audience and goals.', label: 'RESEARCH', icon: Compass },
+  { title: 'Define', description: 'Positioning, strategy and creative direction.', label: 'STRATEGY', icon: Target },
+  { title: 'Design', description: 'Identity, visuals and content.', label: 'CREATIVE', icon: Pencil },
+  { title: 'Deploy', description: 'Launch across print, digital and ad platforms.', label: 'LAUNCH', icon: Rocket },
+  { title: 'Deliver Results', description: 'Track, optimize and grow.', label: 'IMPACT & GROWTH', icon: TrendingUp },
 ];
 
 export default function About() {
@@ -67,29 +68,36 @@ export default function About() {
           <h2 id="about-why-title">Startup Energy, <span>Big Ideas</span></h2>
           <div className="about-why__grid">
             {reasons.map(({ icon: Icon, title }) => (
-              <article className="about-why__card" key={title}>
-                <span className="about-why__icon"><Icon strokeWidth={1.8} /></span>
-                <h3>{title}</h3>
-              </article>
+              <Card as="article" className="about-why__card" elevation="raised" padding="md" hover key={title}>
+                <CardBody>
+                  <span className="about-why__icon"><Icon strokeWidth={1.8} /></span>
+                  <h3>{title}</h3>
+                </CardBody>
+              </Card>
             ))}
-            <article className="about-why__card about-why__values">
+            <Card as="article" className="about-why__card about-why__values" elevation="raised" padding="md" hover>
+              <CardBody>
               <span className="about-why__icon"><Leaf strokeWidth={1.8} /></span>
               <h3>Our values</h3>
               {/* <p>Clarity · Creativity · Honesty · Results</p> */}
-            </article>
+              </CardBody>
+            </Card>
           </div>
         </section>
         <section className="about-process" aria-labelledby="about-process-title">
           <span className="about-process__eyebrow"><i /> OUR PROCESS</span>
           <h2 id="about-process-title">From Idea to <span>Impact</span></h2>
           <ol className="about-process__steps">
-            {processSteps.map(({ title, description, label }, index) => (
-              <li className="about-process__step" key={title}>
-                <span className="about-process__number">{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <small>{label}</small>
-              </li>
+            {processSteps.map(({ title, description, label, icon: Icon }, index) => (
+              <Card as="li" className="about-process__step" elevation="raised" padding="md" hover interactive key={title} tabIndex={0}>
+                <CardBody>
+                  <span className="about-process__number">{index + 1}</span>
+                  <span className="about-process__icon"><Icon strokeWidth={1.7} aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <small>{label}</small>
+                </CardBody>
+              </Card>
             ))}
           </ol>
         </section>

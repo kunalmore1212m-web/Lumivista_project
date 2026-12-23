@@ -1,30 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
-import heroCollage from '../assets/heroCollage.webp';
-import architectureAccent from '../assets/architecture-accent.webp';
+import { ArrowRight, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
+import homeHero from '../assets/Home_hero.png';
 import logo from '../assets/logo.png';
-
-const services = [
-  {
-    title: <>Branding &amp;<br />Creative Design</>,
-    description: 'Brand identity, collateral design, product and packaging, and more.',
-    icon: <Layers3 strokeWidth={1.7} />,
-    className: 'service-card--featured',
-  },
-  {
-    title: <>Digital<br />Marketing</>,
-    description: 'Social media, content strategy, website and SEO.',
-    icon: <Monitor strokeWidth={1.7} />,
-    className: '',
-  },
-  {
-    title: <>Performance<br />Marketing</>,
-    description: 'Meta & Google ads, lead generation, landing pages and reporting.',
-    icon: <ChartNoAxesColumnIncreasing strokeWidth={1.7} />,
-    className: '',
-  },
-];
 
 const featuredProjects = [
   { name: 'Everra Cleantech', category: 'Branding · Corporate Identity', image: '/portfolio/everra-flyers.jpg', alt: 'Everra Cleantech branding and product flyer designs' },
@@ -46,59 +24,49 @@ function Logo() {
 export default function App() {
   return (
     <main id="home" className="site-shell">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <div className="eyebrow">BRAND <i>/</i> DESIGN <i>/</i> MARKETING</div>
-          <h1 id="hero-title">Crafting Brands<br />That <span>Connect</span></h1>
-          <p className="hero-description">A branding and digital marketing studio for businesses<br className="desktop-break" /> that want to stand out, grow faster and create a lasting impact.</p>
-          <div className="hero-actions">
-            <Link className="button button--primary" to="/contact">Book a Free Call</Link>
-            <Link className="button button--secondary" to="/videos"><span className="play-icon"><Play size={11} fill="currentColor" /></span> Watch Showreel</Link>
+      <section className="home-hero-image" aria-label="Lumivista brand and creative services">
+        <img src={homeHero} alt="Lumivista brand and creative services" />
+        <div className="home-hero-copy">
+          <div className="home-hero-copy__eyebrow"><i /> BRAND <span>/</span> DESIGN <span>/</span> MARKETING</div>
+          <h1>Crafting Brands<br />That <span>Connect</span></h1>
+          <p>A branding and digital marketing studio for businesses that want to stand out, grow faster and create a lasting impact.</p>
+          <div className="home-hero-copy__actions">
+            <Link className="button button--primary" to="/contact">Book a Free Call ↗</Link>
+            <Link className="button button--secondary" to="/videos"><span className="play-icon" aria-hidden="true">▶</span> Watch Showreel</Link>
           </div>
-          <div className="specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
+          <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
         </div>
-
-        <div className="hero-visual" aria-label="Selected Lumivista branding projects">
-          <div className="visual-glow visual-glow--one" />
-          <div className="visual-glow visual-glow--two" />
-          <img className="hero-collage" src={heroCollage} alt="Selected branding work for Everra Cleantech, Pacific Solargy, DS Cables and WudFactory" />
-        </div>
-      </section>
-
-      <section className="expertise" id="services" aria-labelledby="expertise-title">
-        <img className="architecture-accent" src={architectureAccent} alt="" aria-hidden="true" />
-        <div className="expertise-heading">
-          <div className="expertise-title-block">
-            <span className="section-kicker">OUR EXPERTISE</span>
-            <h2 id="expertise-title">From Brand Identity<br />to <span>Business Growth</span></h2>
+        <div className="home-hero-services" aria-labelledby="home-hero-services-title">
+          <div className="home-hero-services__heading">
+            <div>
+              <span className="home-hero-services__eyebrow"><i /> OUR EXPERTISE</span>
+              <h2 id="home-hero-services-title">From Brand Identity to <span>Business Growth</span></h2>
+            </div>
+            <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant and memorable brands.</p>
           </div>
-          <p className="expertise-intro">A 360° branding and marketing partner helping startups and growing businesses build strong, relevant and memorable brands.</p>
-        </div>
-        <div className="service-grid" id="about">
-          {services.map((service, index) => (
-            <Link className={`service-card ${service.className}`} to="/contact" key={index}>
-              <span className="service-icon">{service.icon}</span>
-              <span className="service-content">
-                <strong>{service.title}</strong>
-                <small>{service.description}</small>
-              </span>
-              <span className="service-arrow"><ArrowRight size={16} /></span>
+          <div className="home-hero-services__grid">
+            <Link to="/contact" className="home-hero-service-card">
+              <Layers3 aria-hidden="true" />
+              <span><strong>Branding &amp;<br />Creative Design</strong><small>Brand identity, collateral design, product and packaging, and more.</small></span>
+              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
             </Link>
-          ))}
-        </div>
-        <div className="expertise-feature">
-          <div className="expertise-feature__copy">
-            <h3>Industrial Branding &amp; Digital Branding</h3>
-            <p>We build strong brands for manufacturers, industrial and B2B companies, product businesses and service companies — and keep the brand consistent across print, packaging and every online platform.</p>
-          </div>
-          <a className="expertise-feature__button" href="#work">See Industrial Work</a>
-        </div>
+            <Link to="/contact" className="home-hero-service-card">
+              <Monitor aria-hidden="true" />
+              <span><strong>Digital<br />Marketing</strong><small>Social media, content strategy, website and SEO.</small></span>
+              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
+            </Link>
+            <Link to="/contact" className="home-hero-service-card">
+              <ChartNoAxesColumnIncreasing aria-hidden="true" />
+              <span><strong>Performance<br />Marketing</strong><small>Meta &amp; Google ads, lead generation, landing pages and reporting.</small></span>
+              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
+            </Link>
+          </div>        </div>
       </section>
 
       <section className="featured-work" id="work" aria-labelledby="featured-work-title">
         <div className="featured-work__heading">
           <span className="featured-work__kicker"><i /> FEATURED WORK</span>
-          <h2 id="featured-work-title">Our Work Speaks. <span>Brands That Shine.</span></h2>
+          <h2 id="featured-work-title">Our Work Speaks. <span>Brands That Shine</span></h2>
         </div>
         <div className="featured-work__grid">
           {featuredProjects.map((project) => (
@@ -118,9 +86,12 @@ export default function App() {
       <section className="closing-cta home-closing-cta" aria-labelledby="closing-cta-title">
         <div className="closing-cta__copy">
           <h2 id="closing-cta-title">Ready to build a brand that connects?</h2>
-          <p>Tell us about your business. We reply within 24 hours.</p>
+          <div className="home-closing-cta__details">
+            <p>Tell us about your business. We reply within 24 hours.</p>
+            {/* <span>✓ 30-min strategy call · No obligation</span> */}
+          </div>
         </div>
-        <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
       </section>
       <span id="videos" className="anchor-marker" />
       <span id="contact" className="anchor-marker" />

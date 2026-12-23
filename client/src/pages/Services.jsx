@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import serviceHero from '../assets/service_hero.png';
-import { Layers3, ChartNoAxesCombined, Megaphone, ArrowRight, Check } from 'lucide-react';
 
 const services = [
-  { title: 'Branding & Creative Design', description: 'Build a strong, memorable and consistent brand identity across every touchpoint.', points: ['Logo & visual identity', 'Brand guidelines', 'Packaging & print design'], icon: Layers3, kind: 'branding' },
-  { title: 'Digital Marketing', description: "Grow your brand's online presence with strategy-led content, social media and SEO.", points: ['Social media management', 'Content strategy', 'SEO & website growth'], icon: ChartNoAxesCombined, kind: 'digital' },
-  { title: 'Performance Marketing', description: 'Generate real business results with high-performing ad campaigns and lead generation.', points: ['Meta & Google Ads', 'Lead generation funnels', 'Conversion tracking & reporting'], icon: Megaphone, kind: 'performance' },
+  { title: 'Branding & Creative Design', description: 'Build a strong, memorable and consistent brand identity across every touchpoint.', image: '/portfolio/wudfactory.jpg', alt: 'Product packaging and branding design for WudFactory', kind: 'branding' },
+  { title: 'Digital Marketing', description: "Grow your brand's online presence with strategy-led content, social media and SEO.", image: '/portfolio/pacific-profile.jpg', alt: 'Digital and corporate branding for Pacific Solargy', kind: 'digital' },
+  { title: 'Performance Marketing', description: 'Generate real business results with high-performing ad campaigns and lead generation.', image: '/portfolio/everra-flyers.jpg', alt: 'Marketing campaign design for Everra Cleantech', kind: 'performance' },
+  { title: 'Industrial Branding', description: 'Create a clear, consistent identity for manufacturers, engineering and B2B businesses.', image: '/portfolio/ds-cables-switchgear.jpg', alt: 'Industrial branding for DS Cables and Switchgear', kind: 'industrial' },
 ];
 
 function Services() {
@@ -39,21 +39,13 @@ function Services() {
         </div>
       </section>
       <section className="services-list" aria-label="Our services">
-        {services.map(({ title, description, points = [], icon: Icon, kind }, index) => (
+        {services.map(({ title, description, image, alt, kind }, index) => (
           <article className={`service-row service-row--${kind} service-row--image-${index % 2 === 0 ? 'left' : 'right'}`} data-number={`0${index + 1}`} key={title}>
-            {/* Replace this visual panel with an img element when a service photo is ready. */}
-            <div className="service-row__visual" aria-hidden="true"><Icon strokeWidth={1.25} /></div>
+            <div className="service-row__visual"><img src={image} alt={alt} loading="lazy" /></div>
             <div className="service-row__content" data-number={`0${index + 1}`}>
-              <div className="service-row__eyebrow">
-                <span className="service-row__mini-icon" aria-hidden="true"><Icon strokeWidth={1.8} /></span>
-                <span>0{index + 1} / SERVICE</span>
-              </div>
               <h2>{title}</h2>
               <p>{description}</p>
-              <ul>
-                {(points.length ? points : ['Social media management', 'Content strategy', 'SEO & website growth']).map((point) => <li key={point}><Check size={17} aria-hidden="true" />{point}</li>)}
-              </ul>
-              <Link className="service-row__link" to="/contact">Learn more <ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link className="service-row__link" to="/contact">More</Link>
             </div>
           </article>
         ))}

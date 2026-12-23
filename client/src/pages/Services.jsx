@@ -52,14 +52,14 @@ function Services() {
       </section>
       <section className="services-expertise" aria-labelledby="services-expertise-title">
         <span className="services-expertise__eyebrow"><i /> OUR EXPERTISE</span>
-        <h2 id="services-expertise-title">Industrial Branding &amp; <span>Digital Branding</span></h2>
+        <h2 id="services-expertise-title">One Brand, <span>Every Touchpoint</span></h2>
         <div className="services-expertise__grid">
           <article className="services-expertise__card services-expertise__card--industrial">
             <h3>Industrial Branding</h3>
             <p>Identity systems, profiles, catalogs, packaging, signage and trade-show materials for manufacturing, engineering and B2B brands.</p>
             <Link to="/#work">See industrial work <span aria-hidden="true">→</span></Link>
           </article>
-          <article className="services-expertise__card">
+          <article className="services-expertise__card services-expertise__card--digital">
             <h3>Digital Branding</h3>
             <p>Consistent online branding through social media templates, ad creatives, website content and platform guidelines.</p>
             <Link to="/#work">See digital work <span aria-hidden="true">→</span></Link>
@@ -69,7 +69,7 @@ function Services() {
       <section className="services-performance" aria-labelledby="services-performance-title">
         <span className="services-expertise__eyebrow"><i /> PERFORMANCE MARKETING</span>
         <h2 id="services-performance-title">Plan. Launch. Optimize. <span>Scale</span></h2>
-        <p className="services-performance__intro">We report what matters: leads, cost per lead, ROAS and<br className="services-performance__break" /> conversions.</p>
+        {/* <p className="services-performance__intro">We report what matters: leads, cost per lead, ROAS and<br className="services-performance__break" /> conversions.</p> */}
         <div className="services-performance__cta">
           <div>
             <h3>Personalized brand solutions available.</h3>

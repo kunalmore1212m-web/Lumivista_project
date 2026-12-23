@@ -76,7 +76,7 @@ function Services() {
       </section>
       <section className="services-performance" aria-labelledby="services-performance-title">
         <span className="services-expertise__eyebrow"><i /> PERFORMANCE MARKETING</span>
-        <h2 id="services-performance-title">Plan. Launch. Optimize. <span>Scale.</span></h2>
+        <h2 id="services-performance-title">Plan. Launch. Optimize. <span>Scale</span></h2>
         <p className="services-performance__intro">We report what matters: leads, cost per lead, ROAS and<br className="services-performance__break" /> conversions.</p>
         <div className="services-performance__cta">
           <div>

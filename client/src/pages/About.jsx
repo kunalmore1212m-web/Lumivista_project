@@ -43,8 +43,10 @@ export default function About() {
           </figure>
           <div className="about-story__copy">
             <h2 id="about-story-title">Our Story</h2>
-            <p>Founded by Rhitvik Verma, Lumivista was built on a simple belief that great design and smart marketing can truly transform a business. Every business, no matter how small, deserves to be seen, heard and remembered.</p>
-            <p>Rhitvik holds an MBA in Digital Marketing and combines strategic thinking with creative execution. What started as a creative passion is now a growing studio, partnering with startups and small and mid-sized businesses across industries.</p>
+            <p>Founded by Rhitvik Verma, Lumivista was built on a simple belief that great design and smart marketing can truly transform a business.
+               Every business, no matter how small, deserves to be seen, heard and remembered.</p>
+            <p>Rhitvik holds an MBA in Digital Marketing and combines strategic thinking with creative execution.
+              What started as a creative passion is now a growing studio, partnering with startups and small and mid-sized businesses across industries.</p>
             <ul className="about-story__values">
               <li>Branding builds trust</li>
               <li>Consistent branding drives growth</li>

@@ -49,7 +49,7 @@ export default function Videos() {
       <section className="vid-hero" aria-labelledby="vid-heading">
         <div className="vid-hero__inner">
           <span className="vid-eyebrow">OUR VIDEOS</span>
-          <h1 id="vid-heading">Stories, Campaigns<br />and <span>Brand Films.</span></h1>
+          <h1 id="vid-heading">Stories, Campaigns<br />and <span>Brand Films</span></h1>
           <p>A collection of our creative work, brand stories and marketing campaigns.</p>
         </div>
       </section>

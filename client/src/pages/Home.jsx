@@ -31,8 +31,8 @@ export default function App() {
           <h1>Crafting Brands<br />That <span>Connect</span></h1>
           <p>A branding and digital marketing studio for businesses that want to stand out, grow faster and create a lasting impact.</p>
           <div className="home-hero-copy__actions">
-            <Link className="button button--primary" to="/contact">Book a Free Call ↗</Link>
-            <Link className="button button--secondary" to="/videos"><span className="play-icon" aria-hidden="true">▶</span> Watch Showreel</Link>
+            <Link className="button button--primary" to="/contact">Book a Free Call </Link>
+            <Link className="button button--secondary" to="/videos">Watch Showreel</Link>
           </div>
           <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
         </div>
@@ -47,18 +47,15 @@ export default function App() {
           <div className="home-hero-services__grid">
             <Link to="/contact" className="home-hero-service-card">
               <Layers3 aria-hidden="true" />
-              <span><strong>Branding &amp;<br />Creative Design</strong><small>Brand identity, collateral design, product and packaging, and more.</small></span>
-              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
+              <span><strong>Branding &amp; Creative Design</strong><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
             </Link>
             <Link to="/contact" className="home-hero-service-card">
               <Monitor aria-hidden="true" />
-              <span><strong>Digital<br />Marketing</strong><small>Social media, content strategy, website and SEO.</small></span>
-              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
+              <span><strong>Digital Marketing</strong><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
             </Link>
             <Link to="/contact" className="home-hero-service-card">
               <ChartNoAxesColumnIncreasing aria-hidden="true" />
-              <span><strong>Performance<br />Marketing</strong><small>Meta &amp; Google ads, lead generation, landing pages and reporting.</small></span>
-              <ArrowRight className="home-hero-service-card__arrow" aria-hidden="true" />
+              <span><strong>Performance Marketing</strong><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
             </Link>
           </div>        </div>
       </section>
@@ -91,7 +88,7 @@ export default function App() {
             {/* <span>✓ 30-min strategy call · No obligation</span> */}
           </div>
         </div>
-        <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call </Link>
       </section>
       <span id="videos" className="anchor-marker" />
       <span id="contact" className="anchor-marker" />

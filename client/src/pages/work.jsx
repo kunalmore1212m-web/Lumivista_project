@@ -56,7 +56,7 @@ function Work() {
         <img className="work-hero__art" src={workHero} alt="" aria-hidden="true" />
         <div className="work-hero__copy">
           <span className="work-hero__eyebrow"><i /> OUR WORK</span>
-          <h1 id="work-title">A Showcase of<br />Brands <span>We&apos;ve Built</span></h1>
+          <h1 id="work-title">A Showcase of Brands<br /><span>We&apos;ve Built</span></h1>
           <p>A collection of our branding, design and marketing projects across diverse industries.</p>
         </div>
       </section>
@@ -104,7 +104,7 @@ function Work() {
           <h2>Like what you see?</h2>
           <p>Let&apos;s talk about your brand.</p>
         </div>
-        <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
       </section>
     </main>
   );

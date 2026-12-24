@@ -1,5 +1,3 @@
-import './mors-card.css';
-
 function cx(...values) {
   return values.filter(Boolean).join(' ');
 }

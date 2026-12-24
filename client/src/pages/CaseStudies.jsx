@@ -138,7 +138,7 @@ export default function CaseStudies() {
               <h2>Want results like this?</h2>
               <p>Book a free 20-minute discovery call.</p>
             </div>
-            <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
+            <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
           </section>
         </section>
       </div>

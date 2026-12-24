@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import heroArt from '../assets/aboutHero.png';
-import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf, Compass, Target, Pencil, Rocket } from 'lucide-react';
+import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf } from 'lucide-react';
 import { Card, CardBody } from '../components/ui/mors-card';
 
 const highlights = [
@@ -11,19 +11,19 @@ const highlights = [
 ];
 
 const reasons = [
-  { icon: Sprout, title: 'Budget Friendly Services' },
-  { icon: Paintbrush, title: 'Customized Branding Solution' },
-  { icon: Lightbulb, title: 'Creative + Strategic Thinking' },
-  { icon: HeartHandshake, title: 'One-on-One Attention' },
-  { icon: Sunrise, title: 'Startup Energy, Big Ideas' },
+  { icon: Sprout, title: 'Budget Friendly Services', description: 'Thoughtful branding and marketing built around your goals and budget.' },
+  { icon: Paintbrush, title: 'Customized Branding Solution', description: 'A distinct visual identity shaped around your business and audience.' },
+  { icon: Lightbulb, title: 'Creative + Strategic Thinking', description: 'Clear strategy and original creative work, moving in the same direction.' },
+  { icon: HeartHandshake, title: 'One-on-One Attention', description: 'Direct collaboration, clear communication and care at every step.' },
+  { icon: Sunrise, title: 'Startup Energy, Big Ideas', description: 'Fresh thinking and practical support for brands ready to grow.' },
 ];
 
 const processSteps = [
-  { title: 'Discover', description: 'We learn your business, audience and goals.', label: 'RESEARCH', icon: Compass },
-  { title: 'Define', description: 'Positioning, strategy and creative direction.', label: 'STRATEGY', icon: Target },
-  { title: 'Design', description: 'Identity, visuals and content.', label: 'CREATIVE', icon: Pencil },
-  { title: 'Deploy', description: 'Launch across print, digital and ad platforms.', label: 'LAUNCH', icon: Rocket },
-  { title: 'Deliver Results', description: 'Track, optimize and grow.', label: 'IMPACT & GROWTH', icon: TrendingUp },
+  { title: 'Discover', description: 'We learn what makes your business different, who you want to reach and where you want to go.', label: 'RESEARCH' },
+  { title: 'Define', description: 'We shape your positioning, strategy and creative direction into a clear plan.', label: 'STRATEGY' },
+  { title: 'Design', description: 'We build an identity, visuals and content that feel unmistakably yours.', label: 'CREATIVE' },
+  { title: 'Deploy', description: 'We launch across print, digital and ad platforms with a consistent brand story.', label: 'LAUNCH' },
+  { title: 'Deliver Results', description: 'We track performance, optimize campaigns and help your brand keep growing.', label: 'IMPACT & GROWTH' },
 ];
 
 export default function About() {
@@ -67,19 +67,26 @@ export default function About() {
           <span className="about-why__eyebrow"><i /> WHY LUMIVISTA</span>
           <h2 id="about-why-title">Startup Energy, <span>Big Ideas</span></h2>
           <div className="about-why__grid">
-            {reasons.map(({ icon: Icon, title }) => (
-              <Card as="article" className="about-why__card" elevation="raised" padding="md" hover key={title}>
+            {reasons.map(({ icon: Icon, title, description }, index) => (
+              <Card as="article" className="about-why__card" elevation="raised" padding="md" key={title}>
                 <CardBody>
                   <span className="about-why__icon"><Icon strokeWidth={1.8} /></span>
-                  <h3>{title}</h3>
+                  <div className="about-why__copy">
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <Link className="about-why__link" to="/contact">Learn more <span aria-hidden="true">→</span></Link>
                 </CardBody>
               </Card>
             ))}
-            <Card as="article" className="about-why__card about-why__values" elevation="raised" padding="md" hover>
+            <Card as="article" className="about-why__card about-why__values" elevation="raised" padding="md">
               <CardBody>
-              <span className="about-why__icon"><Leaf strokeWidth={1.8} /></span>
-              <h3>Our values</h3>
-              {/* <p>Clarity · Creativity · Honesty · Results</p> */}
+                <span className="about-why__icon"><Leaf strokeWidth={1.8} /></span>
+                <div className="about-why__copy">
+                  <h3>Our values</h3>
+                  <p>Clarity, creativity, honesty and results guide every project we take on.</p>
+                </div>
+                <Link className="about-why__link" to="/contact">Learn more <span aria-hidden="true">→</span></Link>
               </CardBody>
             </Card>
           </div>
@@ -88,11 +95,10 @@ export default function About() {
           <span className="about-process__eyebrow"><i /> OUR PROCESS</span>
           <h2 id="about-process-title">From Idea to <span>Impact</span></h2>
           <ol className="about-process__steps">
-            {processSteps.map(({ title, description, label, icon: Icon }, index) => (
-              <Card as="li" className="about-process__step" elevation="raised" padding="md" hover interactive key={title} tabIndex={0}>
+            {processSteps.map(({ title, description, label }, index) => (
+              <Card as="li" className="about-process__step" elevation="raised" padding="md" key={title}>
                 <CardBody>
                   <span className="about-process__number">{index + 1}</span>
-                  <span className="about-process__icon"><Icon strokeWidth={1.7} aria-hidden="true" /></span>
                   <h3>{title}</h3>
                   <p>{description}</p>
                   <small>{label}</small>
@@ -106,7 +112,7 @@ export default function About() {
             <h2>Let’s build a brand that shines.</h2>
             <p>Book a free 20-minute discovery call.</p>
           </div>
-          <Link className="closing-cta__button" to="/contact">Book a Free Call ↗</Link>
+          <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
         </section>
       </main>
   );

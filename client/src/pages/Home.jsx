@@ -25,7 +25,12 @@ export default function App() {
   return (
     <main id="home" className="site-shell">
       <section className="home-hero-image" aria-label="Lumivista brand and creative services">
-        <img src={homeHero} alt="Lumivista brand and creative services" />
+        <div className="home-hero-art-collage">
+          <img src={homeHero} alt="Lumivista brand and creative services" />
+        </div>
+        <div className="home-hero-art-building" aria-hidden="true">
+          <img src={homeHero} alt="" />
+        </div>
         <div className="home-hero-copy">
           <div className="home-hero-copy__eyebrow"><i /> BRAND <span>/</span> DESIGN <span>/</span> MARKETING</div>
           <h1>Crafting Brands<br />That <span>Connect</span></h1>

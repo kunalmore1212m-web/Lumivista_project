@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -54,12 +54,6 @@ function CaseStudyDetail({ study }) {
 
   return (
     <section className="cs-selected" aria-label={`${study.client} case study`}>
-      <nav className="cs-crumbs" aria-label="Breadcrumb">
-        <ChevronLeft aria-hidden="true" className="cs-crumbs__back" />
-        <Link to="/work">Work</Link>
-        <ChevronRight aria-hidden="true" className="cs-crumbs__sep" />
-        <span aria-current="page">{study.client}</span>
-      </nav>
       <div className="cs-detail-layout">
         <div className="cs-detail-copy">
           <header className="cs-project-heading">

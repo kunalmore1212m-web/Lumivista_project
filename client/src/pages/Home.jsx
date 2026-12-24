@@ -25,9 +25,6 @@ export default function App() {
   return (
     <main id="home" className="site-shell">
       <section className="home-hero-image" aria-label="Lumivista brand and creative services">
-        <div className="home-hero-art-collage">
-          <img src={homeHero} alt="Lumivista brand and creative services" />
-        </div>
         <div className="home-hero-art-building" aria-hidden="true">
           <img src={homeHero} alt="" />
         </div>
@@ -40,6 +37,9 @@ export default function App() {
             <Link className="button button--secondary" to="/videos">Watch Showreel</Link>
           </div>
           <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
+        </div>
+        <div className="home-hero-art-collage">
+          <img src={homeHero} alt="Lumivista brand and creative services" />
         </div>
         <div className="home-hero-services" aria-labelledby="home-hero-services-title">
           <div className="home-hero-services__heading">

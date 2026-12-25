@@ -123,9 +123,11 @@ export default function CaseStudies() {
             ))}
           </div>
           {!showAllStudies && studies.length > 3 && (
-            <button className="cs-show-more" type="button" onClick={() => setShowAllStudies(true)}>
-              Show more case studies <ChevronRight aria-hidden="true" />
-            </button>
+            <div className="cs-show-more-wrap">
+              <button className="cs-show-more" type="button" onClick={() => setShowAllStudies(true)}>
+                Show more case studies <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
           )}
           <section className="closing-cta cs-closing-cta" aria-label="Book a discovery call">
             <div className="closing-cta__copy">

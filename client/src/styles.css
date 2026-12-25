@@ -8119,39 +8119,16 @@ main > section > h2 {
   gap: 0 !important;
 }
 
-main h1 {
-  font-size: clamp(38px, 5.5vw, 76px) !important;
+#root main h1 {
   font-weight: 800 !important;
-  line-height: .98 !important;
-  letter-spacing: -.055em !important;
 }
 
-main h2 {
-  font-size: clamp(24px, 2.8vw, 38px) !important;
+#root main h2 {
   font-weight: 800 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -.045em !important;
 }
 
-main h3 {
-  font-size: clamp(18px, 1.7vw, 25px) !important;
+#root main h3 {
   font-weight: 750 !important;
-  line-height: 1.16 !important;
-  letter-spacing: -.035em !important;
-}
-
-@media (max-width: 600px) {
-  main h1 {
-    font-size: clamp(32px, 8.5vw, 42px) !important;
-  }
-
-  main h2 {
-    font-size: clamp(23px, 6vw, 30px) !important;
-  }
-
-  main h3 {
-    font-size: clamp(18px, 4.8vw, 22px) !important;
-  }
 }
 
 @media (min-width: 768px) {
@@ -8591,11 +8568,6 @@ body {
   font-size: var(--type-section-heading) !important;
   line-height: 1.14 !important;
   letter-spacing: -.035em;
-}
-
-.home-hero-services h2 {
-  font-size: clamp(32px, 3vw, 44px) !important;
-  line-height: 1.08 !important;
 }
 
 .work-project__copy h2,
@@ -11522,35 +11494,6 @@ body {
 }
 
 /* ---------------- Typography Consistency ---------------- */
-.site-shell h1,
-.about-page .about-hero h1,
-.services-page .services-hero h1,
-.work-page .work-hero h1,
-.vid-page .vid-hero h1,
-.ct .ct-intro h1,
-.cs .cs-project-heading h1,
-.cs .cs-hero__card h1 {
-  font-size: var(--type-hero-h1) !important;
-  font-weight: 800 !important;
-  line-height: 1.02 !important;
-  letter-spacing: -0.048em !important;
-  text-wrap: balance;
-}
-
-.site-shell h2:not(.closing-cta h2),
-.about-page h2:not(.footer-column h2):not(.closing-cta h2),
-.services-page h2:not(.footer-column h2):not(.closing-cta h2):not(.services-list__visual-orbit h2),
-.work-page h2:not(.footer-column h2):not(.work-project__copy h2):not(.closing-cta h2),
-.cs h2:not(.footer-column h2):not(.cs-item h2):not(.closing-cta h2),
-.vid-page h2:not(.footer-column h2):not(.vid-card__caption h2):not(.vid-dialog__message h2):not(.closing-cta h2),
-.ct h2:not(.footer-column h2):not(.ct-form h2):not(.closing-cta h2) {
-  font-size: var(--type-section-h2) !important;
-  font-weight: 800 !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.038em !important;
-  text-wrap: balance;
-}
-
 .site-shell p,
 .about-page p,
 .services-page p,
@@ -11609,26 +11552,6 @@ body {
   font-weight: 800 !important;
   line-height: 1.3 !important;
   letter-spacing: 0.14em !important;
-}
-
-/* Consistent card headings */
-.about-page .about-why__card h3,
-.about-page .about-process__step h3,
-.services-page .services-list__row.service-row .services-list__content h3,
-.work-project__copy h2,
-.vid-card__caption h2,
-.cs-item h2 {
-  font-size: var(--type-card-h3) !important;
-  font-weight: 750 !important;
-  line-height: 1.24 !important;
-  letter-spacing: -0.025em !important;
-}
-
-.services-page .services-expertise__card h3 {
-  font-size: clamp(22px, 1.85vw, 28px) !important;
-  font-weight: 800 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.03em !important;
 }
 
 /* Closing CTA bars & Contact form heading consistency */
@@ -13526,10 +13449,10 @@ body,
    Home Hero Responsive Grid Integration Using hero1 & hero2 (<= 760px)
    Compact two-column mobile structure:
      [ Eyebrow ]
-     [ Heading + Description ] [ Branding Image ]
-     [          Book a Free Call                ]
-     [          Watch Showreel                  ]
-     [             Specialties                  ]
+     [ Heading ] [ Branding Image ]
+     [        Description         ]
+     [ Book a Free Call | Watch Showreel ]
+     [          Specialties       ]
    Desktop (>= 901px) and tablet (761px-900px) remain untouched.
    ========================================================================== */
 @media (max-width: 760px) {
@@ -13537,13 +13460,13 @@ body,
     position: relative !important;
     isolation: isolate !important;
     display: grid !important;
-    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr) !important;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
     grid-template-rows: auto auto auto auto auto !important;
     align-items: center !important;
-    column-gap: 10px !important;
+    column-gap: 8px !important;
     row-gap: 0 !important;
     min-height: 0 !important;
-    padding: 20px 0 18px var(--page-pad) !important;
+    padding: 18px 0 18px var(--page-pad) !important;
     overflow: hidden !important;
     background:
       radial-gradient(ellipse 72% 72% at 88% 42%, rgba(8, 196, 228, 0.14) 0%, rgba(16, 178, 218, 0.05) 52%, transparent 74%),
@@ -13566,7 +13489,7 @@ body,
     position: relative !important;
     z-index: 2 !important;
     padding-right: var(--page-pad) !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 10px !important;
   }
 
   .home-hero-copy h1 {
@@ -13574,25 +13497,28 @@ body,
     grid-row: 2 !important;
     position: relative !important;
     z-index: 2 !important;
-    align-self: end !important;
+    align-self: center !important;
     max-width: 100% !important;
     padding-right: 0 !important;
-    margin: 0 0 8px !important;
+    margin: 0 !important;
+    font-size: clamp(28px, 8.4vw, 38px) !important;
+    line-height: 1.04 !important;
   }
 
   .home-hero-copy > p {
-    grid-column: 1 !important;
+    grid-column: 1 / -1 !important;
     grid-row: 3 !important;
     position: relative !important;
     z-index: 2 !important;
     align-self: start !important;
     max-width: 100% !important;
-    margin: 0 !important;
+    padding-right: var(--page-pad) !important;
+    margin: 12px 0 0 !important;
   }
 
   .home-hero-art-collage {
     grid-column: 2 !important;
-    grid-row: 2 / 4 !important;
+    grid-row: 2 !important;
     order: initial !important;
     position: relative !important;
     top: auto !important;
@@ -13602,7 +13528,7 @@ body,
     z-index: 1 !important;
     align-self: center !important;
     justify-self: end !important;
-    width: 114% !important;
+    width: 112% !important;
     max-width: 360px !important;
     height: auto !important;
     aspect-ratio: 1.89 / 1 !important;
@@ -13642,18 +13568,22 @@ body,
     grid-row: 4 !important;
     position: relative !important;
     z-index: 2 !important;
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-items: stretch !important;
     width: 100% !important;
     padding-right: var(--page-pad) !important;
-    margin-top: 14px !important;
+    margin-top: 16px !important;
     gap: 10px !important;
   }
 
   .home-hero-copy__actions .button {
     width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: 10px !important;
     justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(12.5px, 3.4vw, 14px) !important;
   }
 
   .home-hero-copy__specialties {
@@ -13664,11 +13594,11 @@ body,
     justify-self: center !important;
     justify-content: center !important;
     text-align: center !important;
-    width: fit-content !important;
-    max-width: calc(100% - var(--page-pad)) !important;
-    padding-left: 10px !important;
-    padding-right: 0 !important;
-    margin: 12px var(--page-pad) 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: var(--page-pad) !important;
+    margin: 14px 0 0 !important;
   }
 
   .home-hero-bottom {
@@ -13709,7 +13639,7 @@ body,
 
 @media (max-width: 430px) {
   .home-hero-top {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr) !important;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
     column-gap: 6px !important;
   }
 }
@@ -14219,1151 +14149,5 @@ body,
   .services-page .services-list__row:nth-child(4).service-row::after {
     right: auto;
     left: -7px;
-  }
-}
-
-/* ==========================================================================
-   About Page Hero Seamless Blending, Subtle Depth Accents & Card Cleanup
-   Hero height stays strictly unchanged across every screen size.
-   ========================================================================== */
-
-@keyframes about-hero-float-slow {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(0, -10px, 0) scale(1.03); }
-}
-
-@keyframes about-hero-float-alt {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(-8px, 8px, 0) rotate(2deg); }
-}
-
-/* All backdrop layers are strictly absolute inside .about-hero so height never grows */
-.about-page .about-hero__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.about-page .about-hero__glow {
-  position: absolute;
-  top: -18%;
-  right: 2%;
-  width: clamp(360px, 46vw, 760px);
-  height: 136%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 54% 52%,
-    rgba(20, 191, 214, 0.24) 0%,
-    rgba(22, 143, 202, 0.12) 38%,
-    rgba(244, 249, 252, 0) 72%
-  );
-  filter: blur(26px);
-  animation: about-hero-float-slow 12s ease-in-out infinite;
-}
-
-.about-page .about-hero__blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(36px);
-  will-change: transform;
-}
-
-.about-page .about-hero__blob--one {
-  top: -22%;
-  right: 12%;
-  width: clamp(240px, 28vw, 440px);
-  height: clamp(240px, 28vw, 440px);
-  background: radial-gradient(circle, rgba(8, 196, 228, 0.22) 0%, rgba(8, 196, 228, 0) 72%);
-  animation: about-hero-float-alt 14s ease-in-out infinite;
-}
-
-.about-page .about-hero__blob--two {
-  bottom: -26%;
-  right: -2%;
-  width: clamp(260px, 32vw, 500px);
-  height: clamp(220px, 26vw, 400px);
-  background: radial-gradient(circle, rgba(22, 143, 202, 0.2) 0%, rgba(22, 143, 202, 0) 72%);
-  animation: about-hero-float-slow 16s ease-in-out -3s infinite;
-}
-
-.about-page .about-hero__blob--three {
-  top: 16%;
-  right: 30%;
-  width: clamp(160px, 18vw, 280px);
-  height: clamp(160px, 18vw, 280px);
-  background: radial-gradient(circle, rgba(140, 232, 247, 0.26) 0%, rgba(140, 232, 247, 0) 70%);
-  animation: about-hero-float-alt 11s ease-in-out -5s infinite;
-}
-
-.about-page .about-hero__dots {
-  position: absolute;
-  inset: 0;
-  left: 38%;
-  opacity: 0.55;
-  background-image: radial-gradient(rgba(18, 184, 220, 0.34) 1.35px, transparent 1.35px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 72% 52%, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 86%);
-  mask-image: radial-gradient(ellipse 68% 72% at 72% 52%, #000 0%, rgba(0, 0, 0, 0.45) 52%, transparent 86%);
-}
-
-.about-page .about-hero__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.85;
-  animation: about-hero-float-slow 18s ease-in-out -2s infinite;
-}
-
-/* Soft, wide four-edge feathered mask on aboutHero.png so zero hard cuts show */
-.about-page .about-hero__art {
-  position: absolute !important;
-  inset: 0 !important;
-  left: auto !important;
-  right: 0 !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  z-index: 1 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: right 52% !important;
-  opacity: 0.94 !important;
-  mix-blend-mode: multiply;
-  filter: saturate(1.06) contrast(1.03);
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.35) 56%, rgba(0, 0, 0, 0.85) 68%, #000 78%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 14%, #000 28%, #000 78%, rgba(0, 0, 0, 0.72) 92%, rgba(0, 0, 0, 0.34) 100%) !important;
-  -webkit-mask-composite: source-in !important;
-  mask-image:
-    linear-gradient(to right, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.35) 56%, rgba(0, 0, 0, 0.85) 68%, #000 78%, #000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 14%, #000 28%, #000 78%, rgba(0, 0, 0, 0.72) 92%, rgba(0, 0, 0, 0.34) 100%) !important;
-  mask-composite: intersect !important;
-}
-
-/* Additional seamless edge vignette overlay matching #f4f9fc hero background */
-.about-page .about-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: block !important;
-  pointer-events: none;
-  background:
-    linear-gradient(to right, #f4f9fc 0%, rgba(244, 249, 252, 0.94) 38%, rgba(244, 249, 252, 0.42) 58%, rgba(244, 249, 252, 0) 76%, rgba(244, 249, 252, 0.45) 100%),
-    linear-gradient(to bottom, rgba(244, 249, 252, 0.72) 0%, rgba(244, 249, 252, 0) 20%, rgba(244, 249, 252, 0) 72%, rgba(244, 249, 252, 0.4) 90%, rgba(244, 249, 252, 0.68) 100%) !important;
-}
-
-.about-page .about-hero__copy {
-  position: relative !important;
-  z-index: 3 !important;
-}
-
-/* Remove arrow & hover motion from "Learn more" on all six Why Lumivista cards */
-.about-page .about-why__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  margin: 2px auto 0;
-  text-align: center;
-  transition: color 180ms ease;
-}
-
-.about-page .about-why__link::before,
-.about-page .about-why__link::after,
-.about-page .about-why__link span,
-.about-page .about-why__link svg {
-  display: none !important;
-  content: none !important;
-}
-
-.about-page .about-why__link:hover,
-.about-page .about-why__link:focus-visible {
-  transform: none !important;
-  color: #a4f3ff;
-}
-
-/* Responsive grid & hero image balancing: 1920 / 1440 / 1366 / 1024 / 768 / 390 / 360 */
-@media (min-width: 1025px) {
-  .about-page .about-why__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (max-width: 1024px) {
-  .about-page .about-why__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .about-page .about-hero__art {
-    width: 74% !important;
-    opacity: 0.78 !important;
-    object-position: right 54% !important;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 26%, #000 58%, #000 88%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%) !important;
-    mask-image:
-      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.3) 26%, #000 58%, #000 88%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 22%, #000 66%, transparent 100%) !important;
-  }
-
-  .about-page .about-hero__dots {
-    left: 44%;
-    opacity: 0.42;
-  }
-}
-
-@media (max-width: 768px) {
-  .about-page .about-hero__art {
-    width: 68% !important;
-    opacity: 0.62 !important;
-  }
-
-  .about-page .about-hero__glow {
-    right: -6%;
-    opacity: 0.85;
-  }
-
-  .about-page .about-hero__blob {
-    opacity: 0.75;
-  }
-}
-
-@media (max-width: 600px) {
-  .about-page .about-why__grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .about-page .about-hero__art {
-    width: 100% !important;
-    opacity: 0.34 !important;
-    object-position: 82% 52% !important;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, transparent 24%, rgba(0, 0, 0, 0.55) 56%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, rgba(0, 0, 0, 0.42) 100%) !important;
-    mask-image:
-      linear-gradient(to right, transparent 0%, transparent 24%, rgba(0, 0, 0, 0.55) 56%, #000 82%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, rgba(0, 0, 0, 0.42) 100%) !important;
-  }
-
-  .about-page .about-hero::after {
-    background:
-      linear-gradient(to right, #f4f9fc 0%, rgba(244, 249, 252, 0.94) 56%, rgba(244, 249, 252, 0.58) 100%),
-      linear-gradient(to bottom, rgba(244, 249, 252, 0.7) 0%, rgba(244, 249, 252, 0) 20%, rgba(244, 249, 252, 0) 74%, rgba(244, 249, 252, 0.58) 100%) !important;
-  }
-
-  .about-page .about-hero__dots {
-    left: 20%;
-    opacity: 0.28;
-  }
-
-  .about-page .about-hero__lines {
-    opacity: 0.45;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-page .about-hero__glow,
-  .about-page .about-hero__blob,
-  .about-page .about-hero__lines {
-    animation: none !important;
-  }
-}
-
-/* ==========================================================================
-   Shiny Button (@designali-in) & Uniform Button Size Across Entire Site
-   All CTA buttons share identical height, width, padding, radius & shine.
-   ========================================================================== */
-
-@property --gradient-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@property --gradient-angle-offset {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@property --gradient-percent {
-  syntax: "<percentage>";
-  initial-value: 5%;
-  inherits: false;
-}
-
-@property --gradient-shine {
-  syntax: "<color>";
-  initial-value: #ffffff;
-  inherits: false;
-}
-
-@keyframes shiny-gradient-angle {
-  to {
-    --gradient-angle: 360deg;
-  }
-}
-
-@keyframes shiny-shimmer {
-  to {
-    rotate: 360deg;
-  }
-}
-
-@keyframes shiny-breathe {
-  from, to {
-    scale: 1;
-  }
-  50% {
-    scale: 1.2;
-  }
-}
-
-:root {
-  --btn-width: 196px;
-  --btn-height: 46px;
-  --btn-radius: 999px;
-  --btn-font-size: 13.5px;
-}
-
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-) {
-  --shiny-cta-bg: #071d2c;
-  --shiny-cta-bg-subtle: #0f3a54;
-  --shiny-cta-fg: #ffffff;
-  --shiny-cta-highlight: #14bfd6;
-  --shiny-cta-highlight-subtle: #8ef2ff;
-  --animation: shiny-gradient-angle linear infinite;
-  --duration: 3s;
-  --shadow-size: 2px;
-  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
-
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
-  width: var(--btn-width) !important;
-  min-width: var(--btn-width) !important;
-  max-width: 100% !important;
-  height: var(--btn-height) !important;
-  min-height: var(--btn-height) !important;
-  padding: 0 16px !important;
-  border: 1px solid transparent !important;
-  border-radius: var(--btn-radius) !important;
-  font-family: inherit !important;
-  font-size: var(--btn-font-size) !important;
-  line-height: 1.15 !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.01em;
-  text-align: center !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-  cursor: pointer;
-  outline-offset: 4px;
-  color: var(--shiny-cta-fg) !important;
-  background:
-    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
-    conic-gradient(
-      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      transparent,
-      var(--shiny-cta-highlight) var(--gradient-percent),
-      var(--gradient-shine) calc(var(--gradient-percent) * 2),
-      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
-      transparent calc(var(--gradient-percent) * 4)
-    ) border-box !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-bg-subtle),
-    0 8px 20px rgba(7, 29, 44, 0.16) !important;
-  transition: var(--transition) !important;
-  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow, translate !important;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused !important;
-  animation-composition: add;
-  filter: none !important;
-  transform: none !important;
-}
-
-/* Subtle navy lift on dark Contact form */
-.ct .ct-form button {
-  --shiny-cta-bg: #0b2e45;
-  --shiny-cta-bg-subtle: #145070;
-  justify-self: center;
-}
-
-/* Dots pattern & inner shimmer layers */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::before,
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::after {
-  content: "" !important;
-  display: block !important;
-  pointer-events: none;
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  z-index: -1;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
-}
-
-/* Dots pattern */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::before {
-  --size: calc(100% - var(--shadow-size) * 3);
-  --position: 2px;
-  --space: calc(var(--position) * 2);
-  width: var(--size);
-  height: var(--size);
-  background: radial-gradient(
-    circle at var(--position) var(--position),
-    #ffffff calc(var(--position) / 4),
-    transparent 0
-  ) padding-box;
-  background-size: var(--space) var(--space);
-  background-repeat: space;
-  -webkit-mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  border-radius: inherit;
-  opacity: 0.36;
-}
-
-/* Inner shimmer */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::after {
-  --animation: shiny-shimmer linear infinite;
-  width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(
-    -50deg,
-    transparent,
-    var(--shiny-cta-highlight),
-    transparent
-  );
-  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  opacity: 0.55;
-}
-
-/* Keep text & icons cleanly above animated layers */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-) > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Hover / focus-visible / active states */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):is(:hover, :focus-visible) {
-  --gradient-percent: 20%;
-  --gradient-angle-offset: 95deg;
-  --gradient-shine: var(--shiny-cta-highlight-subtle);
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-highlight),
-    inset 0 -10px 26px rgba(20, 191, 214, 0.35),
-    0 12px 28px rgba(14, 174, 204, 0.3) !important;
-  animation-play-state: running !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):is(:hover, :focus-visible)::before,
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):is(:hover, :focus-visible)::after {
-  animation-play-state: running !important;
-}
-
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):active {
-  translate: 0 1px;
-}
-
-.services-page .services-expertise__card a {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.services-page .services-list__row.service-row .services-list__link svg,
-.cs-show-more svg {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
-}
-
-/* Mobile stacked buttons fill container cleanly */
-@media (max-width: 760px) {
-  :is(
-    .home-hero-copy__actions .button,
-    .closing-cta .closing-cta__button,
-    .about-page .about-process__cta .closing-cta__button,
-    .services-page .services-performance__cta > a,
-    .ct .ct-form button
-  ) {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-}
-
-/* Prevent overflow on very narrow screens */
-@media (max-width: 360px) {
-  :is(
-    .featured-work__button,
-    .cs-show-more,
-    .services-page .services-list__row.service-row .services-list__link,
-    .services-page .services-expertise__card a
-  ) {
-    white-space: normal !important;
-    height: auto !important;
-    min-height: var(--btn-height) !important;
-    padding: 10px 14px !important;
-  }
-}
-
-/* Reduced motion: disable rotating shine animations cleanly */
-@media (prefers-reduced-motion: reduce) {
-  :is(
-    .shiny-cta,
-    .header-cta,
-    .button,
-    .button--primary,
-    .button--secondary,
-    .featured-work__button,
-    .closing-cta .closing-cta__button,
-    .about-page .about-process__cta .closing-cta__button,
-    .services-page .services-performance__cta > a,
-    .services-page .services-list__row.service-row .services-list__link,
-    .services-page .services-expertise__card a,
-    .cs-show-more,
-    .ct .ct-form button
-  ),
-  :is(
-    .shiny-cta,
-    .header-cta,
-    .button,
-    .button--primary,
-    .button--secondary,
-    .featured-work__button,
-    .closing-cta .closing-cta__button,
-    .about-page .about-process__cta .closing-cta__button,
-    .services-page .services-performance__cta > a,
-    .services-page .services-list__row.service-row .services-list__link,
-    .services-page .services-expertise__card a,
-    .cs-show-more,
-    .ct .ct-form button
-  )::before,
-  :is(
-    .shiny-cta,
-    .header-cta,
-    .button,
-    .button--primary,
-    .button--secondary,
-    .featured-work__button,
-    .closing-cta .closing-cta__button,
-    .about-page .about-process__cta .closing-cta__button,
-    .services-page .services-performance__cta > a,
-    .services-page .services-list__row.service-row .services-list__link,
-    .services-page .services-expertise__card a,
-    .cs-show-more,
-    .ct .ct-form button
-  )::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* Apply the same Shiny Button effect to Work page category filter buttons */
-.work-page .work-filter {
-  --shiny-cta-bg: #071d2c;
-  --shiny-cta-bg-subtle: #0f3a54;
-  --shiny-cta-fg: #eaf8fc;
-  --shiny-cta-highlight: #14bfd6;
-  --shiny-cta-highlight-subtle: #8ef2ff;
-  --animation: shiny-gradient-angle linear infinite;
-  --duration: 3s;
-  --shadow-size: 2px;
-  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
-
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  min-width: 0;
-  height: var(--btn-height);
-  min-height: var(--btn-height);
-  padding: 0 22px;
-  border: 1px solid transparent !important;
-  border-radius: var(--btn-radius) !important;
-  font-family: inherit;
-  font-size: var(--btn-font-size);
-  line-height: 1.15;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  color: var(--shiny-cta-fg) !important;
-  background:
-    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
-    conic-gradient(
-      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      transparent,
-      var(--shiny-cta-highlight) var(--gradient-percent),
-      var(--gradient-shine) calc(var(--gradient-percent) * 2),
-      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
-      transparent calc(var(--gradient-percent) * 4)
-    ) border-box !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-bg-subtle),
-    0 8px 20px rgba(7, 29, 44, 0.14) !important;
-  transition: var(--transition);
-  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow, translate;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
-  transform: none;
-}
-
-.work-page .work-filter::before,
-.work-page .work-filter::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  z-index: -1;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
-}
-
-.work-page .work-filter::before {
-  --size: calc(100% - var(--shadow-size) * 3);
-  --position: 2px;
-  --space: calc(var(--position) * 2);
-  width: var(--size);
-  height: var(--size);
-  background: radial-gradient(
-    circle at var(--position) var(--position),
-    #ffffff calc(var(--position) / 4),
-    transparent 0
-  ) padding-box;
-  background-size: var(--space) var(--space);
-  background-repeat: space;
-  -webkit-mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  border-radius: inherit;
-  opacity: 0.36;
-}
-
-.work-page .work-filter::after {
-  --animation: shiny-shimmer linear infinite;
-  width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(
-    -50deg,
-    transparent,
-    var(--shiny-cta-highlight),
-    transparent
-  );
-  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  opacity: 0.52;
-}
-
-/* Clear active state for selected filter */
-.work-page .work-filter--active {
-  --shiny-cta-bg: #071d2c;
-  --shiny-cta-bg-subtle: #0f3a54;
-  --shiny-cta-fg: #eaf8fc;
-  --gradient-percent: 5%;
-  --gradient-shine: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px #0f3a54,
-    0 8px 20px rgba(7, 29, 44, 0.14) !important;
-}
-
-.work-page .work-filter:is(:hover, :focus-visible) {
-  --gradient-percent: 20%;
-  --gradient-angle-offset: 95deg;
-  --gradient-shine: var(--shiny-cta-highlight-subtle);
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-highlight),
-    inset 0 -10px 24px rgba(20, 191, 214, 0.34),
-    0 12px 26px rgba(14, 174, 204, 0.3) !important;
-  animation-play-state: running;
-  transform: none;
-}
-
-.work-page .work-filter:is(:hover, :focus-visible)::before,
-.work-page .work-filter:is(:hover, :focus-visible)::after,
-.work-page .work-filter--active,
-.work-page .work-filter--active::before,
-.work-page .work-filter--active::after {
-  animation-play-state: running;
-}
-
-.work-page .work-filter:active {
-  translate: 0 1px;
-}
-
-@media (max-width: 640px) {
-  .work-page .work-filter {
-    height: 40px;
-    min-height: 40px;
-    padding: 0 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-page .work-filter,
-  .work-page .work-filter::before,
-  .work-page .work-filter::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* ==========================================================================
-   About Page: Compact Aligned Process Cards, Dark Feature Cards & Bold Strip
-   ========================================================================== */
-
-/* ---- 1. Highlight Strip (Creative Brand Thinking, etc.) ---- */
-.about-page .about-highlights {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  gap: 0 !important;
-  padding: 24px !important;
-  border: 1px solid #c6e5ea !important;
-  border-top: 3px solid #14bfd6 !important;
-  border-radius: 20px !important;
-  background: linear-gradient(135deg, #f7fcfd 0%, #edf8fa 56%, #e5f4f7 100%) !important;
-  box-shadow: 0 12px 28px rgba(7, 29, 44, 0.08), 0 3px 10px rgba(8, 126, 160, 0.06) !important;
-}
-
-.about-page .about-highlight {
-  min-width: 0;
-  min-height: 0;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 14px !important;
-  padding: 6px 18px !important;
-  border-right: 1px solid rgba(8, 83, 104, 0.16) !important;
-  border-bottom: 0 !important;
-}
-
-.about-page .about-highlight:last-child {
-  border-right: 0 !important;
-}
-
-.about-page .about-highlight__icon {
-  flex: 0 0 46px !important;
-  width: 46px !important;
-  height: 46px !important;
-  display: grid !important;
-  place-items: center !important;
-  border: 0 !important;
-  border-radius: 13px !important;
-  color: #ffffff !important;
-  background: linear-gradient(135deg, #1ad0e6 0%, #0b9bc0 100%) !important;
-  box-shadow: 0 8px 18px rgba(20, 191, 214, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-}
-
-.about-page .about-highlight__icon svg {
-  width: 24px !important;
-  height: 24px !important;
-  stroke-width: 2 !important;
-}
-
-.about-page .about-highlight strong {
-  color: #17384b !important;
-  font-size: 16.5px !important;
-  line-height: 1.28 !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
-  text-align: left;
-}
-
-/* ---- 2. Dark Feature Cards (Startup Energy, Big Ideas) ---- */
-.about-page .about-why__grid {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  align-items: stretch !important;
-  gap: var(--card-gap) !important;
-}
-
-.about-page .about-why__card {
-  height: 100% !important;
-  min-height: 0 !important;
-  padding: 24px 20px !important;
-  border-radius: 20px !important;
-}
-
-.about-page .about-why__card .mors-card-body {
-  display: flex !important;
-  height: 100% !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
-  text-align: center !important;
-}
-
-.about-page .about-why__copy {
-  width: 100% !important;
-  max-width: none !important;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.about-page .about-why__card h3 {
-  margin: 0 !important;
-  font-size: 18px !important;
-  line-height: 1.25 !important;
-  white-space: nowrap !important;
-}
-
-.about-page .about-why__card p {
-  margin: 0 !important;
-  font-size: 14px !important;
-  line-height: 1.45 !important;
-  white-space: nowrap !important;
-  color: rgba(245, 252, 255, 0.86) !important;
-}
-
-/* Ensure no stray link ever shows on feature cards */
-.about-page .about-why__link {
-  display: none !important;
-}
-
-/* ---- 3. Process Cards (Discover to Deliver Results) ---- */
-.about-page .about-process__steps {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  align-items: stretch !important;
-  gap: var(--card-gap) !important;
-  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
-  margin-inline: auto !important;
-  padding: 0 !important;
-  list-style: none !important;
-}
-
-.about-page .about-process__step {
-  box-sizing: border-box !important;
-  flex: 0 0 calc((100% - 4 * var(--card-gap)) / 5) !important;
-  width: calc((100% - 4 * var(--card-gap)) / 5) !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  padding: 24px 18px !important;
-  border-radius: 18px !important;
-}
-
-.about-page .about-process__step .mors-card-body {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  height: 100% !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-
-.about-page .about-process__number {
-  position: static !important;
-  top: auto !important;
-  left: auto !important;
-  transform: none !important;
-  flex: 0 0 40px !important;
-  width: 40px !important;
-  height: 40px !important;
-  margin: 0 !important;
-  font-size: 15px !important;
-}
-
-.about-page .about-process__step h3 {
-  position: static !important;
-  margin: 0 !important;
-  font-size: 18px !important;
-  line-height: 1.25 !important;
-  white-space: nowrap !important;
-}
-
-.about-page .about-process__step p {
-  position: static !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-height: calc(3 * 1.6em) !important;
-  margin: 0 !important;
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-  white-space: normal !important;
-  color: #4f6473 !important;
-  overflow-wrap: break-word !important;
-}
-
-.about-page .about-process__step small {
-  margin-top: auto !important;
-  padding: 5px 11px !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.05em !important;
-  white-space: nowrap !important;
-}
-
-/* ---- 4. Responsive Column Switches (Keep Text Size Crisp, Change Columns) ---- */
-
-/* Laptop & Tablet (<= 1279px): Process -> 3 columns with last row centered */
-@media (max-width: 1279px) {
-  .about-page .about-process__step {
-    flex: 0 0 calc((100% - 2 * var(--card-gap)) / 3) !important;
-    width: calc((100% - 2 * var(--card-gap)) / 3) !important;
-  }
-}
-
-/* Tablet (<= 1024px): Feature Cards -> 2 columns, Highlight Strip -> 2x2 */
-@media (max-width: 1024px) {
-  .about-page .about-why__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .about-page .about-highlights {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    padding: 20px !important;
-  }
-
-  .about-page .about-highlight {
-    justify-content: flex-start !important;
-    padding: 14px 16px !important;
-    border-right: 0 !important;
-    border-bottom: 1px solid rgba(8, 83, 104, 0.14) !important;
-  }
-
-  .about-page .about-highlight:nth-child(odd) {
-    border-right: 1px solid rgba(142, 242, 255, 0.24) !important;
-  }
-
-  .about-page .about-highlight:nth-last-child(-n + 2) {
-    border-bottom: 0 !important;
-  }
-}
-
-/* Mobile (<= 640px): Process -> 1 col, Feature Cards -> 1 col, Strip -> stacked */
-@media (max-width: 640px) {
-  .about-page .about-process__step {
-    flex: 0 0 100% !important;
-    width: 100% !important;
-  }
-
-  .about-page .about-why__grid,
-  .about-page .about-highlights {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .about-page .about-highlights {
-    padding: 16px 18px !important;
-  }
-
-  .about-page .about-highlight,
-  .about-page .about-highlight:nth-child(odd) {
-    justify-content: flex-start !important;
-    padding: 12px 4px !important;
-    border-right: 0 !important;
-    border-bottom: 1px solid rgba(8, 83, 104, 0.14) !important;
-  }
-
-  .about-page .about-highlight:last-child {
-    border-bottom: 0 !important;
-  }
-
-  .about-page .about-highlight strong {
-    font-size: 16px !important;
-  }
-}
-
-/* Very narrow phones (<= 420px): allow wrapping safely so nothing overflows/clips */
-@media (max-width: 420px) {
-  .about-page .about-why__card h3,
-  .about-page .about-why__card p,
-  .about-page .about-process__step h3,
-  .about-page .about-process__step p {
-    white-space: normal !important;
   }
 }

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
 import logo from "../assets/logo.png";
 
 function Footer() {
@@ -6,7 +7,7 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link className="footer-logo" to="/" target="_blank" rel="noopener noreferrer" aria-label="Lumivista home">
+          <Link className="footer-logo" to="/" aria-label="Lumivista home">
             <img src={logo} alt="Lumivista — Illuminate. Inspire. Impact." />
           </Link>
           <p>Brand navigators, not just designers. Branding, digital and performance marketing for growing businesses.</p>
@@ -28,25 +29,25 @@ function Footer() {
 
         <nav className="footer-column" aria-label="Explore">
           <h2>Explore</h2>
-          <Link to="/about" target="_blank" rel="noopener noreferrer">About</Link>
-          <Link to="/work" target="_blank" rel="noopener noreferrer">Work</Link>
-          <Link to="/case-studies" target="_blank" rel="noopener noreferrer">Case Studies</Link>
-          <Link to="/videos" target="_blank" rel="noopener noreferrer">Videos</Link>
-          <Link to="/contact" target="_blank" rel="noopener noreferrer">Contact</Link>
+          <Link to="/about">About</Link>
+          <Link to="/work">Work</Link>
+          <Link to="/case-studies">Case Studies</Link>
+          <Link to="/videos">Videos</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
 
         <nav className="footer-column" aria-label="Services">
           <h2>Services</h2>
-          <Link to="/services" target="_blank" rel="noopener noreferrer">Branding &amp; Creative Design</Link>
-          <Link to="/services" target="_blank" rel="noopener noreferrer">Digital Marketing</Link>
-          <Link to="/services" target="_blank" rel="noopener noreferrer">Performance Marketing</Link>
-          <Link to="/services" target="_blank" rel="noopener noreferrer">Industrial Branding</Link>
+          <Link to="/services">Branding &amp; Creative Design</Link>
+          <Link to="/services">Digital Marketing</Link>
+          <Link to="/services">Performance Marketing</Link>
+          <Link to="/services">Industrial Branding</Link>
         </nav>
 
         <address className="footer-column footer-contact">
           <h2>Get in touch</h2>
           <a href="tel:+917710979446">+91 77109 79446</a>
-          <a href="mailto:rhitvikverma.1999@gmail.com?subject=Enquiry%20from%20Lumivista%20website">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rhitvikverma.1999%40gmail.com&su=Enquiry%20from%20Lumivista%20website" target="_blank" rel="noopener noreferrer">
             rhitvikverma.1999@gmail.com
           </a>
           <span>Pune, Maharashtra, India</span>
@@ -55,7 +56,9 @@ function Footer() {
 
       <div className="footer-bottom">
         <p>{'\u00a9'} {new Date().getFullYear()} Lumivista. All rights reserved.</p>
-        <Link to="/" target="_blank" rel="noopener noreferrer">Back to top</Link>
+        <Link to="/#home" aria-label="Back to top">
+          Back to top <ArrowUp size={16} aria-hidden="true" />
+        </Link>
       </div>
     </footer>
   );

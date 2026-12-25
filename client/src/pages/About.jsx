@@ -45,8 +45,8 @@ export default function About() {
           <img className="about-hero__art" src={heroArt} alt="" aria-hidden="true" />
           <div className="about-hero__copy">
             <span className="about-eyebrow"><i /> ABOUT US</span>
-            <h1 id="about-title">The Creative Force<br />Behind <span>Growing Brands</span></h1>
-            <p>We are Lumivista a branding and digital marketing studio that blends strategy,<br className="about-hero__description-break" /> creativity and performance to build brands that stand out and last.</p>
+            <h2 id="about-title">The Creative Force Behind <span>Growing Brands</span></h2>
+            <p>We are Lumivista, a branding and digital marketing studio that blends strategy, creativity, and performance to build brands that stand out, earn customer trust, and achieve sustainable long-term growth across competitive markets.</p>
           </div>
         </section>
         <section className="about-story" aria-labelledby="about-story-title">

@@ -30,7 +30,7 @@ export default function App() {
           <div className="home-hero-copy">
             <div className="home-hero-copy__eyebrow"><i /> BRAND <span>/</span> DESIGN <span>/</span> MARKETING</div>
             <h1>Crafting Brands<br />That <span>Connect</span></h1>
-            <p>A branding and digital marketing studio for businesses that want to stand out, grow faster and create a lasting impact.</p>
+            <p>A branding and digital marketing studio for ambitious businesses that want to stand out, grow faster, and build lasting customer trust.</p>
             <div className="home-hero-copy__actions">
               <Link className="button button--primary" to="/contact">Book a Free Call </Link>
               <Link className="button button--secondary" to="/videos">Watch Showreel</Link>
@@ -51,20 +51,20 @@ export default function App() {
                 <span className="home-hero-services__eyebrow"><i /> OUR EXPERTISE</span>
                 <h2 id="home-hero-services-title">From Brand Identity to <span>Business Growth</span></h2>
               </div>
-              <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant and memorable brands.</p>
+              <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant, and memorable brands across every digital and offline touchpoint.</p>
             </div>
             <div className="home-hero-services__grid">
               <Link to="/contact" className="home-hero-service-card">
                 <Layers3 aria-hidden="true" />
-                <span><h3>Branding &amp; Creative Design</h3><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
+                <span><h3>Branding &amp; Creative Design</h3><small>Distinctive identities, creative direction, and packaging that make your brand memorable.</small></span>
               </Link>
               <Link to="/contact" className="home-hero-service-card">
                 <Monitor aria-hidden="true" />
-                <span><h3>Digital Marketing</h3><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
+                <span><h3>Digital Marketing</h3><small>Strategic content, social media, websites, and SEO that grow your online visibility.</small></span>
               </Link>
               <Link to="/contact" className="home-hero-service-card">
                 <ChartNoAxesColumnIncreasing aria-hidden="true" />
-                <span><h3>Performance Marketing</h3><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
+                <span><h3>Performance Marketing</h3><small>Focused ad campaigns, landing pages, and clear reporting built for measurable leads.</small></span>
               </Link>
             </div>
           </div>

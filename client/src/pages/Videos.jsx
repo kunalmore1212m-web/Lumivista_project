@@ -30,7 +30,7 @@ function FilmCard({ film, featured = false, onPlay }) {
         <span className="vid-card__duration">{film.duration}</span>
         {!featured && <ArrowUpRight className="vid-card__arrow" aria-hidden="true" />}
       </button>
-      {!featured && <div className="vid-card__caption"><h2>{film.title}</h2><p>{film.kind}</p></div>}
+      {!featured && <div className="vid-card__caption"><h3>{film.title}</h3><p>{film.kind}</p></div>}
     </article>
   );
 }
@@ -48,9 +48,9 @@ export default function Videos() {
     <main className="vid-page">
       <section className="vid-hero" aria-labelledby="vid-heading">
         <div className="vid-hero__inner">
-          <span className="vid-eyebrow">OUR VIDEOS</span>
-          <h1 id="vid-heading">Stories, Campaigns<br />and <span>Brand Films</span></h1>
-          <p>A collection of our creative work, brand stories and marketing campaigns.</p>
+          <span className="vid-eyebrow"><i /> OUR VIDEOS</span>
+          <h2 id="vid-heading">Stories, Campaigns and <span>Brand Films</span></h2>
+          <p>A curated showcase of our brand films, product stories, and performance marketing campaigns—capturing how strategic visual storytelling helps businesses connect with audiences and leave a lasting impression.</p>
         </div>
       </section>
 
@@ -74,7 +74,7 @@ export default function Videos() {
         </div>
         <div className="vid-dialog__message">
           <span><Play fill="currentColor" aria-hidden="true" /></span>
-          <h2>Video preview coming soon</h2>
+          <h3>Video preview coming soon</h3>
           <p>We are preparing this film for viewing. Check back soon.</p>
         </div>
       </dialog>

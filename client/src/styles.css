@@ -12208,6 +12208,11 @@ body {
   }
 }
 
+.home-hero-copy__specialties {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
 /* ---------------- About Page Fixes ---------------- */
 .about-page .about-story {
   width: min(var(--container-max), calc(100% - 2 * var(--page-pad)));

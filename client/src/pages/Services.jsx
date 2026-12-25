@@ -74,11 +74,6 @@ function Services() {
 
         const cardRect = cardEl.getBoundingClientRect();
         const cardCenterX = cardRect.left - hubRect.left + cardRect.width / 2;
-        const horizontalGap = Math.abs(cardCenterX - orbitCx);
-
-        // Only draw radial side wires when cards sit on left/right sides of the center orb
-        if (horizontalGap < orbitRect.width * 0.45) return null;
-
         const isLeft = cardCenterX < orbitCx;
         const sx = isLeft ? cardRect.right - hubRect.left : cardRect.left - hubRect.left;
         const sy = cardRect.top - hubRect.top + cardRect.height / 2;

@@ -77,6 +77,7 @@ export default function App() {
             <span className="featured-work__kicker"><i /> FEATURED WORK</span>
             <h2 id="featured-work-title">Our Work Speaks. <span>Brands That Shine</span></h2>
           </div>
+          <Link className="featured-work__button" to="/work" id="case-studies">See Full Portfolio</Link>
         </div>
         <div className="featured-work__grid">
           {featuredProjects.map((project) => (
@@ -91,7 +92,6 @@ export default function App() {
             </Link>
           ))}
         </div>
-        <Link className="featured-work__button" to="/work" id="case-studies">See Full Portfolio</Link>
       </section>
       <section className="closing-cta home-closing-cta" aria-labelledby="closing-cta-title">
         <div className="closing-cta__copy">

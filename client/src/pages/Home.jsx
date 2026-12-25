@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
-import hero1 from '../assets/hero1.png';
-import hero2 from '../assets/hero2.png';
+import hero1 from '../assets/Hero1.png';
+import hero2 from '../assets/Hero2.png';
 import logo from '../assets/logo.png';
 
 const featuredProjects = [

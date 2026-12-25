@@ -155,8 +155,8 @@ function Services() {
         <img className="services-hero__art" src={serviceHero} alt="" aria-hidden="true" />
         <div className="services-hero__copy">
           <span className="services-hero__eyebrow"><i /> OUR SERVICES</span>
-          <h1 id="services-title">Complete Branding &amp;<br />Marketing <span>Solutions</span></h1>
-          <p>End-to-end creative and performance services to build, grow and scale your brand.</p>
+          <h2 id="services-title">Complete Branding &amp; Marketing <span>Solutions</span></h2>
+          <p>End-to-end creative and performance marketing services designed to build distinctive identities, strengthen your digital presence, generate qualified leads, and scale your brand with measurable, long-term business impact.</p>
         </div>
       </section>
       <section className="services-list" aria-label="Our services">
@@ -195,13 +195,12 @@ function Services() {
             </svg>
           )}
           <aside className="services-list__intro">
-            <span className="services-list__eyebrow">OUR SERVICES</span>
-            <p>Full-Service Brand Partner</p>
+            <span className="services-list__eyebrow"><i /> OUR SERVICES</span>
             <div className="services-list__visual">
               <span className="services-list__visual-label">STRATEGIC 360&#176; BRAND SOLUTIONS</span>
               <div className="services-list__visual-orbit" ref={orbitRef}>
                 <span className="services-list__orbit-ring" aria-hidden="true" />
-                <h2>What<br /><span>we do</span></h2>
+                <h3>What<br /><span>we do</span></h3>
                 <span>360&#176;</span>
               </div>
               <p>Build it. Tell it. Grow it.</p>
@@ -283,7 +282,7 @@ function Services() {
         {/* <p className="services-performance__intro">We report what matters: leads, cost per lead, ROAS and<br className="services-performance__break" /> conversions.</p> */}
         <div className="services-performance__cta">
           <div>
-            <h3>Personalized brand solutions available.</h3>
+            <h2>Personalized brand solutions available.</h2>
             <p>Tell us what you need.</p>
           </div>
           <Link to="/contact">Contact Us <span aria-hidden="true"></span></Link>

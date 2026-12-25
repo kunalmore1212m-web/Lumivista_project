@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import workHero from '../assets/work_hero.png';
 
@@ -56,8 +56,8 @@ function Work() {
         <img className="work-hero__art" src={workHero} alt="" aria-hidden="true" />
         <div className="work-hero__copy">
           <span className="work-hero__eyebrow"><i /> OUR WORK</span>
-          <h1 id="work-title">A Showcase of Brands<br /><span>We&apos;ve Built</span></h1>
-          <p>A collection of our branding, design and marketing projects across diverse industries.</p>
+          <h2 id="work-title">A Showcase of Brands <span>We&apos;ve Built</span></h2>
+          <p>A curated collection of our branding, visual identity, packaging, and marketing projects crafted across diverse industries—each built to help ambitious businesses communicate clearly, stand out, and grow with confidence.</p>
         </div>
       </section>
 
@@ -89,10 +89,10 @@ function Work() {
                 <div className="work-project__shade" />
                 <div className="work-project__copy">
                   <span>{project.categories[0]}</span>
-                  <h2>{project.client}</h2>
+                  <h3>{project.client}</h3>
                   <p>{project.title}</p>
                 </div>
-                <span className="work-project__arrow" aria-hidden="true"><ArrowUpRight /></span>
+                <span className="work-project__arrow" aria-hidden="true"><ArrowRight size={17} /></span>
               </Link>
             );
           })}

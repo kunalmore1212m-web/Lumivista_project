@@ -33,11 +33,11 @@ export default function Contact() {
           {/* LEFT: intro + contact details */}
           <div className="ct-intro">
             <span className="ct-eyebrow"><i /> GET IN TOUCH</span>
-            <h1 id="contact-title">
-              Let's Build<br />Your Brand <span>Together</span>
-            </h1>
+            <h2 id="contact-title">
+              Let&apos;s Build Your Brand <span>Together</span>
+            </h2>
             <p className="ct-lead">
-              Have a project in mind? Let's explore how we can help your business grow. Let's talk.
+              Have a project in mind? Let&apos;s explore how we can help your business grow.
             </p>
 
             <ul className="ct-info" aria-label="Contact details">
@@ -70,25 +70,31 @@ export default function Contact() {
               </li>
             </ul>
 
-            <nav className="ct-socials" aria-label="Social media">
-              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
-                <svg className="ct-socials__fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.2v3.2H10V21h3.4Z" /></svg>
+            <nav className="ct-socials ct-socials--brand" aria-label="Social media">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+                <span className="ct-social-badge ct-social-badge--ig" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" /></svg>
+                </span>
+                <span>Instagram</span>
               </a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
-                <svg className="ct-socials__stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle className="ct-socials__dot" cx="17.5" cy="6.5" r=".8" /></svg>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
+                <span className="ct-social-badge ct-social-badge--fb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z" /></svg>
+                </span>
+                <span>Facebook</span>
               </a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <svg className="ct-socials__stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 10v9" /></svg>
-              </a>
-              <a href="https://twitter.com/" target="_blank" rel="noreferrer" aria-label="Twitter">
-                <svg className="ct-socials__fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 12.1 7.56c0 .35.04.69.11 1.02A12.94 12.94 0 0 1 3.1 4.01a4.48 4.48 0 0 0 1.39 5.98 4.41 4.41 0 0 1-2.03-.56v.06a4.49 4.49 0 0 0 3.6 4.4 4.52 4.52 0 0 1-2.02.08 4.49 4.49 0 0 0 4.19 3.12A9 9 0 0 1 1.6 19.02a12.7 12.7 0 0 0 6.88 2.02c8.25 0 12.76-6.83 12.76-12.76l-.01-.58A9.1 9.1 0 0 0 23 3Z" /></svg>
+              <a href="https://wa.me/917710979446" target="_blank" rel="noreferrer">
+                <span className="ct-social-badge ct-social-badge--wa" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a8 8 0 0 0-6.9 12l-1 3.7 3.8-1A8 8 0 1 0 12 4Zm4.6 11.3c-.2.5-1.1 1-1.5 1.1-.4.1-.9.1-1.5-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.8-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.8 1.8.1.1.1.3 0 .4-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.2.3-.1.5.1.2.6 1 1.3 1.7.9.8 1.7 1.1 1.9 1.2.2.1.4.1.5-.1.2-.2.6-.7.8-.9.2-.2.3-.2.6-.1.2.1 1.5.7 1.8.8.3.1.4.2.5.3.1.2.1.7-.1 1.2Z" /></svg>
+                </span>
+                <span>WhatsApp</span>
               </a>
             </nav>
           </div>
 
           {/* RIGHT: dark consultation panel */}
           <form className="ct-form" onSubmit={requestConsultation}>
-            <h2>Book a Free Consultation</h2>
+            <h3>Book a Free Consultation</h3>
             <p className="ct-form__sub">Tell us a little about your business and we'll get back to you.</p>
 
             <label className="visually-hidden" htmlFor="consultation-name">Your name</label>
@@ -122,7 +128,7 @@ export default function Contact() {
               id="consultation-description"
               name="description"
               placeholder="Tell us about your project"
-              rows="4"
+              rows="3"
             />
 
             <button type="submit">Send Message </button>

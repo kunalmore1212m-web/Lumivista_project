@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -34,58 +34,69 @@ function CaseStudyCard({ study, selected, onSelect }) {
         <strong>{study.client}</strong>
         <span>{study.project}</span>
       </span>
-      <span className="cs-card__arrow" aria-hidden="true"><ArrowUpRight /></span>
+      <span className="cs-card__arrow" aria-hidden="true"><ArrowRight /></span>
     </button>
   );
 }
 
 function CaseStudyDetail({ study }) {
-  const galleryPages = study.galleryPages || [study.page];
-  const galleryCaptions = study.galleryCaptions || [
-    { title: study.category, text: study.project },
-    { title: 'Project Detail', text: study.tagline },
-  ];
-  const caseNumber = String(study.caseNumber || studies.findIndex((item) => item.slug === study.slug) + 1).padStart(2, '0');
+  const [activeImageStudy, setActiveImageStudy] = useState(study);
+  const carouselStudies = [study, ...studies.filter((item) => item.slug !== study.slug).slice(0, 2)];
+  const activeSlideIndex = carouselStudies.findIndex((item) => item.slug === activeImageStudy.slug);
+  const caseNumber = String(activeImageStudy.caseNumber || studies.findIndex((item) => item.slug === activeImageStudy.slug) + 1).padStart(2, '0');
   const sections = [
-    { icon: Target, title: 'The Project', text: `${study.client} needed a ${study.project.toLowerCase()} that presents the brand and its work clearly.` },
-    { icon: Route, title: 'Our Approach', text: `We shaped the visual direction and layout around the needs of ${study.category.toLowerCase()}, keeping the design clear and consistent.` },
-    { icon: CheckCircle2, title: 'The Deliverable', text: `A polished ${study.project.toLowerCase()} prepared for ${study.client}'s brand communication.` },
+    { icon: Target, title: 'The Project', text: `${activeImageStudy.client} needed a ${activeImageStudy.project.toLowerCase()} that presents the brand and its work clearly.` },
+    { icon: Route, title: 'Our Approach', text: `We shaped the visual direction and layout around the needs of ${activeImageStudy.category.toLowerCase()}, keeping the design clear and consistent.` },
+    { icon: CheckCircle2, title: 'The Deliverable', text: `A polished ${activeImageStudy.project.toLowerCase()} prepared for ${activeImageStudy.client}'s brand communication.` },
+  ];
+
+  function moveImage(direction) {
+    const nextIndex = (activeSlideIndex + direction + carouselStudies.length) % carouselStudies.length;
+    setActiveImageStudy(carouselStudies[nextIndex]);
+  }
+
+  const activeGalleryPages = activeImageStudy.galleryPages || [activeImageStudy.page];
+  const activeGalleryCaptions = activeImageStudy.galleryCaptions || [
+    { title: activeImageStudy.category, text: activeImageStudy.project },
   ];
 
   return (
-    <section className="cs-selected" aria-label={`${study.client} case study`}>
+    <section className="cs-selected" aria-label={`${activeImageStudy.client} case study`}>
       <div className="cs-detail-layout">
         <div className="cs-detail-copy">
           <header className="cs-project-heading">
             <span className="cs-badge"><i /> CASE STUDY / {caseNumber}</span>
-            <h1>{study.client}</h1>
-            <p className="cs-project-heading__subtitle">{study.project}</p>
-            <p className="cs-project-heading__tagline">{study.tagline}</p>
+            <h2>{activeImageStudy.client}</h2>
+            <p className="cs-project-heading__subtitle">{activeImageStudy.project}</p>
+            <p className="cs-project-heading__tagline">{activeImageStudy.tagline}</p>
             <ul className="cs-tags" aria-label="Services provided">
-              {study.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              {activeImageStudy.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
           </header>
-          <div className="cs-story" aria-label={`${study.client} project details`}>
-            {sections.map(({ icon: Icon, title, text }) => (
+          <div className="cs-story" aria-label={`${activeImageStudy.client} project details`}>
+            {sections.map(({ icon: Icon, title, text }, index) => (
               <article className="cs-item" key={title}>
                 <span className="cs-item__icon" aria-hidden="true"><Icon /></span>
-                <div><h2>{title}</h2><p>{text}</p></div>
+                <div><h3><span className="cs-item__num">{String(index + 1).padStart(2, '0')} / </span>{title}</h3><p>{text}</p></div>
               </article>
             ))}
           </div>
         </div>
-        <div className={`cs-gallery${galleryPages.length > 1 ? ' cs-gallery--multiple' : ''}`}>
-          {galleryPages.map((page, index) => (
-            <figure className="cs-kit" key={`${study.slug}-${page}-${index}`}>
-              <img src={imageFor(page)} alt={`${study.client} ${study.project} portfolio artwork`} loading="lazy" />
-              {galleryCaptions[index] && (
-                <figcaption>
-                  <strong>{galleryCaptions[index].title}</strong>
-                  <span>{galleryCaptions[index].text}</span>
-                </figcaption>
-              )}
-            </figure>
-          ))}
+        <div className="cs-gallery cs-gallery--single">
+          <figure className="cs-kit">
+            <img src={imageFor(activeGalleryPages[0] || activeImageStudy.page)} alt={`${activeImageStudy.client} ${activeImageStudy.project} portfolio artwork`} loading="lazy" />
+            {activeGalleryCaptions[0] && !['st-solutions', 'ds-cables-switchgear', 'wudfactory', 'everra-cleantech'].includes(activeImageStudy.slug) && (
+              <figcaption>
+                <strong>{activeGalleryCaptions[0].title}</strong>
+                <span>{activeGalleryCaptions[0].text}</span>
+              </figcaption>
+            )}
+          </figure>
+          <div className="cs-gallery__controls" aria-label="Case study image carousel">
+            <button type="button" aria-label="Previous case study image" onClick={() => moveImage(-1)}><ChevronLeft aria-hidden="true" /></button>
+            <span>{String(activeSlideIndex + 1).padStart(2, '0')} / {String(carouselStudies.length).padStart(2, '0')}</span>
+            <button type="button" aria-label="Next case study image" onClick={() => moveImage(1)}><ChevronRight aria-hidden="true" /></button>
+          </div>
         </div>
       </div>
     </section>
@@ -105,11 +116,11 @@ export default function CaseStudies() {
   return (
     <main className="cs">
       <div className="cs-shell">
-        <CaseStudyDetail study={selectedStudy} />
+        <CaseStudyDetail key={selectedStudy.slug} study={selectedStudy} />
         <section className="cs-selector" aria-labelledby="cs-selector-title">
           <header className="cs-index__heading">
             <span className="cs-badge"><i /> SELECTED PROJECTS</span>
-            <h2 id="cs-selector-title">Explore more case studies</h2>
+            <h2 id="cs-selector-title">Explore more <span>case studies</span></h2>
             {/* <p>Select a company to see its project details above.</p> */}
           </header>
           <div className="cs-grid">
@@ -125,7 +136,7 @@ export default function CaseStudies() {
           {!showAllStudies && studies.length > 3 && (
             <div className="cs-show-more-wrap">
               <button className="cs-show-more" type="button" onClick={() => setShowAllStudies(true)}>
-                Show more case studies <ChevronRight aria-hidden="true" />
+                Show more case studies
               </button>
             </div>
           )}

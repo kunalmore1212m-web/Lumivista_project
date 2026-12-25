@@ -11392,7 +11392,7 @@ body {
 }
 
 .site-header {
-  width: min(1660px, calc(100% - 2 * clamp(20px, 2.2vw, 34px)));
+  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
   height: 78px;
   min-height: 78px;
   margin: 0 auto;
@@ -14479,12 +14479,6 @@ body,
   --shiny-cta-bg: #071d2c;
   --shiny-cta-bg-subtle: #0f3a54;
   --shiny-cta-fg: #ffffff;
-  --shiny-cta-highlight: #14bfd6;
-  --shiny-cta-highlight-subtle: #8ef2ff;
-  --animation: shiny-gradient-angle linear infinite;
-  --duration: 3s;
-  --shadow-size: 2px;
-  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
 
   isolation: isolate;
   position: relative;
@@ -14499,7 +14493,7 @@ body,
   height: var(--btn-height) !important;
   min-height: var(--btn-height) !important;
   padding: 0 16px !important;
-  border: 1px solid transparent !important;
+  border: 1px solid var(--shiny-cta-bg-subtle) !important;
   border-radius: var(--btn-radius) !important;
   font-family: inherit !important;
   font-size: var(--btn-font-size) !important;
@@ -14512,25 +14506,10 @@ body,
   cursor: pointer;
   outline-offset: 4px;
   color: var(--shiny-cta-fg) !important;
-  background:
-    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
-    conic-gradient(
-      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      transparent,
-      var(--shiny-cta-highlight) var(--gradient-percent),
-      var(--gradient-shine) calc(var(--gradient-percent) * 2),
-      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
-      transparent calc(var(--gradient-percent) * 4)
-    ) border-box !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-bg-subtle),
-    0 8px 20px rgba(7, 29, 44, 0.16) !important;
-  transition: var(--transition) !important;
-  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow, translate !important;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused !important;
-  animation-composition: add;
+  background: var(--shiny-cta-bg) !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.16) !important;
+  transition: none !important;
+  animation: none !important;
   filter: none !important;
   transform: none !important;
 }
@@ -14542,7 +14521,7 @@ body,
   justify-self: center;
 }
 
-/* Dots pattern & inner shimmer layers */
+/* Disable border/shimmer pseudo-elements on all buttons */
 :is(
   .shiny-cta,
   .header-cta,
@@ -14573,95 +14552,12 @@ body,
   .cs-show-more,
   .ct .ct-form button
 )::after {
-  content: "" !important;
-  display: block !important;
-  pointer-events: none;
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  z-index: -1;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
+  content: none !important;
+  display: none !important;
+  animation: none !important;
 }
 
-/* Dots pattern */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::before {
-  --size: calc(100% - var(--shadow-size) * 3);
-  --position: 2px;
-  --space: calc(var(--position) * 2);
-  width: var(--size);
-  height: var(--size);
-  background: radial-gradient(
-    circle at var(--position) var(--position),
-    #ffffff calc(var(--position) / 4),
-    transparent 0
-  ) padding-box;
-  background-size: var(--space) var(--space);
-  background-repeat: space;
-  -webkit-mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  border-radius: inherit;
-  opacity: 0.36;
-}
-
-/* Inner shimmer */
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-)::after {
-  --animation: shiny-shimmer linear infinite;
-  width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(
-    -50deg,
-    transparent,
-    var(--shiny-cta-highlight),
-    transparent
-  );
-  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  opacity: 0.55;
-}
-
-/* Keep text & icons cleanly above animated layers */
+/* Keep text & icons cleanly positioned */
 :is(
   .shiny-cta,
   .header-cta,
@@ -14681,7 +14577,7 @@ body,
   z-index: 1;
 }
 
-/* Hover / focus-visible / active states */
+/* Keep static appearance on hover / focus-visible / active */
 :is(
   .shiny-cta,
   .header-cta,
@@ -14696,69 +14592,15 @@ body,
   .services-page .services-expertise__card a,
   .cs-show-more,
   .ct .ct-form button
-):is(:hover, :focus-visible) {
-  --gradient-percent: 20%;
-  --gradient-angle-offset: 95deg;
-  --gradient-shine: var(--shiny-cta-highlight-subtle);
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-highlight),
-    inset 0 -10px 26px rgba(20, 191, 214, 0.35),
-    0 12px 28px rgba(14, 174, 204, 0.3) !important;
-  animation-play-state: running !important;
+):is(:hover, :focus-visible, :active) {
+  color: var(--shiny-cta-fg) !important;
+  background: var(--shiny-cta-bg) !important;
+  border-color: var(--shiny-cta-bg-subtle) !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.16) !important;
+  animation: none !important;
   transform: none !important;
+  translate: none !important;
   filter: none !important;
-}
-
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):is(:hover, :focus-visible)::before,
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):is(:hover, :focus-visible)::after {
-  animation-play-state: running !important;
-}
-
-:is(
-  .shiny-cta,
-  .header-cta,
-  .button,
-  .button--primary,
-  .button--secondary,
-  .featured-work__button,
-  .closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a,
-  .services-page .services-list__row.service-row .services-list__link,
-  .services-page .services-expertise__card a,
-  .cs-show-more,
-  .ct .ct-form button
-):active {
-  translate: 0 1px;
 }
 
 .services-page .services-expertise__card a {
@@ -14854,17 +14696,11 @@ body,
   }
 }
 
-/* Apply the same Shiny Button effect to Work page category filter buttons */
+/* Work page category filter buttons (static, no border animation or hover effect) */
 .work-page .work-filter {
   --shiny-cta-bg: #071d2c;
   --shiny-cta-bg-subtle: #0f3a54;
   --shiny-cta-fg: #eaf8fc;
-  --shiny-cta-highlight: #14bfd6;
-  --shiny-cta-highlight-subtle: #8ef2ff;
-  --animation: shiny-gradient-angle linear infinite;
-  --duration: 3s;
-  --shadow-size: 2px;
-  --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
 
   isolation: isolate;
   position: relative;
@@ -14877,7 +14713,7 @@ body,
   height: var(--btn-height);
   min-height: var(--btn-height);
   padding: 0 22px;
-  border: 1px solid transparent !important;
+  border: 1px solid var(--shiny-cta-bg-subtle) !important;
   border-radius: var(--btn-radius) !important;
   font-family: inherit;
   font-size: var(--btn-font-size);
@@ -14886,122 +14722,33 @@ body,
   white-space: nowrap;
   cursor: pointer;
   color: var(--shiny-cta-fg) !important;
-  background:
-    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
-    conic-gradient(
-      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      transparent,
-      var(--shiny-cta-highlight) var(--gradient-percent),
-      var(--gradient-shine) calc(var(--gradient-percent) * 2),
-      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
-      transparent calc(var(--gradient-percent) * 4)
-    ) border-box !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-bg-subtle),
-    0 8px 20px rgba(7, 29, 44, 0.14) !important;
-  transition: var(--transition);
-  transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow, translate;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
+  background: var(--shiny-cta-bg) !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.14) !important;
+  transition: none !important;
+  animation: none !important;
   transform: none;
 }
 
 .work-page .work-filter::before,
 .work-page .work-filter::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  z-index: -1;
-  animation:
-    var(--animation) var(--duration),
-    var(--animation) calc(var(--duration) / 0.4) reverse paused;
-  animation-composition: add;
+  content: none !important;
+  display: none !important;
+  animation: none !important;
 }
 
-.work-page .work-filter::before {
-  --size: calc(100% - var(--shadow-size) * 3);
-  --position: 2px;
-  --space: calc(var(--position) * 2);
-  width: var(--size);
-  height: var(--size);
-  background: radial-gradient(
-    circle at var(--position) var(--position),
-    #ffffff calc(var(--position) / 4),
-    transparent 0
-  ) padding-box;
-  background-size: var(--space) var(--space);
-  background-repeat: space;
-  -webkit-mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  mask-image: conic-gradient(
-    from calc(var(--gradient-angle) + 45deg),
-    #000,
-    transparent 10% 90%,
-    #000
-  );
-  border-radius: inherit;
-  opacity: 0.36;
-}
-
-.work-page .work-filter::after {
-  --animation: shiny-shimmer linear infinite;
-  width: 100%;
-  aspect-ratio: 1;
-  background: linear-gradient(
-    -50deg,
-    transparent,
-    var(--shiny-cta-highlight),
-    transparent
-  );
-  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  mask-image: radial-gradient(circle at bottom, transparent 40%, #000);
-  opacity: 0.52;
-}
-
-/* Clear active state for selected filter */
-.work-page .work-filter--active {
+/* Clear active & hover/focus states (no animation or hover change) */
+.work-page .work-filter--active,
+.work-page .work-filter:is(:hover, :focus-visible, :active) {
   --shiny-cta-bg: #071d2c;
   --shiny-cta-bg-subtle: #0f3a54;
   --shiny-cta-fg: #eaf8fc;
-  --gradient-percent: 5%;
-  --gradient-shine: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px #0f3a54,
-    0 8px 20px rgba(7, 29, 44, 0.14) !important;
-}
-
-.work-page .work-filter:is(:hover, :focus-visible) {
-  --gradient-percent: 20%;
-  --gradient-angle-offset: 95deg;
-  --gradient-shine: var(--shiny-cta-highlight-subtle);
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 0 0 1px var(--shiny-cta-highlight),
-    inset 0 -10px 24px rgba(20, 191, 214, 0.34),
-    0 12px 26px rgba(14, 174, 204, 0.3) !important;
-  animation-play-state: running;
-  transform: none;
-}
-
-.work-page .work-filter:is(:hover, :focus-visible)::before,
-.work-page .work-filter:is(:hover, :focus-visible)::after,
-.work-page .work-filter--active,
-.work-page .work-filter--active::before,
-.work-page .work-filter--active::after {
-  animation-play-state: running;
-}
-
-.work-page .work-filter:active {
-  translate: 0 1px;
+  color: #eaf8fc !important;
+  background: #071d2c !important;
+  border-color: #0f3a54 !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.14) !important;
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
 }
 
 @media (max-width: 640px) {
@@ -15305,24 +15052,37 @@ body,
   letter-spacing: -0.048em !important;
 }
 
-#root main h2 {
+#root main h2,
+#root .closing-cta .closing-cta__copy h2,
+#root .services-page .services-performance__cta h3,
+#root .ct .ct-form h2 {
   font-size: var(--type-section-h2) !important;
   line-height: 1.1 !important;
   letter-spacing: -0.038em !important;
 }
 
-#root main h3 {
+#root main h3,
+#root .work-project__copy h2,
+#root .vid-card__caption h2,
+#root .cs-item h2,
+#root .project-card__details strong,
+#root .cs-card__copy strong,
+#root .about-highlight strong,
+#root .services-page .services-list__row.service-row .services-list__content h3 {
   font-size: var(--type-card-h3) !important;
   line-height: 1.24 !important;
   letter-spacing: -0.025em !important;
 }
 
 #root main p,
-#root main li {
+#root main li,
+#root .home-hero-service-card small,
+#root .services-page .services-list__row.service-row .services-list__details p {
   font-size: var(--type-body) !important;
 }
 
-#root main p {
+#root main p,
+#root .home-hero-service-card small {
   line-height: 1.58 !important;
 }
 
@@ -15364,7 +15124,7 @@ body,
   min-width: 0;
   margin-top: 0 !important;
   padding-left: 38px;
-  font-size: clamp(12px, .63vw, 13px) !important;
+  font-size: var(--type-body) !important;
 }
 
 /* Match the Home final CTA strip's dimensions on the About page. */
@@ -15424,8 +15184,8 @@ body,
 }
 
 .site-shell > .featured-work .featured-work__grid {
-  width: min(1320px, 100%) !important;
-  gap: clamp(20px, 2vw, 32px) !important;
+  width: min(var(--container-max), 100%) !important;
+  gap: var(--card-gap) !important;
 }
 
 .site-shell > .featured-work .project-card {
@@ -15839,4 +15599,1224 @@ body,
     grid-row: 5 !important;
   }
 }
+
+/* Contact page: use the same hero heading scale as all other pages. */
+@media (min-width: 1200px) {
+  .ct .ct-intro h1 {
+    font-size: var(--type-hero-h1) !important;
+    line-height: 1.02 !important;
+    white-space: normal !important;
+  }
+}
+
+.ct .ct-form {
+  color: var(--ct-ink) !important;
+  background: #f8fbfd !important;
+  border: 1px solid rgba(10, 29, 43, .08) !important;
+  box-shadow: 0 18px 42px rgba(7, 29, 44, .12) !important;
+}
+
+.ct .ct-form h2 {
+  color: var(--ct-ink) !important;
+}
+
+.ct .ct-form .ct-form__sub {
+  color: #607482 !important;
+}
+
+.ct .ct-form input,
+.ct .ct-form select,
+.ct .ct-form textarea {
+  color: var(--ct-ink) !important;
+  border-bottom-color: rgba(10, 29, 43, .22) !important;
+}
+
+.ct .ct-form input::placeholder,
+.ct .ct-form textarea::placeholder,
+.ct .ct-form select:invalid {
+  color: #718391 !important;
+  opacity: 1 !important;
+}
+
+.ct .ct-form button {
+  color: #fff !important;
+  background: var(--ct-navy) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.ct .ct-form button::before,
+.ct .ct-form button::after {
+  content: none !important;
+  display: none !important;
+}
+
+.ct .ct-form button:hover,
+.ct .ct-form button:focus-visible {
+  color: #fff !important;
+  background: var(--ct-navy) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Global Typography, Badges, Container Alignment & Static Buttons
+   ========================================================================== */
+
+/* 1. Global Heading Hierarchy (H1 exclusively on Home hero) */
+#root main h1 {
+  font-size: var(--type-hero-h1) !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.048em !important;
+}
+
+#root main h2,
+#root main .closing-cta .closing-cta__copy h2,
+#root main .about-process__cta .closing-cta__copy h2,
+#root main .services-performance__cta h2 {
+  font-size: var(--type-section-h2) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.038em !important;
+}
+
+/* 2. Consistent Subheadings & Card Titles */
+#root main h3,
+#root main .ct-form h3,
+#root main .work-project__copy h3,
+#root main .vid-card__caption h3,
+#root main .cs-item h3,
+#root main .project-card__details strong,
+#root main .cs-card__copy strong,
+#root main .about-highlight strong {
+  font-size: var(--type-card-h3) !important;
+  font-weight: 700 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.025em !important;
+}
+
+#root main .services-list__visual-orbit h3 {
+  font-size: clamp(22px, 1.9vw, 26px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 3. Consistent Paragraphs & Supporting Text */
+#root main p,
+#root main li,
+#root main .home-hero-service-card small,
+#root main .services-list__row.service-row .services-list__details p,
+#root main .services-list__row.service-row .services-list__details ul li,
+#root main .services-list__row.service-row .services-list__details ul li span,
+#root main .about-why__card p,
+#root main .about-process__step p,
+#root main .ct-form__sub {
+  font-size: var(--type-body) !important;
+  line-height: 1.58 !important;
+}
+
+/* 4. Uniform Badge / Eyebrow Styling (plain text + cyan dot, no card box) */
+#root main :is(
+  .eyebrow,
+  .about-eyebrow,
+  .about-process__eyebrow,
+  .about-why__eyebrow,
+  .ct-eyebrow,
+  .featured-work__kicker,
+  .home-hero-copy__eyebrow,
+  .home-hero-services__eyebrow,
+  .section-kicker,
+  .service-row__eyebrow,
+  .services-expertise__eyebrow,
+  .services-hero__eyebrow,
+  .services-list__eyebrow,
+  .vid-eyebrow,
+  .work-hero__eyebrow,
+  .cs-badge
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #142d3d !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+#root main :is(
+  .eyebrow,
+  .about-eyebrow,
+  .about-process__eyebrow,
+  .about-why__eyebrow,
+  .ct-eyebrow,
+  .featured-work__kicker,
+  .home-hero-copy__eyebrow,
+  .home-hero-services__eyebrow,
+  .section-kicker,
+  .service-row__eyebrow,
+  .services-expertise__eyebrow,
+  .services-hero__eyebrow,
+  .services-list__eyebrow,
+  .vid-eyebrow,
+  .work-hero__eyebrow,
+  .cs-badge
+) i,
+#root main :is(
+  .eyebrow,
+  .about-eyebrow,
+  .about-process__eyebrow,
+  .about-why__eyebrow,
+  .ct-eyebrow,
+  .featured-work__kicker,
+  .home-hero-copy__eyebrow,
+  .home-hero-services__eyebrow,
+  .section-kicker,
+  .service-row__eyebrow,
+  .services-expertise__eyebrow,
+  .services-hero__eyebrow,
+  .services-list__eyebrow,
+  .vid-eyebrow,
+  .work-hero__eyebrow,
+  .cs-badge
+)::before {
+  display: none !important;
+  content: none !important;
+}
+
+#root main .featured-work__kicker,
+#root main .services-expertise > .services-expertise__eyebrow,
+#root main .services-performance > .services-expertise__eyebrow,
+#root main .cs-selector .cs-index__heading .cs-badge {
+  margin-inline: auto !important;
+}
+
+/* 4b. Header CTA Button: compact width & height */
+#root .site-header .header-cta {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 16px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+/* 4c. Bottom CTA Strips: consistent width, height, padding, and heading size across all pages */
+#root main .closing-cta,
+#root main .home-closing-cta,
+#root main .work-closing-cta,
+#root main .about-process__cta,
+#root main .services-performance__cta {
+  box-sizing: border-box !important;
+  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
+  min-height: 112px !important;
+  margin: clamp(28px, 3vw, 44px) auto !important;
+  padding: clamp(20px, 2.2vw, 28px) clamp(24px, 3vw, 48px) !important;
+  border-radius: 20px !important;
+  gap: clamp(18px, 2.5vw, 32px) !important;
+}
+
+#root main .cs-closing-cta {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 112px !important;
+  margin: clamp(28px, 3vw, 44px) auto 0 !important;
+  padding: clamp(20px, 2.2vw, 28px) clamp(24px, 3vw, 48px) !important;
+  border-radius: 20px !important;
+  gap: clamp(18px, 2.5vw, 32px) !important;
+}
+
+#root main .closing-cta__copy h2,
+#root main .services-performance__cta h2 {
+  font-size: clamp(20px, 1.75vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 6px !important;
+}
+
+@media (max-width: 760px) {
+  #root main .closing-cta,
+  #root main .home-closing-cta,
+  #root main .work-closing-cta,
+  #root main .about-process__cta,
+  #root main .services-performance__cta,
+  #root main .cs-closing-cta {
+    min-height: 0 !important;
+    padding: 22px 18px !important;
+  }
+}
+
+/* 4d. Subpage Hero Headings: restore black + cyan/blue color treatment (size stays uniform) */
+#root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2, .ct-intro h2, .cs-project-heading h2) {
+  color: #0a1d2b !important;
+}
+
+#root main :is(.about-hero h2 span, .services-hero h2 span, .work-hero h2 span, .vid-hero h2 span, .ct-intro h2 span, .cs-project-heading h2 span) {
+  color: #0bbbdc !important;
+}
+
+/* 4e. Subpage Heroes: align badge vertically like Home hero, 1-line desktop heading & 3-line description */
+#root main :is(.about-hero, .services-hero, .work-hero, .vid-hero) {
+  align-items: flex-start !important;
+  padding-top: clamp(34px, 3.8vw, 54px) !important;
+  padding-bottom: clamp(28px, 3vw, 44px) !important;
+}
+
+@media (min-width: 1100px) {
+  #root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2) {
+    max-width: none !important;
+    white-space: nowrap !important;
+    margin: 16px 0 14px !important;
+  }
+
+  #root .home-hero-copy > p {
+    width: auto !important;
+    max-width: min(680px, 56%) !important;
+    white-space: normal !important;
+  }
+
+  #root .about-page .about-hero__copy p,
+  #root .services-page .services-hero__copy p,
+  #root .work-page .work-hero__copy p,
+  #root .vid-page .vid-hero p {
+    width: auto !important;
+    max-width: min(760px, 66%) !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 1099px) {
+  #root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2) {
+    white-space: normal !important;
+    max-width: 82% !important;
+  }
+
+  #root main :is(.home-hero-copy > p, .about-hero__copy p, .services-hero__copy p, .work-hero__copy p, .vid-hero p) {
+    width: auto !important;
+    max-width: 78% !important;
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #root .home-hero-copy > p {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #root main :is(.about-hero, .services-hero, .work-hero, .vid-hero) {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  #root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2, .about-hero__copy p, .services-hero__copy p, .work-hero__copy p, .vid-hero p) {
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+}
+
+/* 4f. Center WHY LUMIVISTA and OUR PROCESS badges */
+#root .about-page .about-why > .about-why__eyebrow,
+#root .about-page .about-process > .about-process__eyebrow {
+  display: flex !important;
+  justify-content: center !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+/* 5. Container Width & Header Left-Right Alignment */
+#root .featured-work__heading,
+#root .about-why > .about-why__eyebrow,
+#root .about-process > .about-process__eyebrow {
+  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
+  margin-inline: auto !important;
+}
+
+#root .featured-work > .featured-work__heading {
+  width: min(var(--container-max), 100%) !important;
+}
+
+#root .work-gallery {
+  padding-inline: var(--page-pad) !important;
+}
+
+#root .work-filters,
+#root .work-grid {
+  width: min(var(--container-max), 100%) !important;
+  margin-inline: auto !important;
+}
+
+/* Subpage Hero Heading & Copy Bounds */
+#root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2) {
+  max-width: min(740px, 64%) !important;
+  margin: 14px 0 12px !important;
+}
+
+#root .ct .ct-intro h2 {
+  margin: 14px 0 12px !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 900px) {
+  #root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2) {
+    max-width: 78% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #root main :is(.about-hero h2, .services-hero h2, .work-hero h2, .vid-hero h2) {
+    max-width: 100% !important;
+  }
+}
+
+/* Keep button colors intact; remove border animation, shimmer, and hover effects */
+:is(
+  .shiny-cta,
+  .header-cta,
+  .button,
+  .button--primary,
+  .button--secondary,
+  .featured-work__button,
+  .closing-cta .closing-cta__button,
+  .about-page .about-process__cta .closing-cta__button,
+  .services-page .services-performance__cta > a,
+  .services-page .services-list__row.service-row .services-list__link,
+  .services-page .services-expertise__card a,
+  .cs-show-more,
+  .ct .ct-form button,
+  .work-page .work-filter
+) {
+  background: var(--shiny-cta-bg, #071d2c) !important;
+  color: var(--shiny-cta-fg, #ffffff) !important;
+  border: 1px solid var(--shiny-cta-bg-subtle, #0f3a54) !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.14) !important;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+.ct .ct-form button {
+  background: #0b2e45 !important;
+  color: #ffffff !important;
+  border: 1px solid #145070 !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .shiny-cta,
+  .header-cta,
+  .button,
+  .button--primary,
+  .button--secondary,
+  .featured-work__button,
+  .closing-cta .closing-cta__button,
+  .about-page .about-process__cta .closing-cta__button,
+  .services-page .services-performance__cta > a,
+  .services-page .services-list__row.service-row .services-list__link,
+  .services-page .services-expertise__card a,
+  .cs-show-more,
+  .ct .ct-form button,
+  .work-page .work-filter
+)::before,
+:is(
+  .shiny-cta,
+  .header-cta,
+  .button,
+  .button--primary,
+  .button--secondary,
+  .featured-work__button,
+  .closing-cta .closing-cta__button,
+  .about-page .about-process__cta .closing-cta__button,
+  .services-page .services-performance__cta > a,
+  .services-page .services-list__row.service-row .services-list__link,
+  .services-page .services-expertise__card a,
+  .cs-show-more,
+  .ct .ct-form button,
+  .work-page .work-filter
+)::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+:is(
+  .shiny-cta,
+  .header-cta,
+  .button,
+  .button--primary,
+  .button--secondary,
+  .featured-work__button,
+  .closing-cta .closing-cta__button,
+  .about-page .about-process__cta .closing-cta__button,
+  .services-page .services-performance__cta > a,
+  .services-page .services-list__row.service-row .services-list__link,
+  .services-page .services-expertise__card a,
+  .cs-show-more,
+  .work-page .work-filter
+):is(:hover, :focus-visible, :active) {
+  background: var(--shiny-cta-bg, #071d2c) !important;
+  color: var(--shiny-cta-fg, #ffffff) !important;
+  border: 1px solid var(--shiny-cta-bg-subtle, #0f3a54) !important;
+  box-shadow: 0 8px 20px rgba(7, 29, 44, 0.14) !important;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+.ct .ct-form button:is(:hover, :focus-visible, :active) {
+  background: #0b2e45 !important;
+  color: #ffffff !important;
+  border: 1px solid #145070 !important;
+  box-shadow: none !important;
+}
+
+.ct .ct-form,
+.ct .ct-form h3,
+.ct .ct-form .ct-form__sub,
+.ct .ct-form input,
+.ct .ct-form select,
+.ct .ct-form textarea {
+  color: #000 !important;
+}
+
+.ct .ct-form input::placeholder,
+.ct .ct-form textarea::placeholder,
+.ct .ct-form select:invalid {
+  color: #000 !important;
+  opacity: .68 !important;
+}
+
+.ct .ct-form button,
+.ct .ct-form button:is(:hover, :focus-visible, :active) {
+  background: #0b2e45 !important;
+  color: #ffffff !important;
+  border: 1px solid #145070 !important;
+  box-shadow: none !important;
+}
+
+/* Contact form: soft, rounded card treatment inspired by the reference UI. */
+.ct .ct-form {
+  gap: 14px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid rgba(18, 46, 76, .08) !important;
+  border-radius: 28px;
+  background: #fff !important;
+  box-shadow: 0 22px 56px rgba(28, 64, 112, .12) !important;
+}
+
+.ct .ct-form h3 {
+  margin: 0 0 4px;
+  color: #101820 !important;
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.ct .ct-form .ct-form__sub {
+  margin: -8px 0 2px;
+  color: #667487 !important;
+  font-size: 14px;
+}
+
+.ct .ct-form input,
+.ct .ct-form select,
+.ct .ct-form textarea {
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #dce2e9 !important;
+  border-radius: 14px;
+  background-color: #f8f9fb;
+  color: #192635 !important;
+  font-size: 15px;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.ct .ct-form input::placeholder,
+.ct .ct-form textarea::placeholder,
+.ct .ct-form select:invalid {
+  color: #8793a3 !important;
+  opacity: 1 !important;
+}
+
+.ct .ct-form input:focus,
+.ct .ct-form select:focus,
+.ct .ct-form textarea:focus {
+  border-color: #9aafc6 !important;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(11, 46, 69, .08);
+}
+
+.ct .ct-form textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.ct .ct-form select {
+  background-position: right 14px center;
+  background-size: 17px;
+}
+
+.ct .ct-form button {
+  min-height: 54px;
+  margin-top: 3px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+@media (max-width: 520px) {
+  .ct .ct-form {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .ct .ct-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Final Refinements: Header CTA, Home 2-Line Cards, Services, Case Studies, Videos, Contact
+   ========================================================================== */
+
+/* 1. Header Book a Free Call button consistent across all pages */
+#root .site-header .header-cta {
+  width: 156px !important;
+  min-width: 156px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* 2. Home Our Expertise cards: equal height and clean 2-line descriptions */
+#root .home-hero-services__grid {
+  align-items: stretch !important;
+}
+
+#root .home-hero-service-card {
+  height: 100% !important;
+}
+
+#root .home-hero-service-card small {
+  font-size: 14px !important;
+  line-height: 1.48 !important;
+}
+
+/* 3. Services bottom CTA heading more prominent */
+#root main .services-performance__cta h2 {
+  font-size: clamp(24px, 2.2vw, 32px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+/* 4. Case Studies: 01 / 02 / 03 timeline style, aligned left dots & connector line, remove divider line, blue accent on Explore heading */
+#root .cs-item h3 {
+  margin: 0 0 6px !important;
+  font-size: clamp(20px, 1.7vw, 25px) !important;
+  font-weight: 800 !important;
+  color: #0a1d2b !important;
+}
+
+#root .cs-item__icon {
+  top: 8px !important;
+  left: -30px !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+#root .cs-item:not(:last-child)::after {
+  left: -25px !important;
+  top: 14px !important;
+  height: calc(100% - 4px) !important;
+  width: 2px !important;
+}
+
+#root .cs-item__num {
+  color: #0bbbdc !important;
+  font-weight: 800 !important;
+}
+
+#root .cs-selector {
+  border-top: 0 !important;
+  padding-top: 12px !important;
+  margin-top: clamp(24px, 3vw, 40px) !important;
+}
+
+#root .cs-index__heading h2 span {
+  color: #0bbbdc !important;
+}
+
+/* 5. Videos page: hero height & tighter card caption spacing */
+#root .vid-page .vid-hero {
+  height: auto !important;
+  min-height: clamp(270px, 23vw, 340px) !important;
+  padding-bottom: clamp(32px, 3vw, 44px) !important;
+}
+
+#root .vid-page .vid-showcase {
+  padding-top: 22px !important;
+}
+
+#root .vid-card--featured .vid-card__image {
+  background-position: center top !important;
+}
+
+#root .vid-card__caption {
+  padding: 10px 2px 0 !important;
+}
+
+#root .vid-card__caption h3 {
+  margin: 0 0 2px !important;
+}
+
+#root .vid-card__caption p {
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+/* 6. Contact page: align GET IN TOUCH badge to top like other subpages, 1-line heading & description, wider compact form */
+#root .ct .ct-hero {
+  min-height: 0 !important;
+  align-items: flex-start !important;
+  padding-top: clamp(34px, 3.8vw, 54px) !important;
+  padding-bottom: clamp(40px, 5vw, 64px) !important;
+}
+
+#root .ct .ct-wrap {
+  align-items: start !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#root .ct .ct-intro {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+@media (min-width: 1100px) {
+  #root .ct .ct-intro h2 {
+    white-space: nowrap !important;
+    max-width: none !important;
+  }
+
+  #root .ct .ct-lead {
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+#root .ct .ct-form {
+  max-width: 540px !important;
+  width: 100% !important;
+  justify-self: end !important;
+  padding: 22px 26px !important;
+  gap: 10px !important;
+}
+
+#root .ct .ct-form input,
+#root .ct .ct-form select {
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 7px 12px !important;
+  font-size: 13px !important;
+}
+
+#root .ct .ct-form textarea {
+  min-height: 62px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+}
+
+#root .ct .ct-form input::placeholder,
+#root .ct .ct-form textarea::placeholder {
+  font-size: 12.5px !important;
+}
+
+#root .ct .ct-form button,
+#root .ct .ct-form button:is(:hover, :focus-visible, :active) {
+  width: 100% !important;
+  min-width: 100% !important;
+  min-height: 44px !important;
+  justify-self: stretch !important;
+}
+
+@media (max-width: 960px) {
+  #root .ct .ct-form {
+    max-width: 100% !important;
+    justify-self: stretch !important;
+  }
+}
+
+#root .ct .ct-socials--brand {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 0 !important;
+  margin-top: 18px !important;
+}
+
+#root .ct .ct-socials--brand a {
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 4px 18px 4px 0 !important;
+  margin-right: 18px !important;
+  border-right: 1px solid rgba(11, 74, 111, 0.22) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1f3344 !important;
+  text-decoration: none !important;
+}
+
+#root .ct .ct-socials--brand a:last-child {
+  border-right: 0 !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+#root .ct .ct-social-badge {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #ffffff !important;
+  flex: 0 0 28px !important;
+  padding: 0 !important;
+}
+
+#root .ct .ct-social-badge svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+#root .ct .ct-social-badge--ig {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%) !important;
+}
+
+#root .ct .ct-social-badge--fb {
+  border-radius: 50% !important;
+  background: #1877f2 !important;
+}
+
+#root .ct .ct-social-badge--wa {
+  background: #25d366 !important;
+}
+
+#root .ct .ct-social-badge--mail {
+  background: #ea4335 !important;
+}
+
+/* Compact About highlights strip and keep its icons flat. */
+.about-page .about-highlights {
+  padding: 16px 20px !important;
+}
+
+.about-page .about-highlight {
+  gap: 12px !important;
+  padding: 4px 14px !important;
+}
+
+.about-page .about-highlight__icon {
+  flex-basis: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  background: #12b5d0 !important;
+  box-shadow: none !important;
+}
+
+.about-page .about-highlight__icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.about-page .about-highlight strong {
+  font-size: 15.5px !important;
+}
+
+@media (max-width: 760px) {
+  .home-hero-copy__actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-auto-flow: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-right: 0 !important;
+    margin-top: 12px !important;
+  }
+
+  .home-hero-copy__actions .button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 2px !important;
+    font-size: clamp(9px, 2.5vw, 11px) !important;
+    white-space: nowrap !important;
+  }
+
+  .about-page .about-highlights {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 8px 12px !important;
+  }
+
+  .about-page .about-highlight {
+    justify-content: flex-start !important;
+    min-height: 44px !important;
+    gap: 10px !important;
+    padding: 6px 4px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(8, 83, 104, .13) !important;
+  }
+
+  .about-page .about-highlight:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .about-page .about-highlight__icon {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .about-page .about-highlight__icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .about-page .about-highlight strong {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Case study gallery: heading cards reveal their artwork on hover. */
+@media (min-width: 1121px) {
+  .cs .cs-gallery--multiple .cs-kit,
+  .cs .cs-gallery--multiple .cs-kit + .cs-kit {
+    animation: none;
+  }
+
+  .cs .cs-gallery--multiple .cs-kit figcaption,
+  .cs .cs-gallery--multiple .cs-kit + .cs-kit figcaption {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 14px);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: clamp(120px, 11vw, 160px);
+    padding: 0;
+    color: #102236;
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
+    text-align: left;
+    pointer-events: none;
+  }
+
+  .cs .cs-gallery--multiple .cs-kit + .cs-kit figcaption {
+    top: 34%;
+    right: calc(100% + 16px);
+    left: auto;
+    text-align: right;
+  }
+
+  .cs .cs-gallery--multiple .cs-kit figcaption strong,
+  .cs .cs-gallery--multiple .cs-kit + .cs-kit figcaption strong {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .cs .cs-gallery--multiple .cs-kit figcaption span,
+  .cs .cs-gallery--multiple .cs-kit + .cs-kit figcaption span {
+    color: inherit;
+    opacity: .78;
+  }
+}
+
+.ct .ct-info a,
+.ct .ct-info li > div {
+  transition: none !important;
+}
+
+.ct .ct-info a:hover,
+.ct .ct-info a:focus-visible {
+  padding-left: 4px !important;
+}
+
+.about-page .about-highlights {
+  padding: 10px 14px !important;
+}
+
+.about-page .about-highlight {
+  gap: 9px !important;
+  padding: 2px 10px !important;
+}
+
+.about-page .about-highlight__icon {
+  flex-basis: 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+}
+
+.about-page .about-highlight__icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.about-page .about-highlight strong {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+
+.cs .cs-gallery--single .cs-kit {
+  width: min(74%, 640px);
+  margin-top: 8px;
+  margin-inline: auto !important;
+  align-self: center !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
+  transition: none !important;
+}
+
+.cs .cs-gallery--single .cs-kit img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  filter: brightness(1.08) saturate(1.05);
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
+  transition: none !important;
+}
+
+.cs .cs-selected {
+  position: relative;
+  isolation: isolate;
+}
+
+.cs .cs-selected::before {
+  content: "";
+  position: absolute;
+  inset: -18px -24px;
+  z-index: -1;
+  border-radius: 22px;
+  background-color: #f2f9fc;
+  background-image:
+    linear-gradient(90deg, rgba(244, 250, 253, .96) 0%, rgba(244, 250, 253, .78) 48%, rgba(244, 250, 253, .34) 100%),
+    url("./assets/contact_hero.png");
+  background-repeat: no-repeat;
+  background-position: center, right bottom;
+  background-size: 100% 100%, auto 100%;
+  pointer-events: none;
+}
+
+.cs .cs-detail-layout {
+  align-items: stretch;
+}
+
+.cs .cs-selected .cs-project-heading {
+  min-height: 152px;
+}
+
+.cs .cs-selected .cs-story .cs-item {
+  min-height: 104px;
+}
+
+.cs .cs-gallery--single {
+  justify-content: center;
+}
+
+.cs .cs-gallery--single .cs-kit {
+  width: min(74%, 640px);
+  height: clamp(280px, 28vw, 340px);
+  margin: 0 auto;
+}
+
+.cs .cs-gallery--single .cs-kit img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .cs .cs-gallery--single .cs-kit {
+    width: min(82%, 520px);
+    height: clamp(240px, 38vw, 320px);
+  }
+}
+
+.cs .cs-gallery--single {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.cs .cs-selected .cs-project-heading {
+  margin-bottom: 20px;
+}
+
+.cs .cs-selected .cs-story .cs-item:not(:last-child) {
+  padding-bottom: 16px;
+}
+
+.cs .cs-gallery--single > .cs-kit {
+  order: 1;
+}
+
+.cs .cs-gallery__controls {
+  order: 2;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #49647e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.cs .cs-gallery__controls button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c8d9e8;
+  border-radius: 50%;
+  color: #0b4a6f;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+
+.cs .cs-gallery__controls button:hover,
+.cs .cs-gallery__controls button:focus-visible {
+  border-color: #12b9e7;
+  background: #eaf8fc;
+}
+
+.cs .cs-gallery__controls svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cs .cs-story--under-image {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.cs .cs-story--under-image::before,
+.cs .cs-story--under-image .cs-item::after {
+  display: none !important;
+}
+
+.cs .cs-story--under-image .cs-item {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 0 16px;
+  border: 0;
+  border-bottom: 1px solid #d7e2f1;
+  background: transparent;
+}
+
+.cs .cs-story--under-image .cs-item__icon {
+  position: static !important;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 13px;
+  color: #1456a0;
+  background: #e3edfc;
+}
+
+.cs .cs-story--under-image .cs-item__icon svg {
+  display: block !important;
+  width: 21px;
+  height: 21px;
+}
+
+.cs .cs-story--under-image .cs-item h3 {
+  margin: 1px 0 6px;
+  color: #10233c !important;
+  font-size: clamp(15px, 1.15vw, 17px) !important;
+  line-height: 1.3;
+}
+
+.cs .cs-story--under-image .cs-item p {
+  margin: 0;
+  color: #536983;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .cs .cs-gallery--single .cs-kit {
+    align-self: center;
+    margin-left: 0;
+  }
+
+  .cs .cs-story--under-image {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
 

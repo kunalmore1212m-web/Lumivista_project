@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
+import { BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
 import serviceHero from '../assets/service_hero.png';
 
 const services = [
@@ -149,12 +149,6 @@ function Services() {
     };
   }, [updateWires]);
 
-  const handlePillClick = (index, kind) => {
-    setActiveKind(kind);
-    const cardEl = cardRefs.current[index];
-    if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  };
-
   return (
     <main className="services-page">
       <section className="services-hero" aria-labelledby="services-title">
@@ -211,24 +205,6 @@ function Services() {
                 <span>360&#176;</span>
               </div>
               <p>Build it. Tell it. Grow it.</p>
-              <ul>
-                {services.map((service, index) => (
-                  <li key={service.kind}>
-                    <button
-                      type="button"
-                      className={`services-hub__pill${activeKind === service.kind ? ' is-active' : ''}`}
-                      onMouseEnter={() => setActiveKind(service.kind)}
-                      onMouseLeave={() => setActiveKind(null)}
-                      onFocus={() => setActiveKind(service.kind)}
-                      onBlur={() => setActiveKind(null)}
-                      onClick={() => handlePillClick(index, service.kind)}
-                    >
-                      <span className="services-hub__pill-dot" aria-hidden="true" />
-                      {service.pill}
-                    </button>
-                  </li>
-                ))}
-              </ul>
             </div>
           </aside>
           <div className="services-list__items">
@@ -242,7 +218,6 @@ function Services() {
                 onMouseEnter={() => setActiveKind(kind)}
                 onMouseLeave={() => setActiveKind(null)}
               >
-                <span className="services-list__number">0{index + 1}</span>
                 <div className="services-list__content">
                   <h3>
                     <TitleIcon className="service-card__title-icon" aria-hidden="true" />
@@ -252,10 +227,10 @@ function Services() {
                 </div>
                 <div className="services-list__details">
                   <p>
-                    {kind === 'branding' && <>Build a <strong>strong, memorable and consistent brand identity</strong> across every touchpoint.</>}
-                    {kind === 'digital' && <>Grow your brand&apos;s <strong>online presence</strong> with strategy-led content, social media and SEO.</>}
-                    {kind === 'performance' && <>Generate <strong>real business results</strong> with high-performing ad campaigns and <strong>lead generation.</strong></>}
-                    {kind === 'industrial' && <>Create a <strong>clear, consistent identity</strong> for manufacturers, engineering and B2B businesses.</>}
+                    {kind === 'branding' && <>Build a <strong>strong, memorable and consistent brand identity.</strong></>}
+                    {kind === 'digital' && <>Grow your brand&apos;s <strong>online presence</strong> with strategy-led content.</>}
+                    {kind === 'performance' && <>Generate <strong>real business results</strong> with high-performing ads.</>}
+                    {kind === 'industrial' && <>Create a <strong>clear, consistent identity</strong> for manufacturers.</>}
                   </p>
                   <ul>{features.map((feature, featureIndex) => {
                     const FeatureIcon = serviceVisuals[kind].features[featureIndex];
@@ -265,17 +240,6 @@ function Services() {
                     </li>;
                   })}</ul>
                 </div>
-                <Link
-                  className="services-list__link"
-                  to="/contact"
-                  state={{ service: title }}
-                  aria-label={`Discuss ${title}`}
-                  onFocus={() => setActiveKind(kind)}
-                  onBlur={() => setActiveKind(null)}
-                >
-                  <span>Explore {kind}</span>
-                  <ArrowUpRight aria-hidden="true" />
-                </Link>
               </article>;
             })}
           </div>

@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 
 const contactEmail = 'rhitvikverma.1999@gmail.com';
 const contactPhone = '+91 77109 79446';
+const contactEmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}`;
 
 function requestConsultation(event) {
   event.preventDefault();
@@ -16,7 +17,10 @@ function requestConsultation(event) {
     `What do you need?: ${form.get('need')}`,
     `Project description: ${form.get('description')}`,
   ].join('\n');
-  window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const composeUrl = new URL(contactEmailComposeUrl);
+  composeUrl.searchParams.set('su', subject);
+  composeUrl.searchParams.set('body', body);
+  window.open(composeUrl.toString(), '_blank', 'noopener,noreferrer');
 }
 
 export default function Contact() {
@@ -47,7 +51,7 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contactEmail}`}>
+                <a href={contactEmailComposeUrl} target="_blank" rel="noopener noreferrer">
                   <span className="ct-info__icon"><Mail aria-hidden="true" /></span>
                   <span className="ct-info__text">
                     <small>Email Us</small>

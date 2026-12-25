@@ -56,15 +56,15 @@ export default function App() {
             <div className="home-hero-services__grid">
               <Link to="/contact" className="home-hero-service-card">
                 <Layers3 aria-hidden="true" />
-                <span><strong>Branding &amp; Creative Design</strong><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
+                <span><h3>Branding &amp; Creative Design</h3><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
               </Link>
               <Link to="/contact" className="home-hero-service-card">
                 <Monitor aria-hidden="true" />
-                <span><strong>Digital Marketing</strong><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
+                <span><h3>Digital Marketing</h3><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
               </Link>
               <Link to="/contact" className="home-hero-service-card">
                 <ChartNoAxesColumnIncreasing aria-hidden="true" />
-                <span><strong>Performance Marketing</strong><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
+                <span><h3>Performance Marketing</h3><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
               </Link>
             </div>
           </div>
@@ -73,8 +73,11 @@ export default function App() {
 
       <section className="featured-work" id="work" aria-labelledby="featured-work-title">
         <div className="featured-work__heading">
-          <span className="featured-work__kicker"><i /> FEATURED WORK</span>
-          <h2 id="featured-work-title">Our Work Speaks. <span>Brands That Shine</span></h2>
+          <div className="featured-work__heading-copy">
+            <span className="featured-work__kicker"><i /> FEATURED WORK</span>
+            <h2 id="featured-work-title">Our Work Speaks. <span>Brands That Shine</span></h2>
+          </div>
+          <Link className="featured-work__button" to="/work" id="case-studies">See Full Portfolio</Link>
         </div>
         <div className="featured-work__grid">
           {featuredProjects.map((project) => (
@@ -89,7 +92,6 @@ export default function App() {
             </Link>
           ))}
         </div>
-        <Link className="featured-work__button" to="/work" id="case-studies">See Full Portfolio</Link>
       </section>
       <section className="closing-cta home-closing-cta" aria-labelledby="closing-cta-title">
         <div className="closing-cta__copy">

@@ -15297,6 +15297,8 @@ body,
     white-space: normal !important;
   }
 
+}
+
 /* Central typography system for every page's main content. */
 #root main h1 {
   font-size: var(--type-hero-h1) !important;
@@ -15382,7 +15384,7 @@ body,
   }
 }
 
-/* Home portfolio heading stays centered while its action remains on the right. */
+/* Keep the portfolio heading centered and place its action under the cards. */
 .site-shell > .featured-work .featured-work__heading {
   position: relative;
   display: block !important;
@@ -15404,11 +15406,11 @@ body,
 }
 
 .site-shell > .featured-work .featured-work__button {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  margin: 0 !important;
-  transform: translateY(-50%);
+  position: static !important;
+  display: flex !important;
+  width: max-content !important;
+  margin: 20px auto 0 !important;
+  transform: none !important;
 }
 
 .site-shell > .featured-work .featured-work__grid {
@@ -15450,15 +15452,37 @@ body,
 
 @media (max-width: 760px) {
   .site-shell > .featured-work .featured-work__button {
-    position: static;
-    display: flex;
-    width: max-content;
-    margin: 12px 0 0 auto !important;
+    position: static !important;
+    display: flex !important;
+    width: max-content !important;
+    margin: 16px auto 0 !important;
     min-height: 38px !important;
     padding: 0 12px !important;
     font-size: 10px !important;
     transform: none;
   }
+}
+
+/* Keep the portfolio button static without the rotating shine effect. */
+.site-shell > .featured-work .featured-work__button {
+  animation: none !important;
+  transition: none !important;
+  background: #0b4a6f !important;
+  box-shadow: none !important;
+}
+
+.site-shell > .featured-work .featured-work__button::before,
+.site-shell > .featured-work .featured-work__button::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+.site-shell > .featured-work .featured-work__button:hover,
+.site-shell > .featured-work .featured-work__button:focus-visible {
+  background: #0879a7 !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
 /* Keep the Services hero description on one line at tablet and desktop widths. */

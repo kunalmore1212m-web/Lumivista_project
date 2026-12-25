@@ -11707,7 +11707,7 @@ body {
   background: #f5faff;
 }
 
-/* hero1.png: visible collage occupies x=21%..100%, y=0%..55.5% (ratio ~2.53:1) */
+/* Home_hero.png top collage: x=41%..100%, y=0%..55% */
 .home-hero-art-collage {
   position: absolute;
   top: 0;
@@ -11738,14 +11738,14 @@ body {
   bottom: auto !important;
   display: block;
   width: auto !important;
-  height: 180% !important;
+  height: 182% !important;
   max-width: none !important;
   object-fit: unset !important;
   mix-blend-mode: multiply;
   filter: contrast(1.06) saturate(1.05);
 }
 
-/* hero2.png: visible blue wave + building occupies x=0%..44%, y=40%..100% */
+/* Home_hero.png bottom-left wave + building: x=0%..20%, y=56%..100% */
 .home-hero-art-building {
   position: absolute;
   left: 0;
@@ -11776,7 +11776,7 @@ body {
   right: auto !important;
   display: block;
   width: auto !important;
-  height: 162% !important;
+  height: 227% !important;
   max-width: none !important;
   object-fit: unset !important;
   mix-blend-mode: multiply;
@@ -11985,7 +11985,7 @@ body {
     right: 0 !important;
     left: auto !important;
     bottom: auto !important;
-    width: 126.6% !important;
+    width: 170% !important;
     height: auto !important;
     opacity: 1;
   }
@@ -11995,7 +11995,7 @@ body {
     bottom: auto;
     width: clamp(190px, 46vw, 310px);
     height: auto;
-    aspect-ratio: 1.45 / 1;
+    aspect-ratio: 1.08 / 1;
     opacity: 0.42;
   }
   .home-hero-art-building img {
@@ -12004,7 +12004,7 @@ body {
     bottom: 0 !important;
     top: auto !important;
     right: auto !important;
-    width: 200% !important;
+    width: 495% !important;
     height: auto !important;
   }
   .home-hero-copy h1,
@@ -13550,7 +13550,7 @@ body,
     width: 114% !important;
     max-width: 360px !important;
     height: auto !important;
-    aspect-ratio: 1.89 / 1 !important;
+    aspect-ratio: 1.92 / 1 !important;
     margin: 0 !important;
     opacity: 1 !important;
     overflow: hidden !important;
@@ -13573,7 +13573,7 @@ body,
     left: auto !important;
     bottom: auto !important;
     display: block !important;
-    width: 169.5% !important;
+    width: 226% !important;
     max-width: none !important;
     height: auto !important;
     object-fit: unset !important;
@@ -13628,7 +13628,7 @@ body,
     bottom: auto !important;
     width: clamp(160px, 46vw, 250px) !important;
     height: auto !important;
-    aspect-ratio: 1.45 / 1 !important;
+    aspect-ratio: 1.08 / 1 !important;
     opacity: 0.34 !important;
     overflow: hidden !important;
   }
@@ -13640,7 +13640,7 @@ body,
     bottom: 0 !important;
     top: auto !important;
     right: auto !important;
-    width: 200% !important;
+    width: 495% !important;
     max-width: none !important;
     height: auto !important;
     object-fit: unset !important;

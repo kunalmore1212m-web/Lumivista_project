@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
-import homeHero from '../assets/Home_hero.png';
+import hero1 from '../assets/hero1.png';
+import hero2 from '../assets/hero2.png';
 import logo from '../assets/logo.png';
 
 const featuredProjects = [
@@ -37,12 +38,12 @@ export default function App() {
             <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
           </div>
           <div className="home-hero-art-collage">
-            <img src={homeHero} alt="Lumivista brand and creative services" />
+            <img src={hero1} alt="Lumivista brand and creative services" />
           </div>
         </div>
         <div className="home-hero-bottom">
           <div className="home-hero-art-building" aria-hidden="true">
-            <img src={homeHero} alt="" />
+            <img src={hero2} alt="" />
           </div>
           <div className="home-hero-services" aria-labelledby="home-hero-services-title">
             <div className="home-hero-services__heading">

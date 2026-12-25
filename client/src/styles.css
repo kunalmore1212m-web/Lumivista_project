@@ -11662,84 +11662,117 @@ body {
   white-space: nowrap;
 }
 
-/* ---------------- Home Hero (Large, Flow-Separated, Zero Overlap) ---------------- */
+/* ---------------- Home Hero (Two-Band Layout Using hero1 & hero2) ---------------- */
 .home-hero-image {
   position: relative;
   isolation: isolate;
   display: flex !important;
   flex-direction: column !important;
-  justify-content: space-between !important;
-  gap: clamp(42px, 5vw, 78px);
+  justify-content: flex-start !important;
+  gap: 0 !important;
   width: 100%;
   height: auto !important;
-  min-height: clamp(680px, 44vw, 840px) !important;
-  padding: clamp(30px, 3.6vw, 56px) 0 clamp(28px, 3.2vw, 46px) !important;
+  min-height: 0 !important;
+  padding: 0 !important;
   overflow: hidden;
   background: #f5faff;
 }
 
-/* Split artwork layers from Home_hero.png so both top-right collage and bottom-left
-   blue abstract wave + building visual remain properly framed at every viewport */
+/* Band 1: Hero copy (left) + hero1.png collage (right) */
+.home-hero-top {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(380px, 26vw, 480px);
+  padding: clamp(28px, 3.2vw, 48px) 0 clamp(30px, 3.4vw, 52px);
+  overflow: hidden;
+  background: #f6fbff;
+}
+
+/* Band 2: hero2.png blue wave & building (left) + OUR EXPERTISE & 3 cards */
+.home-hero-bottom {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(34px, 3.6vw, 58px) 0 clamp(28px, 3vw, 44px);
+  overflow: hidden;
+  background: #f5faff;
+}
+
+/* hero1.png: visible collage occupies x=21%..100%, y=0%..55.5% (ratio ~2.53:1) */
 .home-hero-art-collage {
   position: absolute;
   top: 0;
   right: 0;
+  bottom: 0;
   z-index: 0;
-  width: clamp(460px, 55vw, 1120px);
-  aspect-ratio: 2.38 / 1;
+  width: min(64%, 1180px);
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
   -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%),
-    linear-gradient(to left, #000 0%, #000 90%, transparent 100%);
+    linear-gradient(to left, #000 0%, #000 72%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%),
-    linear-gradient(to left, #000 0%, #000 90%, transparent 100%);
+    linear-gradient(to left, #000 0%, #000 72%, transparent 100%),
+    linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
   mask-composite: intersect;
 }
 
 .home-hero-art-collage img {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: absolute !important;
+  inset: auto !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
   display: block;
-  width: 169.5% !important;
+  width: auto !important;
+  height: 180% !important;
   max-width: none !important;
-  height: auto !important;
+  object-fit: unset !important;
   mix-blend-mode: multiply;
-  filter: contrast(1.08) saturate(1.06);
+  filter: contrast(1.06) saturate(1.05);
 }
 
+/* hero2.png: visible blue wave + building occupies x=0%..44%, y=40%..100% */
 .home-hero-art-building {
   position: absolute;
   left: 0;
+  top: 0;
   bottom: 0;
   z-index: 0;
-  width: clamp(240px, 20.5vw, 390px);
-  aspect-ratio: 1.02 / 1;
+  width: clamp(240px, 34vw, 620px);
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
-    linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 74%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
-    linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    linear-gradient(to right, #000 0%, #000 74%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
   mask-composite: intersect;
 }
 
 .home-hero-art-building img {
-  position: absolute;
-  left: 0;
-  bottom: 0;
+  position: absolute !important;
+  inset: auto !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  top: auto !important;
+  right: auto !important;
   display: block;
-  width: 476% !important;
+  width: auto !important;
+  height: 162% !important;
   max-width: none !important;
-  height: auto !important;
+  object-fit: unset !important;
   mix-blend-mode: multiply;
   filter: contrast(1.06) saturate(1.05);
 }
@@ -11752,14 +11785,6 @@ body {
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(180deg, transparent 92%, rgba(244, 249, 252, 0.55) 100%);
-}
-
-@media (max-width: 1679px) {
-  .home-hero-art-building {
-    left: min(0px, calc((100% - var(--container-max)) / 2 - 120px));
-    width: clamp(230px, 20.5vw, 390px);
-    opacity: 0.94;
-  }
 }
 
 .home-hero-copy {
@@ -11916,17 +11941,65 @@ body {
 @media (max-width: 900px) {
   .home-hero-image {
     min-height: 0 !important;
-    gap: 32px;
-    padding: 30px 0 28px !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  .home-hero-top {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    gap: 18px;
+    padding: 26px 0 18px;
+  }
+  .home-hero-bottom {
+    padding: 26px 0 28px;
   }
   .home-hero-art-collage {
-    width: min(520px, 85vw);
-    opacity: 0.25;
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: min(640px, calc(100% - 2 * var(--page-pad)));
+    height: auto;
+    aspect-ratio: 2.53 / 1;
+    margin: 0 auto;
+    opacity: 1;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .home-hero-art-collage img {
+    inset: auto !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 126.6% !important;
+    height: auto !important;
+    opacity: 1;
   }
   .home-hero-art-building {
-    left: -28px;
-    width: clamp(150px, 28vw, 220px);
-    opacity: 0.35;
+    left: 0;
+    top: 0;
+    bottom: auto;
+    width: clamp(190px, 46vw, 310px);
+    height: auto;
+    aspect-ratio: 1.45 / 1;
+    opacity: 0.42;
+  }
+  .home-hero-art-building img {
+    inset: auto !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    right: auto !important;
+    width: 200% !important;
+    height: auto !important;
   }
   .home-hero-copy h1,
   .home-hero-copy > p,
@@ -13153,8 +13226,21 @@ body,
     width: 100% !important;
     max-width: 100% !important;
     overflow: hidden !important;
-    padding: 24px 0 28px !important;
-    gap: 26px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .home-hero-top {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px 0 14px !important;
+    gap: 16px !important;
+  }
+
+  .home-hero-bottom {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px 0 26px !important;
   }
 
   .home-hero-copy,
@@ -13361,54 +13447,427 @@ body,
 }
 
 /* ==========================================================================
-   Home Hero Right-Side Collage Visibility on Mobile Only (<= 760px)
-   Displays the complete original hero image cleanly below the hero text.
-   Desktop & tablet (>= 761px) and all other pages remain untouched.
+   Home Hero Responsive Framing Using hero1 & hero2 (<= 760px)
+   Integrates hero1 collage seamlessly behind/alongside hero copy on mobile
+   (360px, 375px, 390px, 430px) with zero separate bottom strip or overflow.
+   Desktop (>= 901px) and all other pages remain untouched.
    ========================================================================== */
 @media (max-width: 760px) {
-  .home-hero-copy {
-    order: 1 !important;
+  .home-hero-top {
+    position: relative !important;
+    isolation: isolate !important;
+    display: block !important;
+    min-height: 0 !important;
+    padding: 20px 0 18px !important;
+    overflow: hidden !important;
+    background:
+      radial-gradient(ellipse 78% 72% at 92% 34%, rgba(8, 196, 228, 0.16) 0%, rgba(16, 178, 218, 0.06) 50%, transparent 74%),
+      linear-gradient(180deg, #f6fbff 0%, #f1f9fd 100%) !important;
   }
 
-  .home-hero-art-building {
-    display: none !important;
+  /* Gentle readability wash so dark headline & copy stay crisp over the curve */
+  .home-hero-top::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(246, 251, 255, 0.94) 0%,
+        rgba(246, 251, 255, 0.84) 38%,
+        rgba(246, 251, 255, 0.34) 70%,
+        rgba(246, 251, 255, 0.04) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(246, 251, 255, 0.08) 0%,
+        rgba(246, 251, 255, 0) 45%,
+        rgba(245, 250, 255, 0.88) 100%
+      );
+  }
+
+  .home-hero-copy {
+    position: relative !important;
+    z-index: 2 !important;
+    order: initial !important;
+    width: calc(100% - 2 * var(--page-pad)) !important;
+    margin: 0 auto !important;
+  }
+
+  .home-hero-copy h1 {
+    margin: 10px 0 10px !important;
+  }
+
+  .home-hero-copy__actions {
+    margin-top: 16px !important;
+    gap: 10px !important;
+  }
+
+  .home-hero-copy__specialties {
+    margin-top: 14px !important;
   }
 
   .home-hero-art-collage {
-    order: 2 !important;
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
+    order: initial !important;
+    position: absolute !important;
+    top: 4px !important;
+    right: -4px !important;
     left: auto !important;
     bottom: auto !important;
-    z-index: 2 !important;
-    width: calc(100% - 2 * var(--page-pad)) !important;
-    max-width: 560px !important;
+    z-index: 0 !important;
+    width: clamp(300px, 94vw, 520px) !important;
+    max-width: none !important;
     height: auto !important;
-    aspect-ratio: auto !important;
-    margin: 4px auto 8px !important;
-    opacity: 1 !important;
+    aspect-ratio: 2.53 / 1 !important;
+    margin: 0 !important;
+    opacity: 0.78 !important;
     overflow: hidden !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
+    pointer-events: none !important;
+    -webkit-mask-image:
+      linear-gradient(to left, #000 0%, #000 76%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image:
+      linear-gradient(to left, #000 0%, #000 76%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%) !important;
+    mask-composite: intersect !important;
   }
 
   .home-hero-art-collage img {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
+    position: absolute !important;
+    inset: auto !important;
+    top: 0 !important;
+    right: 0 !important;
     left: auto !important;
     bottom: auto !important;
     display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 126.6% !important;
+    max-width: none !important;
     height: auto !important;
-    object-fit: contain !important;
+    object-fit: unset !important;
     opacity: 1 !important;
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.06) saturate(1.06) !important;
+  }
+
+  .home-hero-bottom {
+    padding: 20px 0 24px !important;
+  }
+
+  .home-hero-art-building {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: auto !important;
+    width: clamp(160px, 46vw, 250px) !important;
+    height: auto !important;
+    aspect-ratio: 1.45 / 1 !important;
+    opacity: 0.34 !important;
+    overflow: hidden !important;
+  }
+
+  .home-hero-art-building img {
+    position: absolute !important;
+    inset: auto !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    right: auto !important;
+    width: 200% !important;
+    max-width: none !important;
+    height: auto !important;
+    object-fit: unset !important;
     mix-blend-mode: multiply !important;
   }
 
   .home-hero-services {
-    order: 3 !important;
+    order: initial !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .home-hero-art-collage {
+    top: 0 !important;
+    right: -10px !important;
+    width: 98vw !important;
+    opacity: 0.68 !important;
+  }
+}
+
+/* Service cards: premium, consistent visual treatment */
+.services-page .services-list__row.service-row {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto auto;
+  min-height: 250px;
+  padding: 24px 27px 22px !important;
+  border: 1px solid rgba(75, 190, 208, .38) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(48, 204, 220, .13), transparent 42%),
+    linear-gradient(135deg, #ffffff 0%, #f4fbfc 58%, #eef9fb 100%) !important;
+  box-shadow: 0 12px 28px rgba(8, 63, 83, .08), 0 3px 8px rgba(8, 63, 83, .04) !important;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, background .3s ease !important;
+}
+
+.services-page .services-list__row.service-row::before {
+  display: none !important;
+}
+
+.services-page .services-list__row.service-row::after {
+  display: block !important;
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: -7px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #13bdd0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(19, 189, 208, .12), 0 0 14px rgba(19, 189, 208, .28);
+  transform: translateY(-50%);
+  animation: service-card-connector-pulse 2.4s ease-in-out infinite;
+}
+
+.services-page .services-list__row.service-row:hover,
+.services-page .services-list__row.service-row.is-highlighted,
+.services-page .services-list__row.service-row:focus-within {
+  transform: translateY(-5px) !important;
+  border-color: rgba(18, 184, 208, .78) !important;
+  box-shadow: 0 22px 44px rgba(8, 72, 91, .15), 0 5px 14px rgba(16, 178, 199, .10) !important;
+}
+
+.services-hub__node-card { display: none !important; }
+
+.services-page .services-list__row.service-row .services-list__number {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 !important;
+  justify-self: start;
+  min-width: 48px;
+  height: 36px;
+  padding: 0 11px;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #087f98, #16c5d4) !important;
+  box-shadow: 0 5px 14px rgba(14, 174, 194, .28), inset 0 1px 0 rgba(255,255,255,.32);
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  letter-spacing: .035em;
+}
+
+.services-page .services-list__row.service-row:hover .services-list__number,
+.services-page .services-list__row.service-row.is-highlighted .services-list__number {
+  border-color: transparent;
+  background: linear-gradient(135deg, #087f98, #16c5d4) !important;
+  color: #fff !important;
+}
+
+.services-page .services-list__row.service-row .services-list__content {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 !important;
+  margin-bottom: 4px;
+}
+
+.services-page .services-list__row.service-row .services-list__content h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #073449 !important;
+  font-size: clamp(22px, 1.75vw, 27px) !important;
+  font-weight: 850 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.04em !important;
+}
+
+.service-card__title-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  color: #0b9eb1;
+  stroke-width: 2.2;
+}
+
+.service-card__title-rule {
+  display: block;
+  width: 62px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #078aa2, #31d0d5);
+}
+
+.services-page .services-list__row.service-row .services-list__details {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 !important;
+}
+
+.services-page .services-list__row.service-row .services-list__details p {
+  max-width: 62ch;
+  margin: 4px 0 13px !important;
+  color: #36596a !important;
+  font-size: 14.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.62 !important;
+}
+
+.services-page .services-list__row.service-row .services-list__details p strong {
+  color: #087f91;
+  font-weight: 800;
+}
+
+.services-page .services-list__row.service-row .services-list__details ul {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  justify-content: start;
+  gap: 8px !important;
+}
+
+.services-page .services-list__row.service-row .services-list__details ul li,
+.services-page .services-list__row.service-row .services-list__details ul li + li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid #b7e4e8 !important;
+  border-radius: 999px !important;
+  color: #07566a !important;
+  background: #e9f8f8 !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  line-height: 1.15 !important;
+  transition: transform .3s ease, color .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease !important;
+}
+
+.services-page .services-list__row.service-row .services-list__details ul li::before,
+.services-page .services-list__row.service-row .services-list__details ul li + li::before {
+  display: none !important;
+  content: none !important;
+}
+
+.service-card__feature-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  color: #0794a6;
+  stroke-width: 2.1;
+}
+
+.services-page .services-list__row.service-row .services-list__details ul li:hover,
+.services-page .services-list__row.service-row .services-list__details ul li:focus-within {
+  transform: translateY(-2px);
+  border-color: #078fa2 !important;
+  color: #fff !important;
+  background: #078fa2 !important;
+  box-shadow: 0 6px 14px rgba(7, 143, 162, .2);
+}
+
+.services-page .services-list__row.service-row .services-list__details ul li:hover .service-card__feature-icon,
+.services-page .services-list__row.service-row .services-list__details ul li:focus-within .service-card__feature-icon {
+  color: #fff;
+}
+
+.services-page .services-list__row.service-row .services-list__link {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-self: start;
+  gap: 11px;
+  min-height: 39px;
+  margin-top: 12px !important;
+  padding: 0 15px 0 17px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  background: linear-gradient(105deg, #087f98 0%, #0da8b9 58%, #16c6d0 100%) !important;
+  box-shadow: 0 7px 16px rgba(8, 143, 164, .22);
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  transition: transform .3s ease, box-shadow .3s ease, filter .3s ease !important;
+}
+
+.services-page .services-list__row.service-row .services-list__link svg {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: transparent;
+  transition: transform .3s ease !important;
+}
+
+.services-page .services-list__row.service-row .services-list__link:hover,
+.services-page .services-list__row.service-row .services-list__link:focus-visible {
+  transform: translateY(-1px);
+  color: #fff !important;
+  background: linear-gradient(105deg, #087f98 0%, #0da8b9 58%, #16c6d0 100%) !important;
+  box-shadow: 0 9px 22px rgba(8, 143, 164, .34), 0 0 0 3px rgba(22, 198, 208, .13);
+  filter: saturate(1.12);
+}
+
+.services-page .services-list__row.service-row .services-list__link:hover svg,
+.services-page .services-list__row.service-row .services-list__link:focus-visible svg {
+  transform: translate(3px, -3px);
+  border: 0;
+  color: #fff;
+  background: transparent;
+}
+
+@keyframes service-card-connector-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(19, 189, 208, .10), 0 0 12px rgba(19, 189, 208, .2); }
+  50% { box-shadow: 0 0 0 7px rgba(19, 189, 208, .08), 0 0 18px rgba(19, 189, 208, .34); }
+}
+
+@media (max-width: 760px) {
+  .services-page .services-list__row.service-row {
+    min-height: 0;
+    padding: 21px 19px 20px !important;
+  }
+  .services-page .services-list__row.service-row .services-list__details ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .services-page .services-list__row.service-row .services-list__details ul li {
+    justify-content: flex-start;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .services-page .services-list__row.service-row .services-list__content h3 {
+    gap: 7px;
+    font-size: 20px !important;
+  }
+  .services-page .services-list__row.service-row .services-list__details ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .services-page .services-list__row.service-row .services-list__details ul li {
+    width: fit-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-page .services-list__row.service-row,
+  .services-page .services-list__row.service-row::before,
+  .services-page .services-list__row.service-row::after,
+  .services-page .services-list__row.service-row .services-list__details ul li,
+  .services-page .services-list__row.service-row .services-list__link,
+  .services-page .services-list__row.service-row .services-list__link svg {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
-import homeHero from '../assets/Home_hero.png';
+import hero1 from '../assets/hero1.png';
+import hero2 from '../assets/hero2.png';
 import logo from '../assets/logo.png';
 
 const featuredProjects = [
@@ -25,44 +26,49 @@ export default function App() {
   return (
     <main id="home" className="site-shell">
       <section className="home-hero-image" aria-label="Lumivista brand and creative services">
-        <div className="home-hero-art-building" aria-hidden="true">
-          <img src={homeHero} alt="" />
-        </div>
-        <div className="home-hero-copy">
-          <div className="home-hero-copy__eyebrow"><i /> BRAND <span>/</span> DESIGN <span>/</span> MARKETING</div>
-          <h1>Crafting Brands<br />That <span>Connect</span></h1>
-          <p>A branding and digital marketing studio for businesses that want to stand out, grow faster and create a lasting impact.</p>
-          <div className="home-hero-copy__actions">
-            <Link className="button button--primary" to="/contact">Book a Free Call </Link>
-            <Link className="button button--secondary" to="/videos">Watch Showreel</Link>
-          </div>
-          <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
-        </div>
-        <div className="home-hero-art-collage">
-          <img src={homeHero} alt="Lumivista brand and creative services" />
-        </div>
-        <div className="home-hero-services" aria-labelledby="home-hero-services-title">
-          <div className="home-hero-services__heading">
-            <div>
-              <span className="home-hero-services__eyebrow"><i /> OUR EXPERTISE</span>
-              <h2 id="home-hero-services-title">From Brand Identity to <span>Business Growth</span></h2>
+        <div className="home-hero-top">
+          <div className="home-hero-copy">
+            <div className="home-hero-copy__eyebrow"><i /> BRAND <span>/</span> DESIGN <span>/</span> MARKETING</div>
+            <h1>Crafting Brands<br />That <span>Connect</span></h1>
+            <p>A branding and digital marketing studio for businesses that want to stand out, grow faster and create a lasting impact.</p>
+            <div className="home-hero-copy__actions">
+              <Link className="button button--primary" to="/contact">Book a Free Call </Link>
+              <Link className="button button--secondary" to="/videos">Watch Showreel</Link>
             </div>
-            <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant and memorable brands.</p>
+            <div className="home-hero-copy__specialties"><span>Industrial Branding</span><span>Digital Branding</span><span>Performance Marketing</span></div>
           </div>
-          <div className="home-hero-services__grid">
-            <Link to="/contact" className="home-hero-service-card">
-              <Layers3 aria-hidden="true" />
-              <span><strong>Branding &amp; Creative Design</strong><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
-            </Link>
-            <Link to="/contact" className="home-hero-service-card">
-              <Monitor aria-hidden="true" />
-              <span><strong>Digital Marketing</strong><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
-            </Link>
-            <Link to="/contact" className="home-hero-service-card">
-              <ChartNoAxesColumnIncreasing aria-hidden="true" />
-              <span><strong>Performance Marketing</strong><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
-            </Link>
-          </div>        </div>
+          <div className="home-hero-art-collage">
+            <img src={hero1} alt="Lumivista brand and creative services" />
+          </div>
+        </div>
+        <div className="home-hero-bottom">
+          <div className="home-hero-art-building" aria-hidden="true">
+            <img src={hero2} alt="" />
+          </div>
+          <div className="home-hero-services" aria-labelledby="home-hero-services-title">
+            <div className="home-hero-services__heading">
+              <div>
+                <span className="home-hero-services__eyebrow"><i /> OUR EXPERTISE</span>
+                <h2 id="home-hero-services-title">From Brand Identity to <span>Business Growth</span></h2>
+              </div>
+              <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant and memorable brands.</p>
+            </div>
+            <div className="home-hero-services__grid">
+              <Link to="/contact" className="home-hero-service-card">
+                <Layers3 aria-hidden="true" />
+                <span><strong>Branding &amp; Creative Design</strong><small>Distinctive identities, creative direction, collateral and packaging that make your brand recognizable and consistent.</small></span>
+              </Link>
+              <Link to="/contact" className="home-hero-service-card">
+                <Monitor aria-hidden="true" />
+                <span><strong>Digital Marketing</strong><small>Useful content, social media, websites and SEO that build visibility and help your audience find you.</small></span>
+              </Link>
+              <Link to="/contact" className="home-hero-service-card">
+                <ChartNoAxesColumnIncreasing aria-hidden="true" />
+                <span><strong>Performance Marketing</strong><small>Focused ad campaigns, landing pages and lead generation, guided by clear reporting and ongoing optimization.</small></span>
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="featured-work" id="work" aria-labelledby="featured-work-title">

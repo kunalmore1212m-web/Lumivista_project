@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
 import serviceHero from '../assets/service_hero.png';
 
 const services = [
@@ -41,6 +41,13 @@ const services = [
     features: ['Company profiles', 'Catalogs', 'Packaging', 'Signage & trade shows'],
   },
 ];
+
+const serviceVisuals = {
+  branding: { title: Sparkles, features: [Sparkles, Compass, Layers, Package] },
+  digital: { title: TrendingUp, features: [Share2, Sparkles, PanelsTopLeft, Search] },
+  performance: { title: Target, features: [MousePointerClick, UsersRound, PanelsTopLeft, BarChart3] },
+  industrial: { title: Factory, features: [Factory, Layers, Package, Compass] },
+};
 
 function Services() {
   const hubRef = useRef(null);
@@ -230,8 +237,9 @@ function Services() {
             </div>
           </aside>
           <div className="services-list__items">
-            {services.map(({ title, description, kind, features }, index) => (
-              <article
+            {services.map(({ title, kind, features }, index) => {
+              const TitleIcon = serviceVisuals[kind].title;
+              return <article
                 ref={(el) => { cardRefs.current[index] = el; }}
                 className={`service-row services-list__row service-row--${kind}${activeKind === kind ? ' is-highlighted' : ''}`}
                 data-number={`0${index + 1}`}
@@ -241,11 +249,26 @@ function Services() {
               >
                 <span className="services-list__number">0{index + 1}</span>
                 <div className="services-list__content">
-                  <h3>{title}</h3>
+                  <h3>
+                    <TitleIcon className="service-card__title-icon" aria-hidden="true" />
+                    <span>{title}</span>
+                  </h3>
+                  <span className="service-card__title-rule" aria-hidden="true" />
                 </div>
                 <div className="services-list__details">
-                  <p>{description}</p>
-                  <ul>{features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                  <p>
+                    {kind === 'branding' && <>Build a <strong>strong, memorable and consistent brand identity</strong> across every touchpoint.</>}
+                    {kind === 'digital' && <>Grow your brand&apos;s <strong>online presence</strong> with strategy-led content, social media and SEO.</>}
+                    {kind === 'performance' && <>Generate <strong>real business results</strong> with high-performing ad campaigns and <strong>lead generation.</strong></>}
+                    {kind === 'industrial' && <>Create a <strong>clear, consistent identity</strong> for manufacturers, engineering and B2B businesses.</>}
+                  </p>
+                  <ul>{features.map((feature, featureIndex) => {
+                    const FeatureIcon = serviceVisuals[kind].features[featureIndex];
+                    return <li key={feature}>
+                      <FeatureIcon className="service-card__feature-icon" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>;
+                  })}</ul>
                 </div>
                 <Link
                   className="services-list__link"
@@ -258,8 +281,8 @@ function Services() {
                   <span>Explore {kind}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
-              </article>
-            ))}
+              </article>;
+            })}
           </div>
         </div>
       </section>

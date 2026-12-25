@@ -11,25 +11,37 @@ const highlights = [
 ];
 
 const reasons = [
-  { icon: Sprout, title: 'Budget Friendly Services', description: 'Thoughtful branding and marketing built around your goals and budget.' },
-  { icon: Paintbrush, title: 'Customized Branding Solution', description: 'A distinct visual identity shaped around your business and audience.' },
-  { icon: Lightbulb, title: 'Creative + Strategic Thinking', description: 'Clear strategy and original creative work, moving in the same direction.' },
-  { icon: HeartHandshake, title: 'One-on-One Attention', description: 'Direct collaboration, clear communication and care at every step.' },
-  { icon: Sunrise, title: 'Startup Energy, Big Ideas', description: 'Fresh thinking and practical support for brands ready to grow.' },
+  { icon: Sprout, title: 'Budget Friendly Services', description: 'Plans that fit your budget.' },
+  { icon: Paintbrush, title: 'Customized Branding Solution', description: 'Identity made for your brand.' },
+  { icon: Lightbulb, title: 'Creative + Strategic Thinking', description: 'Strategy meets creativity.' },
+  { icon: HeartHandshake, title: 'One-on-One Attention', description: 'Direct, personal support.' },
+  { icon: Sunrise, title: 'Startup Energy, Big Ideas', description: 'Fresh ideas to help you grow.' },
 ];
 
 const processSteps = [
-  { title: 'Discover', description: 'We learn what makes your business different, who you want to reach and where you want to go.', label: 'RESEARCH' },
+  { title: 'Discover', description: 'We study your business, audience and goals to find what sets you apart.', label: 'RESEARCH' },
   { title: 'Define', description: 'We shape your positioning, strategy and creative direction into a clear plan.', label: 'STRATEGY' },
-  { title: 'Design', description: 'We build an identity, visuals and content that feel unmistakably yours.', label: 'CREATIVE' },
-  { title: 'Deploy', description: 'We launch across print, digital and ad platforms with a consistent brand story.', label: 'LAUNCH' },
-  { title: 'Deliver Results', description: 'We track performance, optimize campaigns and help your brand keep growing.', label: 'IMPACT & GROWTH' },
+  { title: 'Design', description: 'We create your identity, visuals and content so your brand feels truly yours.', label: 'CREATIVE' },
+  { title: 'Deploy', description: 'We launch across print, digital and ad platforms with one consistent story.', label: 'LAUNCH' },
+  { title: 'Deliver Results', description: 'We track performance, refine campaigns and help your brand keep growing.', label: 'IMPACT & GROWTH' },
 ];
 
 export default function About() {
   return (
       <main className="about-page">
         <section className="about-hero" aria-labelledby="about-title">
+          <div className="about-hero__backdrop" aria-hidden="true">
+            <span className="about-hero__glow" />
+            <span className="about-hero__blob about-hero__blob--one" />
+            <span className="about-hero__blob about-hero__blob--two" />
+            <span className="about-hero__blob about-hero__blob--three" />
+            <span className="about-hero__dots" />
+            <svg className="about-hero__lines" viewBox="0 0 800 420" preserveAspectRatio="xMaxYMid slice" fill="none">
+              <path d="M 300 360 C 420 180, 560 120, 820 150" stroke="rgba(18, 184, 220, 0.24)" strokeWidth="1.2" />
+              <path d="M 340 410 C 480 230, 620 180, 840 215" stroke="rgba(18, 184, 220, 0.16)" strokeWidth="1" />
+              <path d="M 260 310 C 410 110, 590 48, 830 88" stroke="rgba(11, 143, 190, 0.15)" strokeWidth="1" strokeDasharray="4 7" />
+            </svg>
+          </div>
           <img className="about-hero__art" src={heroArt} alt="" aria-hidden="true" />
           <div className="about-hero__copy">
             <span className="about-eyebrow"><i /> ABOUT US</span>
@@ -75,7 +87,6 @@ export default function About() {
                     <h3>{title}</h3>
                     <p>{description}</p>
                   </div>
-                  <Link className="about-why__link" to="/contact">Learn more <span aria-hidden="true">→</span></Link>
                 </CardBody>
               </Card>
             ))}
@@ -84,9 +95,8 @@ export default function About() {
                 <span className="about-why__icon"><Leaf strokeWidth={1.8} /></span>
                 <div className="about-why__copy">
                   <h3>Our values</h3>
-                  <p>Clarity, creativity, honesty and results guide every project we take on.</p>
+                  <p>Clarity, honesty and results.</p>
                 </div>
-                <Link className="about-why__link" to="/contact">Learn more <span aria-hidden="true">→</span></Link>
               </CardBody>
             </Card>
           </div>

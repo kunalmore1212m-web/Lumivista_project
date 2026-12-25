@@ -4885,6 +4885,27 @@ canvas {
   line-height: 1.55;
 }
 
+/* Connect only adjacent case-study markers; leave no line below the last one. */
+.cs-story::before {
+  display: none;
+}
+
+.cs-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 11px;
+  left: -24px;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(#27a1b2, #9adbe5);
+  pointer-events: none;
+}
+
+.cs-item__icon {
+  z-index: 1;
+}
+
 .cs-gallery {
   align-content: start;
   gap: 0;
@@ -5426,6 +5447,9 @@ canvas {
   }
   .cs-item__icon {
     left: -24px;
+  }
+  .cs-item:not(:last-child)::after {
+    left: -18px;
   }
   .cs-gallery--multiple {
     grid-template-columns: 1fr;
@@ -12136,6 +12160,33 @@ body {
   padding-left: 0 !important;
 }
 
+@media (min-width: 641px) {
+  .work-page .work-hero__copy p {
+    width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-page .work-hero__copy p {
+    width: auto !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+}
+
+.cs-selector > .cs-show-more {
+  display: flex !important;
+  width: max-content !important;
+  max-width: 100%;
+  align-self: center !important;
+  justify-self: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin: 22px auto 0 !important;
+}
+
 /* ---------------- About Page Fixes ---------------- */
 .about-page .about-story {
   width: min(var(--container-max), calc(100% - 2 * var(--page-pad)));
@@ -12930,6 +12981,10 @@ body,
 
   .cs-item__icon {
     left: -22px !important;
+  }
+
+  .cs-item:not(:last-child)::after {
+    left: -16px;
   }
 
   .cs-gallery--multiple {
@@ -14094,517 +14149,5 @@ body,
   .services-page .services-list__row:nth-child(4).service-row::after {
     right: auto;
     left: -7px;
-  }
-}
-
-/* Central typography system for every page's main content. */
-#root main h1 {
-  font-size: var(--type-hero-h1) !important;
-  line-height: 1.02 !important;
-  letter-spacing: -0.048em !important;
-}
-
-#root main h2 {
-  font-size: var(--type-section-h2) !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.038em !important;
-}
-
-#root main h3 {
-  font-size: var(--type-card-h3) !important;
-  line-height: 1.24 !important;
-  letter-spacing: -0.025em !important;
-}
-
-#root main p,
-#root main li {
-  font-size: var(--type-body) !important;
-}
-
-#root main p {
-  line-height: 1.58 !important;
-}
-
-#root main li {
-  line-height: 1.5 !important;
-}
-
-#root main small {
-  font-size: var(--type-label) !important;
-  line-height: 1.42 !important;
-}
-
-/* Keep Home service card icons aligned with their new semantic headings. */
-.home-hero-service-card {
-  grid-template-columns: 28px minmax(0, 1fr) !important;
-  align-items: start !important;
-  gap: 8px 10px !important;
-  padding: 16px !important;
-}
-
-.home-hero-service-card > svg:first-child {
-  width: 28px !important;
-  height: 28px !important;
-  margin-top: 0 !important;
-}
-
-.home-hero-service-card > span {
-  display: contents;
-}
-
-#root .home-hero-service-card h3 {
-  grid-column: 2;
-  margin: 0 !important;
-  font-weight: 800 !important;
-}
-
-#root .home-hero-service-card small {
-  grid-column: 1 / -1;
-  min-width: 0;
-  margin-top: 0 !important;
-  padding-left: 38px;
-  font-size: clamp(12px, .63vw, 13px) !important;
-}
-
-/* Match the Home final CTA strip's dimensions on the About page. */
-.site-shell > .home-closing-cta,
-.about-page .about-process__cta {
-  box-sizing: border-box !important;
-  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
-  min-height: 104px !important;
-  padding: clamp(16px, 2vw, 24px) clamp(22px, 3vw, 48px) !important;
-}
-
-@media (max-width: 700px) {
-  .site-shell > .home-closing-cta,
-  .about-page .about-process__cta {
-    padding: 20px 18px !important;
-  }
-}
-
-/* Home portfolio heading stays centered while its action remains on the right. */
-.site-shell > .featured-work .featured-work__heading {
-  position: relative;
-  display: block !important;
-  text-align: left !important;
-}
-
-.featured-work__heading-copy {
-  min-width: 0;
-  text-align: center;
-}
-
-.site-shell > .featured-work .featured-work__kicker {
-  justify-content: center !important;
-}
-
-.site-shell > .featured-work .featured-work__heading h2 {
-  margin: 7px 0 0 !important;
-  text-align: center;
-}
-
-.site-shell > .featured-work .featured-work__button {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  margin: 0 !important;
-  transform: translateY(-50%);
-}
-
-.site-shell > .featured-work .featured-work__grid {
-  width: min(1320px, 100%) !important;
-  gap: clamp(20px, 2vw, 32px) !important;
-}
-
-.site-shell > .featured-work .project-card {
-  aspect-ratio: 1.85 / 1 !important;
-}
-
-.site-shell > .featured-work .project-card img {
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-.site-shell > .featured-work .project-card:nth-child(1) img,
-.site-shell > .featured-work .project-card:nth-child(2) img,
-.site-shell > .featured-work .project-card:nth-child(6) img {
-  object-position: center top !important;
-}
-
-.site-shell > .featured-work .project-card__details {
-  left: 16px;
-  right: 48px;
-  align-items: center;
-  text-align: center;
-}
-
-.site-shell > .featured-work .project-card:hover img {
-  transform: none !important;
-}
-
-.footer-bottom a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-@media (max-width: 760px) {
-  .site-shell > .featured-work .featured-work__button {
-    position: static;
-    display: flex;
-    width: max-content;
-    margin: 12px 0 0 auto !important;
-    min-height: 38px !important;
-    padding: 0 12px !important;
-    font-size: 10px !important;
-    transform: none;
-  }
-}
-
-/* Keep the Services hero description on one line at tablet and desktop widths. */
-@media (min-width: 761px) {
-  .services-page .services-hero__copy p {
-    width: max-content !important;
-    max-width: calc(100vw - 2 * var(--page-pad)) !important;
-    white-space: nowrap !important;
-  }
-}
-
-/* Align the Services closing strip's type and button with the site's other CTA strips. */
-#root .services-page .services-performance__cta h3 {
-  font-size: var(--type-section-h2) !important;
-  line-height: 1.1 !important;
-}
-
-.services-page .services-performance__cta > a {
-  min-height: 54px !important;
-  padding: 0 32px !important;
-  font-size: 15.5px !important;
-}
-
-@media (max-width: 760px) {
-  .services-page .services-hero {
-    align-items: flex-start !important;
-    padding: 24px 0 28px !important;
-  }
-
-  .services-page .services-performance__cta > a {
-    min-height: 50px !important;
-    padding: 0 26px !important;
-    font-size: 15px !important;
-  }
-}
-
-/* Compact Services overview cards: plain text, left-aligned numbers, no CTA pills. */
-.services-page .services-list__row.service-row {
-  min-height: 0 !important;
-  padding: 14px 20px 16px !important;
-  row-gap: 4px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__number {
-  right: auto !important;
-  left: 20px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__content {
-  margin-top: 28px !important;
-  margin-bottom: 2px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__content h3,
-.services-page .services-list__row.service-row .services-list__details p,
-.services-page .services-list__row.service-row .services-list__details ul li {
-  color: #111 !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details p strong {
-  color: #087f91 !important;
-  font-weight: 800 !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details p {
-  margin-bottom: 7px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details ul {
-  gap: 4px 18px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details ul li,
-.services-page .services-list__row.service-row .services-list__details ul li + li {
-  min-height: 0 !important;
-  padding: 2px 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  font-size: 13px !important;
-  line-height: 1.35 !important;
-  box-shadow: none !important;
-}
-
-@media (max-width: 760px) {
-  .home-hero-copy__specialties {
-    flex-wrap: nowrap !important;
-    justify-content: space-between !important;
-    gap: 0 !important;
-    width: 100% !important;
-    padding-right: 0 !important;
-    white-space: nowrap !important;
-  }
-
-  .home-hero-copy__specialties span {
-    font-size: clamp(10px, 2.7vw, 12px) !important;
-    white-space: nowrap !important;
-  }
-
-  .home-hero-service-card {
-    row-gap: 2px !important;
-  }
-}
-
-@media (max-width: 760px) {
-  .home-hero-copy__actions .button,
-  .home-closing-cta .closing-cta__button,
-  .about-page .about-process__cta .closing-cta__button,
-  .services-page .services-performance__cta > a {
-    min-height: 42px !important;
-    padding: 0 18px !important;
-    font-size: 13px !important;
-  }
-}
-
-/* Services hub refinement: compact card heights, regular black text, no hover box, and 2-top / circle / 2-bottom mobile grid */
-.services-page .services-list__inner {
-  min-height: 0 !important;
-  align-items: center !important;
-}
-
-.services-page .services-list__items {
-  grid-template-rows: repeat(2, auto) !important;
-  align-items: stretch !important;
-  row-gap: clamp(14px, 1.8vw, 22px) !important;
-}
-
-.services-page .services-list__row.service-row {
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 16px 20px 18px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__content {
-  margin-top: 0 !important;
-  margin-bottom: 4px !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details p,
-.services-page .services-list__row.service-row .services-list__details p strong,
-.services-page .services-list__row.service-row .services-list__details ul li,
-.services-page .services-list__row.service-row .services-list__details ul li span {
-  color: #111111 !important;
-  font-weight: 400 !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details ul li:hover,
-.services-page .services-list__row.service-row .services-list__details ul li:focus-within {
-  transform: none !important;
-  border-color: transparent !important;
-  color: #111111 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.services-page .services-list__row.service-row .services-list__details ul li:hover .service-card__feature-icon,
-.services-page .services-list__row.service-row .services-list__details ul li:focus-within .service-card__feature-icon {
-  color: #0794a6 !important;
-}
-
-@media (max-width: 760px) {
-  .services-page .services-hub__wires {
-    display: none !important;
-  }
-
-  .services-page .services-list {
-    width: calc(100% - 2 * var(--page-pad)) !important;
-    padding: 10px 0 22px !important;
-  }
-
-  .services-page .services-list__inner {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto auto auto !important;
-    gap: 14px 10px !important;
-    align-items: stretch !important;
-  }
-
-  .services-page .services-list__items {
-    display: contents !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(1) {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(2) {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-  }
-
-  .services-page .services-list__intro {
-    grid-column: 1 / -1 !important;
-    grid-row: 2 !important;
-    width: min(100%, 420px) !important;
-    margin: 4px auto !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(3) {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(4) {
-    grid-column: 2 !important;
-    grid-row: 3 !important;
-  }
-
-  .services-page .services-list__row.service-row {
-    width: 100% !important;
-    min-height: 0 !important;
-    padding: 13px 11px 14px !important;
-    border-radius: 16px !important;
-  }
-
-  .services-page .services-list__row.service-row::after {
-    display: none !important;
-  }
-
-  .services-page .services-list__row.service-row .services-list__content {
-    margin-top: 0 !important;
-    margin-bottom: 2px !important;
-  }
-
-  .services-page .services-list__row.service-row .services-list__content h3 {
-    gap: 6px !important;
-    font-size: 14px !important;
-    line-height: 1.2 !important;
-  }
-
-  .services-page .services-list__row.service-row .service-card__title-icon {
-    width: 15px !important;
-    height: 15px !important;
-    flex: 0 0 15px !important;
-  }
-
-  .services-page .services-list__row.service-row .services-list__details p {
-    margin: 2px 0 6px !important;
-    font-size: 11.5px !important;
-    line-height: 1.38 !important;
-  }
-
-  .services-page .services-list__row.service-row .services-list__details ul {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 3px !important;
-  }
-
-  .services-page .services-list__row.service-row .services-list__details ul li,
-  .services-page .services-list__row.service-row .services-list__details ul li + li {
-    width: 100% !important;
-    gap: 5px !important;
-    padding: 1px 0 !important;
-    font-size: 11px !important;
-    line-height: 1.3 !important;
-    white-space: normal !important;
-  }
-
-  .services-page .services-list__row.service-row .service-card__feature-icon {
-    width: 12px !important;
-    height: 12px !important;
-    flex: 0 0 12px !important;
-  }
-}
-
-/* Equal dimensions for all four Services overview cards. */
-.services-page .services-list__row.service-row {
-  box-sizing: border-box !important;
-  width: calc(100% - 16px) !important;
-  justify-self: center !important;
-  height: 200px !important;
-}
-
-@media (max-width: 760px) {
-  .services-page .services-list__row.service-row {
-    height: 220px !important;
-  }
-}
-
-
-/* Remove the blue glow from the four Services cards only. */
-.services-page .services-list__row.service-row {
-  background: #ffffff !important;
-  box-shadow: 0 8px 20px rgba(15, 40, 55, .07) !important;
-}
-
-.services-page .services-list__row.service-row:hover,
-.services-page .services-list__row.service-row.is-highlighted,
-.services-page .services-list__row.service-row:focus-within {
-  box-shadow: 0 10px 22px rgba(15, 40, 55, .09) !important;
-}
-
-/* Remove the halo beside the Services hub circle; retain connector lines. */
-.services-page .services-list__visual {
-  background: none !important;
-}
-
-.services-page .services-list__visual-orbit {
-  box-shadow: 0 12px 24px rgba(7, 45, 68, .16) !important;
-}
-
-.services-page .services-list__visual-orbit .services-list__orbit-ring {
-  display: none !important;
-}
-
-/* Make the Services card feature points easier to scan. */
-#root .services-page .services-list__row.service-row .services-list__details ul li,
-#root .services-page .services-list__row.service-row .services-list__details ul li span {
-  font-size: var(--type-body) !important;
-  font-weight: 700 !important;
-  line-height: 1.4 !important;
-}
-
-/* Mobile Services order: 360 hub first, followed by all four cards. */
-@media (max-width: 760px) {
-  .services-page .services-list__inner {
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: repeat(5, auto) !important;
-    row-gap: clamp(18px, 4vw, 24px) !important;
-    column-gap: 0 !important;
-  }
-
-  .services-page .services-list__intro {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    width: min(100%, 420px) !important;
-    margin: 0 auto !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(1) {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(2) {
-    grid-column: 1 !important;
-    grid-row: 3 !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(3) {
-    grid-column: 1 !important;
-    grid-row: 4 !important;
-  }
-
-  .services-page .services-list__row.service-row:nth-child(4) {
-    grid-column: 1 !important;
-    grid-row: 5 !important;
   }
 }

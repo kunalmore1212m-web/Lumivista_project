@@ -3146,27 +3146,28 @@ button {
   padding: 0 clamp(18px, 2.2vw, 34px) 40px;
 }
 .vid-card { min-width: 0; }
-.vid-card--featured { width: min(900px, 100%); margin-inline: auto; }
+.vid-card--featured { width: min(1400px, 100%); margin-inline: auto; }
 .vid-card__image {
   position: relative; isolation: isolate; display: block; width: 100%; overflow: hidden;
   aspect-ratio: 16 / 10; padding: 0; border: 0; border-radius: 15px;
   background-color: #10283b; background-position: center; background-size: cover;
   color: #fff; text-align: left; cursor: pointer;
 }
-.vid-card__shade { position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgba(5,17,30,.08) 35%, rgba(5,17,30,.75)); transition: background .25s ease; }
+.vid-card__shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(5,17,30,.08) 35%, rgba(5,17,30,.75)); transition: background .25s ease; }
 .vid-card__image:hover .vid-card__shade, .vid-card__image:focus-visible .vid-card__shade { background: rgba(5,17,30,.45); }
 .vid-card__image:focus-visible { outline: 3px solid var(--vid-cyan); outline-offset: 3px; }
 .vid-card--featured .vid-card__image { aspect-ratio: 20 / 8; }
+.vid-card__preview { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .vid-card__play {
-  position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 66px; height: 66px;
+  position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: 66px; height: 66px;
   place-items: center; border-radius: 50%; color: var(--vid-ink); background: #fff;
   transform: translate(-50%, -50%); transition: transform .2s ease;
 }
 .vid-card__play svg { width: 21px; height: 21px; margin-left: 3px; }
 .vid-card__image:hover .vid-card__play { transform: translate(-50%, -50%) scale(1.1); }
-.vid-card__title { position: absolute; z-index: 1; left: 24px; bottom: 21px; font-size: clamp(16px, 2vw, 22px); font-weight: 800; }
+.vid-card__title { position: absolute; z-index: 2; left: 24px; bottom: 21px; font-size: clamp(16px, 2vw, 22px); font-weight: 800; }
 .vid-card__title span { font-weight: 500; }
-.vid-card__duration { position: absolute; z-index: 1; right: 14px; bottom: 14px; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,.58); font-size: 11px; font-weight: 700; }
+.vid-card__duration { position: absolute; z-index: 2; right: 14px; bottom: 14px; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,.58); font-size: 11px; font-weight: 700; }
 .vid-card--featured .vid-card__duration { bottom: 20px; right: 22px; }
 .vid-grid {
   width: min(900px, 100%);
@@ -3191,6 +3192,7 @@ button {
 .vid-dialog__top p { margin: 0; font-size: 14px; font-weight: 700; }
 .vid-dialog__top button { display: grid; width: 36px; height: 36px; place-items: center; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.1); cursor: pointer; }
 .vid-dialog__top button svg { width: 18px; height: 18px; }
+.vid-dialog__video { display: block; width: 100%; max-height: min(72vh, 620px); margin-top: 12px; border-radius: 12px; background: #000; }
 .vid-dialog__message { min-height: 330px; display: grid; align-content: center; justify-items: center; padding: 30px 16px; text-align: center; }
 .vid-dialog__message > span { display: grid; width: 62px; height: 62px; place-items: center; margin-bottom: 16px; border-radius: 50%; color: var(--vid-ink); background: var(--vid-cyan); }
 .vid-dialog__message > span svg { width: 20px; height: 20px; margin-left: 3px; }
@@ -16178,7 +16180,8 @@ body,
 #root main h2,
 #root main .closing-cta .closing-cta__copy h2,
 #root main .about-process__cta .closing-cta__copy h2,
-#root main .services-performance__cta h2 {
+#root main .services-performance__cta h2,
+#root main .services-performance__cta h3 {
   font-size: var(--type-section-h2) !important;
   font-weight: 800 !important;
   line-height: 1.1 !important;
@@ -17630,10 +17633,11 @@ body,
 /* Keep closing CTA copy on the same type scale as the Our Expertise heading. */
 #root main .closing-cta .closing-cta__copy h2,
 #root main .about-process__cta .closing-cta__copy h2,
-#root main .services-performance__cta h2 {
+#root main .services-performance__cta h2,
+#root main .services-performance__cta h3 {
   font-family: inherit !important;
   font-size: clamp(30px, 2.5vw, 46px) !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
   line-height: 1.05 !important;
   letter-spacing: -0.045em !important;
 }
@@ -17644,6 +17648,15 @@ body,
   font-family: inherit !important;
   font-size: var(--type-body) !important;
   line-height: 1.58 !important;
+}
+
+@media (max-width: 760px) {
+  #root main .closing-cta .closing-cta__copy h2,
+  #root main .about-process__cta .closing-cta__copy h2,
+  #root main .services-performance__cta h2,
+  #root main .services-performance__cta h3 {
+    font-size: clamp(24px, 6.4vw, 30px) !important;
+  }
 }
 
 .services-panels__tagline {

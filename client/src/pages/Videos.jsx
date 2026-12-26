@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Play, X } from 'lucide-react';
+import spiritualVideo from '../assets/spiritualvideo.mp4';
 
 const portfolioImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -24,6 +25,19 @@ function FilmCard({ film, featured = false, onPlay }) {
         onClick={() => onPlay(film)}
         aria-label={`Play ${film.title} ${film.kind}`}
       >
+        {featured && film.video && (
+          <video
+            className="vid-card__preview"
+            src={film.video}
+            poster={imageFor(film.image)}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        )}
         <span className="vid-card__shade" />
         <span className="vid-card__play" aria-hidden="true"><Play fill="currentColor" /></span>
         {featured && <strong className="vid-card__title">{film.title} <span>- {film.kind}</span></strong>}
@@ -57,7 +71,7 @@ export default function Videos() {
       <section className="vid-showcase" aria-label="Featured films">
         <FilmCard
           featured
-          film={{ title: 'Everra Cleantech', kind: 'Brand Film', image: 16, duration: '01:48' }}
+          film={{ title: 'Spiritual', kind: 'Brand Film', image: 16, duration: 'Video', video: spiritualVideo }}
           onPlay={openFilm}
         />
         <div className="vid-grid">
@@ -65,18 +79,22 @@ export default function Videos() {
         </div>
       </section>
 
-      <dialog className="vid-dialog" ref={dialogRef} onClick={(event) => {
+      <dialog className="vid-dialog" ref={dialogRef} onClose={() => setActiveFilm(null)} onClick={(event) => {
         if (event.target === dialogRef.current) dialogRef.current.close();
       }}>
         <div className="vid-dialog__top">
           <p>{activeFilm ? `${activeFilm.title} - ${activeFilm.kind}` : 'Film preview'}</p>
           <button type="button" onClick={() => dialogRef.current?.close()} aria-label="Close preview"><X /></button>
         </div>
-        <div className="vid-dialog__message">
-          <span><Play fill="currentColor" aria-hidden="true" /></span>
-          <h3>Video preview coming soon</h3>
-          <p>We are preparing this film for viewing. Check back soon.</p>
-        </div>
+        {activeFilm?.video ? (
+          <video className="vid-dialog__video" src={activeFilm.video} controls autoPlay playsInline />
+        ) : (
+          <div className="vid-dialog__message">
+            <span><Play fill="currentColor" aria-hidden="true" /></span>
+            <h3>Video preview coming soon</h3>
+            <p>We are preparing this film for viewing. Check back soon.</p>
+          </div>
+        )}
       </dialog>
     </main>
   );

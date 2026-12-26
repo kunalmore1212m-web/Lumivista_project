@@ -119,8 +119,8 @@ export default function About() {
         </section>
         <section className="closing-cta about-process__cta" aria-label="Book a discovery call">
           <div className="closing-cta__copy">
-            <h2>Let’s build a brand that shines.</h2>
-            <p>Book a free 20-minute discovery call.</p>
+            <h2>Let’s build a brand that shines</h2>
+            <p>Book a free 20-minute discovery call</p>
           </div>
           <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
         </section>

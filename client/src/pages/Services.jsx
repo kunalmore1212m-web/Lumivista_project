@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
+import { ArrowRight, BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
 import serviceHero from '../assets/service_hero.png';
 
 const services = [
@@ -50,104 +50,17 @@ const serviceVisuals = {
 };
 
 function Services() {
-  const hubRef = useRef(null);
-  const orbitRef = useRef(null);
-  const cardRefs = useRef([]);
-  const [activeKind, setActiveKind] = useState(null);
-  const [hubGeometry, setHubGeometry] = useState({ width: 0, height: 0, wires: [] });
-
-  const updateWires = useCallback(() => {
-    const hubEl = hubRef.current;
-    const orbitEl = orbitRef.current;
-    if (!hubEl || !orbitEl) return;
-
-    const hubRect = hubEl.getBoundingClientRect();
-    const orbitRect = orbitEl.getBoundingClientRect();
-    const orbitCx = orbitRect.left - hubRect.left + orbitRect.width / 2;
-    const orbitCy = orbitRect.top - hubRect.top + orbitRect.height / 2;
-    const orbitR = orbitRect.width / 2 + 12;
-
-    const wires = services
-      .map((service, index) => {
-        const cardEl = cardRefs.current[index];
-        if (!cardEl) return null;
-
-        const cardRect = cardEl.getBoundingClientRect();
-        const cardCenterX = cardRect.left - hubRect.left + cardRect.width / 2;
-        const isLeft = cardCenterX < orbitCx;
-        const sx = isLeft ? cardRect.right - hubRect.left : cardRect.left - hubRect.left;
-        const sy = cardRect.top - hubRect.top + cardRect.height / 2;
-
-        const dx = sx - orbitCx;
-        const dy = sy - orbitCy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const ux = dx / dist;
-        const uy = dy / dist;
-
-        const ex = orbitCx + ux * orbitR;
-        const ey = orbitCy + uy * orbitR;
-
-        const spanX = Math.max(26, Math.abs(ex - sx) * 0.45);
-        const c1x = sx + (isLeft ? spanX : -spanX);
-        const c1y = sy;
-        const c2x = ex + ux * 36;
-        const c2y = ey + uy * 36;
-
-        return {
-          kind: service.kind,
-          sx,
-          sy,
-          ex,
-          ey,
-          d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-        };
-      })
-      .filter(Boolean);
-
-    setHubGeometry({
-      width: hubRect.width,
-      height: hubRect.height,
-      wires,
-    });
-  }, []);
+  const [activeKind, setActiveKind] = useState('branding');
+  const [isStacked, setIsStacked] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
+  ));
 
   useEffect(() => {
-    const rows = document.querySelectorAll('.service-row');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      rows.forEach((row) => row.classList.add('is-visible'));
-      return undefined;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.18 });
-    rows.forEach((row) => observer.observe(row));
-    return () => observer.disconnect();
+    const media = window.matchMedia('(max-width: 1023px)');
+    const updateLayout = (event) => setIsStacked(event.matches);
+    media.addEventListener('change', updateLayout);
+    return () => media.removeEventListener('change', updateLayout);
   }, []);
-
-  useLayoutEffect(() => {
-    let active = true;
-    updateWires();
-    const hubEl = hubRef.current;
-    let ro;
-    if (typeof ResizeObserver !== 'undefined' && hubEl) {
-      ro = new ResizeObserver(() => updateWires());
-      ro.observe(hubEl);
-    }
-    document.fonts?.ready?.then(() => {
-      if (active) updateWires();
-    });
-    window.addEventListener('resize', updateWires);
-    return () => {
-      active = false;
-      ro?.disconnect();
-      window.removeEventListener('resize', updateWires);
-    };
-  }, [updateWires]);
 
   return (
     <main className="services-page">
@@ -159,87 +72,75 @@ function Services() {
           <p>End-to-end creative and performance marketing services designed to build distinctive identities, strengthen your digital presence, generate qualified leads, and scale your brand with measurable, long-term business impact.</p>
         </div>
       </section>
-      <section className="services-list" aria-label="Our services">
-        <div className="services-list__inner" ref={hubRef}>
-          {hubGeometry.wires.length > 0 && (
-            <svg
-              className="services-hub__wires"
-              viewBox={`0 0 ${hubGeometry.width} ${hubGeometry.height}`}
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="hub-wire-base" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(16, 175, 212, 0.34)" />
-                  <stop offset="50%" stopColor="rgba(18, 198, 232, 0.72)" />
-                  <stop offset="100%" stopColor="rgba(16, 175, 212, 0.34)" />
-                </linearGradient>
-                <linearGradient id="hub-wire-active" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#0898bc" />
-                  <stop offset="50%" stopColor="#16e0fa" />
-                  <stop offset="100%" stopColor="#0898bc" />
-                </linearGradient>
-              </defs>
-              {hubGeometry.wires.map((wire) => {
-                const isActive = activeKind === wire.kind;
-                return (
-                  <g key={wire.kind} className={`services-hub__wire${isActive ? ' is-active' : ''}`}>
-                    <path className="services-hub__wire-glow" d={wire.d} />
-                    <path className="services-hub__wire-path" d={wire.d} />
-                    <circle className="services-hub__node-card" cx={wire.sx} cy={wire.sy} r={isActive ? 5.5 : 4} />
-                    <circle className="services-hub__node-ring" cx={wire.ex} cy={wire.ey} r={isActive ? 8 : 5.5} />
-                    <circle className="services-hub__node-core" cx={wire.ex} cy={wire.ey} r={isActive ? 3.5 : 2.5} />
-                  </g>
-                );
-              })}
-            </svg>
-          )}
-          <aside className="services-list__intro">
-            <span className="services-list__eyebrow"><i /> OUR SERVICES</span>
-            <div className="services-list__visual">
-              <span className="services-list__visual-label">STRATEGIC 360&#176; BRAND SOLUTIONS</span>
-              <div className="services-list__visual-orbit" ref={orbitRef}>
-                <span className="services-list__orbit-ring" aria-hidden="true" />
-                <h3>What<br /><span>we do</span></h3>
-                <span>360&#176;</span>
-              </div>
-              <p>Build it. Tell it. Grow it.</p>
+      <section className="services-panels" aria-labelledby="services-panels-title">
+        <div className="services-panels__inner">
+          <header className="services-panels__header">
+            <p className="services-panels__label">Full-Service Brand Partner</p>
+            <h2 id="services-panels-title">What <em>we do</em>{' '}<span>360&#176;</span></h2>
+            <div className="services-panels__tagline">
+              <p><strong>Build it. Tell it. Grow it.</strong></p>
             </div>
-          </aside>
-          <div className="services-list__items">
+          </header>
+          <div className="services-panels__row">
             {services.map(({ title, kind, features }, index) => {
-              const TitleIcon = serviceVisuals[kind].title;
-              return <article
-                ref={(el) => { cardRefs.current[index] = el; }}
-                className={`service-row services-list__row service-row--${kind}${activeKind === kind ? ' is-highlighted' : ''}`}
-                data-number={`0${index + 1}`}
-                key={title}
-                onMouseEnter={() => setActiveKind(kind)}
-                onMouseLeave={() => setActiveKind(null)}
-              >
-                <div className="services-list__content">
-                  <h3>
-                    <TitleIcon className="service-card__title-icon" aria-hidden="true" />
-                    <span>{title}</span>
+              const isOpen = isStacked || activeKind === kind;
+              const panelId = `services-panel-${kind}`;
+              return (
+                <article
+                  className={`services-panel${isOpen ? ' is-open' : ''}`}
+                  key={kind}
+                  onMouseEnter={() => { if (!isStacked) setActiveKind(kind); }}
+                  onClick={() => { if (!isStacked) setActiveKind(kind); }}
+                  onFocusCapture={() => { if (!isStacked) setActiveKind(kind); }}
+                >
+                  <button
+                    className="services-panel__trigger"
+                    type="button"
+                    aria-label={`${title}, ${isOpen ? 'expanded' : 'expand'}`}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      if (!isStacked) setActiveKind(kind);
+                    }}
+                  >
+                    <span className="services-panel__closed-index" aria-hidden="true">0{index + 1}</span>
+                    <span className="services-panel__closed-title" aria-hidden="true">{title}</span>
+                    <span className="services-panel__open-index" aria-hidden="true">0{index + 1}</span>
+                    <span className="services-panel__open-title" aria-hidden="true">{title}</span>
+                    <span className="services-panel__plus" aria-hidden="true">+</span>
+                  </button>
+                  <h3 className="services-panel__mobile-title">
+                    <span>0{index + 1}</span>{title}
                   </h3>
-                  <span className="service-card__title-rule" aria-hidden="true" />
-                </div>
-                <div className="services-list__details">
-                  <p>
-                    {kind === 'branding' && <>Build a <strong>strong, memorable and consistent brand identity.</strong></>}
-                    {kind === 'digital' && <>Grow your brand&apos;s <strong>online presence</strong> with strategy-led content.</>}
-                    {kind === 'performance' && <>Generate <strong>real business results</strong> with high-performing ads.</>}
-                    {kind === 'industrial' && <>Create a <strong>clear, consistent identity</strong> for manufacturers.</>}
-                  </p>
-                  <ul>{features.map((feature, featureIndex) => {
-                    const FeatureIcon = serviceVisuals[kind].features[featureIndex];
-                    return <li key={feature}>
-                      <FeatureIcon className="service-card__feature-icon" aria-hidden="true" />
-                      <span>{feature}</span>
-                    </li>;
-                  })}</ul>
-                </div>
-              </article>;
+                  <div
+                    className="services-panel__body"
+                    id={panelId}
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                  >
+                    <p className="services-panel__description">
+                      {kind === 'branding' && <>Build a <strong>strong, memorable and consistent brand identity.</strong></>}
+                      {kind === 'digital' && <>Grow your brand&apos;s <strong>online presence</strong> with strategy-led content.</>}
+                      {kind === 'performance' && <>Generate <strong>real business results</strong> with high-performing ads.</>}
+                      {kind === 'industrial' && <>Create a <strong>clear, consistent identity</strong> for manufacturers.</>}
+                    </p>
+                    <ul aria-label={`${title} services`}>
+                      {features.map((feature, featureIndex) => {
+                        const FeatureIcon = serviceVisuals[kind].features[featureIndex];
+                        return (
+                          <li key={feature}>
+                            <ArrowRight aria-hidden="true" />
+                            <span>{feature}</span>
+                            <FeatureIcon className="services-panel__feature-icon" aria-hidden="true" />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                  <Sparkles className="services-panel__star" aria-hidden="true" />
+                </article>
+              );
             })}
           </div>
         </div>
@@ -282,7 +183,7 @@ function Services() {
         {/* <p className="services-performance__intro">We report what matters: leads, cost per lead, ROAS and<br className="services-performance__break" /> conversions.</p> */}
         <div className="services-performance__cta">
           <div>
-            <h2>Personalized brand solutions available.</h2>
+            <h2>Personalized brand solutions available</h2>
             <p>Tell us what you need.</p>
           </div>
           <Link to="/contact">Contact Us <span aria-hidden="true"></span></Link>

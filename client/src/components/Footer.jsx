@@ -50,7 +50,7 @@ function Footer() {
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rhitvikverma.1999%40gmail.com&su=Enquiry%20from%20Lumivista%20website" target="_blank" rel="noopener noreferrer">
             rhitvikverma.1999@gmail.com
           </a>
-          <span>Pune, Maharashtra, India</span>
+          <span>Nashik, Maharashtra, India</span>
         </address>
       </div>
 

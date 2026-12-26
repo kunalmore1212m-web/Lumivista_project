@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
+import { BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
 import serviceHero from '../assets/service_hero.png';
 
 const services = [
@@ -83,7 +83,7 @@ function Services() {
           </header>
           <div className="services-panels__row">
             {services.map(({ title, kind, features }, index) => {
-              const isOpen = isStacked || activeKind === kind;
+              const isOpen = activeKind === kind;
               const panelId = `services-panel-${kind}`;
               return (
                 <article
@@ -101,7 +101,9 @@ function Services() {
                     aria-controls={panelId}
                     onClick={(event) => {
                       event.stopPropagation();
-                      if (!isStacked) setActiveKind(kind);
+                      setActiveKind((current) => (
+                        isStacked && current === kind ? null : kind
+                      ));
                     }}
                   >
                     <span className="services-panel__closed-index" aria-hidden="true">0{index + 1}</span>
@@ -130,7 +132,6 @@ function Services() {
                         const FeatureIcon = serviceVisuals[kind].features[featureIndex];
                         return (
                           <li key={feature}>
-                            <ArrowRight aria-hidden="true" />
                             <span>{feature}</span>
                             <FeatureIcon className="services-panel__feature-icon" aria-hidden="true" />
                           </li>
@@ -138,7 +139,6 @@ function Services() {
                       })}
                     </ul>
                   </div>
-                  <Sparkles className="services-panel__star" aria-hidden="true" />
                 </article>
               );
             })}

@@ -19917,5 +19917,315 @@ body,
   }
 }
 
+/* ==========================================================================
+   Contact Section Final Alignment (matches latest reference screenshot)
+   - Form sits directly on the light right panel (no inner white card box)
+   - Crisp white inputs, pill navy SEND MESSAGE button
+   - Open contact rows + inline colored social icons with vertical dividers
+   ========================================================================== */
+
+#root .ct .ct-wrap {
+  width: min(1260px, 100%) !important;
+  max-width: 1260px !important;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+  align-items: center !important;
+  gap: clamp(32px, 4.5vw, 72px) !important;
+  padding: clamp(42px, 4.8vw, 62px) clamp(34px, 4.8vw, 68px) !important;
+  border: 1px solid rgba(18, 128, 150, 0.08) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 92% 18%, rgba(140, 232, 240, 0.28), transparent 44%),
+    radial-gradient(ellipse at 85% 92%, rgba(130, 224, 235, 0.24), transparent 42%),
+    #f3fbfd !important;
+  box-shadow:
+    0 26px 60px rgba(7, 45, 68, 0.14),
+    0 8px 20px rgba(8, 126, 160, 0.08) !important;
+}
+
+#root .ct .ct-intro {
+  max-width: 420px !important;
+  margin: 0 !important;
+}
+
+#root .ct .ct-intro h2 {
+  margin: 14px 0 12px !important;
+  color: #ffffff !important;
+}
+
+#root .ct .ct-intro h2 span {
+  color: #5ccff2 !important;
+}
+
+#root .ct .ct-lead {
+  color: rgba(255, 255, 255, 0.9) !important;
+  max-width: 390px !important;
+}
+
+/* Remove inner card box from the consultation form */
+#root .ct .ct-form {
+  display: grid !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 470px !important;
+  justify-self: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#root .ct .ct-form h3 {
+  margin: 0 !important;
+  color: #0e1c2e !important;
+  font-size: clamp(22px, 1.9vw, 26px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+}
+
+#root .ct .ct-form .ct-form__sub {
+  margin: -6px 0 4px !important;
+  color: #5e6f80 !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+#root .ct .ct-form__row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+#root .ct .ct-field {
+  position: relative !important;
+  margin: 0 !important;
+}
+
+#root .ct .ct-field > svg {
+  position: absolute !important;
+  top: 50% !important;
+  left: 12px !important;
+  transform: translateY(-50%) !important;
+  z-index: 1 !important;
+  width: 15px !important;
+  height: 15px !important;
+  color: #7c8b9b !important;
+  pointer-events: none !important;
+}
+
+#root .ct .ct-field:has(.ct-field__error) > svg {
+  top: 21px !important;
+}
+
+#root .ct .ct-form input,
+#root .ct .ct-form select,
+#root .ct .ct-form textarea {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 12px 0 36px !important;
+  border: 1px solid #d5dfe7 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #152536 !important;
+  font-size: 13.5px !important;
+  line-height: 1.4 !important;
+  box-shadow: 0 1px 2px rgba(15, 35, 55, 0.03) !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#root .ct .ct-field--select select {
+  padding-left: 12px !important;
+  padding-right: 34px !important;
+}
+
+#root .ct .ct-form textarea {
+  height: auto !important;
+  min-height: 82px !important;
+  padding: 11px 12px !important;
+  resize: vertical !important;
+}
+
+#root .ct .ct-form input::placeholder,
+#root .ct .ct-form textarea::placeholder,
+#root .ct .ct-form select:invalid {
+  color: #8b99a8 !important;
+  opacity: 1 !important;
+}
+
+#root .ct .ct-form input:focus,
+#root .ct .ct-form select:focus,
+#root .ct .ct-form textarea:focus {
+  border-color: #18adc2 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(24, 173, 194, 0.14) !important;
+}
+
+#root .ct .ct-form button {
+  width: 100% !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  margin-top: 4px !important;
+  padding: 0 24px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #0d182e !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 10px 22px rgba(13, 24, 46, 0.18) !important;
+  cursor: pointer !important;
+}
+
+#root .ct .ct-form button:is(:hover, :focus-visible) {
+  background: #132544 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+
+/* Open contact rows with circular cyan icon badges */
+#root .ct .ct-info {
+  gap: 14px !important;
+  margin: 26px 0 22px !important;
+}
+
+#root .ct .ct-info__icon {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(114, 240, 236, 0.72), rgba(29, 190, 206, 0.85)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 82, 108, 0.16) !important;
+}
+
+#root .ct .ct-info__icon svg {
+  width: 17px !important;
+  height: 17px !important;
+  color: #ffffff !important;
+}
+
+/* Inline colored social icons with vertical dividers */
+#root .ct .ct-socials--brand {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin: 4px 0 0 !important;
+}
+
+#root .ct .ct-socials--brand a {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+#root .ct .ct-socials--brand a:first-child {
+  padding-left: 0 !important;
+}
+
+#root .ct .ct-socials--brand a:last-child {
+  padding-right: 0 !important;
+  border-right: 0 !important;
+}
+
+#root .ct .ct-socials--brand svg {
+  display: block !important;
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 4px !important;
+  border-radius: 7px !important;
+  color: #ffffff !important;
+}
+
+#root .ct .ct-socials__instagram svg {
+  background: linear-gradient(140deg, #f9ce34, #ee2a7b 55%, #6228d7) !important;
+}
+
+#root .ct .ct-socials__facebook svg {
+  background: #1877f2 !important;
+}
+
+#root .ct .ct-socials__whatsapp svg {
+  background: #25d366 !important;
+}
+
+@media (max-width: 900px) {
+  #root .ct .ct-wrap {
+    width: 100% !important;
+    max-width: 680px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 36px !important;
+    padding: 36px 28px 34px !important;
+    background:
+      radial-gradient(ellipse at 85% 92%, rgba(130, 224, 235, 0.24), transparent 46%),
+      #f3fbfd !important;
+  }
+
+  #root .ct .ct-intro {
+    max-width: 100% !important;
+  }
+
+  #root .ct .ct-form {
+    max-width: 100% !important;
+    justify-self: stretch !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #root .ct .ct-form input,
+  #root .ct .ct-form select,
+  #root .ct .ct-form textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #root .ct .ct-wrap {
+    gap: 32px !important;
+    padding: 28px 18px 28px !important;
+    border-radius: 20px !important;
+  }
+
+  #root .ct .ct-form__row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #root .ct .ct-socials--brand {
+    flex-wrap: wrap !important;
+    gap: 10px 14px !important;
+  }
+
+  #root .ct .ct-socials--brand a {
+    padding: 0 !important;
+    border-right: 0 !important;
+  }
+}
+
+
 
 

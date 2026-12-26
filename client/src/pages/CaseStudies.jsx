@@ -20,8 +20,6 @@ const studies = [
     galleryPages: [3, 4],
     tags: ['Company Profile', 'Corporate Design'],
     tagline: 'A clear company profile built to present S.T. Solutions and its services.',
-    brandTagline: 'IT Solutions & Corporate Systems',
-    colors: ['#1C1F26', '#A68B46'],
     logoCrop: { page: 3, x1: 0.04, y1: 0.04, x2: 0.22, y2: 0.28 },
     artCrop: { page: 3, x1: 0.025, y1: 0.45, x2: 0.975, y2: 0.875 },
     artTheme: 'light',
@@ -35,8 +33,6 @@ const studies = [
     galleryPages: [5, 6],
     tags: ['Branding', 'Visual Identity'],
     tagline: 'A confident visual identity for a specialist in cables and switchgear.',
-    brandTagline: 'Cables Jo Bharosa Dilaye',
-    colors: ['#FF0000', '#111111'],
     logoCrop: { page: 5, x1: 0.055, y1: 0.03, x2: 0.165, y2: 0.285 },
     artCrop: { page: 6, x1: 0.02, y1: 0.43, x2: 0.985, y2: 0.9 },
     artTheme: 'light',
@@ -126,8 +122,6 @@ const studies = [
     galleryPages: [16, 21],
     tags: ['Branding', 'Corporate Identity', 'Marketing'],
     tagline: 'Building a strong and future-ready brand for a clean energy business.',
-    brandTagline: 'Power ka Damdaar Saathi',
-    colors: ['#FF1018', '#174987'],
     logoCrop: { page: 21, x1: 0.012, y1: 0.025, x2: 0.305, y2: 0.155 },
     artCrop: { page: 21, x1: 0.035, y1: 0.415, x2: 0.975, y2: 0.81 },
     artTheme: 'dark',
@@ -203,11 +197,29 @@ const studies = [
  * Aspect-ratio-safe crop frame that isolates a clean region of a portfolio
  * slide without stretching or showing slide headers/watermarks.
  */
-function SlideCrop({ crop, alt, className = '' }) {
+function SlideCrop({ crop, alt, className = '', frameRatio }) {
   const [imgRatio, setImgRatio] = useState(1.42);
-  const wFrac = crop.x2 - crop.x1;
-  const hFrac = crop.y2 - crop.y1;
-  const boxRatio = (wFrac / hFrac) * imgRatio;
+  let { x1, y1, x2, y2 } = crop;
+  let wFrac = x2 - x1;
+  let hFrac = y2 - y1;
+  if (frameRatio) {
+    const targetCropRatio = frameRatio / imgRatio;
+    const currentCropRatio = wFrac / hFrac;
+    if (currentCropRatio > targetCropRatio) {
+      const nextWidth = hFrac * targetCropRatio;
+      const centerX = (x1 + x2) / 2;
+      x1 = Math.max(0, Math.min(1 - nextWidth, centerX - nextWidth / 2));
+      x2 = x1 + nextWidth;
+      wFrac = nextWidth;
+    } else {
+      const nextHeight = wFrac / targetCropRatio;
+      const centerY = (y1 + y2) / 2;
+      y1 = Math.max(0, Math.min(1 - nextHeight, centerY - nextHeight / 2));
+      y2 = y1 + nextHeight;
+      hFrac = nextHeight;
+    }
+  }
+  const boxRatio = frameRatio || (wFrac / hFrac) * imgRatio;
 
   return (
     <div
@@ -225,8 +237,8 @@ function SlideCrop({ crop, alt, className = '' }) {
           }
         }}
         style={{
-          left: `${(-crop.x1 / wFrac) * 100}%`,
-          top: `${(-crop.y1 / hFrac) * 100}%`,
+          left: `${(-x1 / wFrac) * 100}%`,
+          top: `${(-y1 / hFrac) * 100}%`,
           width: `${(1 / wFrac) * 100}%`,
           height: `${(1 / hFrac) * 100}%`,
         }}
@@ -254,7 +266,7 @@ function CaseStudyDetail({ study }) {
   const caseNumber = String(
     study.caseNumber || studies.findIndex((item) => item.slug === study.slug) + 1
   ).padStart(2, '0');
-  const [primaryColor, secondaryColor] = study.colors || ['#FF1018', '#174987'];
+  const [primaryColor, secondaryColor] = study.colors || [];
 
   const sections = study.customSections || [
     {
@@ -300,53 +312,52 @@ function CaseStudyDetail({ study }) {
             ))}
           </div>
 
-          <div className="cs-editorial__meta" aria-label={`${study.client} brand palette and tagline`}>
-            <div className="cs-editorial__swatches">
-              <span className="cs-editorial__hex">
-                <i style={{ backgroundColor: primaryColor }} aria-hidden="true" />
-                {primaryColor.toUpperCase()}
-              </span>
-              <span className="cs-editorial__hex">
-                <i style={{ backgroundColor: secondaryColor }} aria-hidden="true" />
-                {secondaryColor.toUpperCase()}
-              </span>
-            </div>
-            <span className="cs-editorial__sep" aria-hidden="true" />
-            <span className="cs-editorial__tagline">
-              Brand Tagline: <strong>{study.brandTagline}</strong>
-            </span>
-          </div>
-        </div>
-
-        <div className="cs-editorial__right">
-          <div className="cs-editorial__brand-bar">
-            <div className="cs-editorial__logo-wrap">
-              {study.logoCrop ? (
-                <SlideCrop
-                  crop={study.logoCrop}
-                  alt={`${study.client} logo`}
-                  className="cs-crop--logo"
-                />
-              ) : (
-                <span className="cs-editorial__wordmark" style={{ color: primaryColor }}>
-                  {study.client}
+          {(study.colors || study.brandTagline) && (
+            <div className="cs-editorial__meta" aria-label={`${study.client} brand palette and tagline`}>
+              {study.colors?.length > 0 && (
+                <div className="cs-editorial__swatches">
+                  {[primaryColor, secondaryColor].filter(Boolean).map((color) => (
+                    <span className="cs-editorial__hex" key={color}>
+                      <i style={{ backgroundColor: color }} aria-hidden="true" />
+                      {color.toUpperCase()}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {study.colors?.length > 0 && study.brandTagline && (
+                <span className="cs-editorial__sep" aria-hidden="true" />
+              )}
+              {study.brandTagline && (
+                <span className="cs-editorial__tagline">
+                  Brand Tagline: <strong>{study.brandTagline}</strong>
                 </span>
               )}
             </div>
-            <span className="cs-editorial__brand-divider" aria-hidden="true" />
-            <div className="cs-editorial__blocks" aria-hidden="true">
-              <span style={{ backgroundColor: primaryColor }} />
-              <span style={{ backgroundColor: secondaryColor }} />
-            </div>
-          </div>
+          )}
+        </div>
 
-          <div className={`cs-editorial__visual cs-editorial__visual--${study.artTheme || 'light'}`}>
-            <SlideCrop
-              crop={study.artCrop}
-              alt={`${study.client} — ${study.project}`}
-              className="cs-crop--art"
-            />
-          </div>
+        <div className="cs-editorial__right">
+          <article className="cs-case-card">
+            <div className={`cs-editorial__visual cs-editorial__visual--${study.artTheme || 'light'}`}>
+              <SlideCrop
+                crop={study.artCrop}
+                alt={`${study.client} — ${study.project}`}
+                className="cs-crop--art"
+                frameRatio={2.35}
+              />
+            </div>
+            <div className="cs-case-card__content">
+              <span className="cs-case-card__category">{study.category}</span>
+              <h3>{study.client}</h3>
+              <h4 className="cs-case-card__project">{study.project}</h4>
+              <p>{study.tagline}</p>
+              {study.tags?.length > 0 && (
+                <ul className="cs-case-card__tags" aria-label="Project services">
+                  {study.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              )}
+            </div>
+          </article>
         </div>
       </div>
     </section>

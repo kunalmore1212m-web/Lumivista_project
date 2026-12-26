@@ -12071,7 +12071,12 @@ body {
 }
 
 .work-page .work-hero::after {
-  background: none;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 249, 252, 0) 68%,
+    rgba(244, 249, 252, 0.48) 84%,
+    #f4f9fc 100%
+  );
 }
 
 .vid-page .vid-hero {
@@ -20439,6 +20444,111 @@ body,
 
   #root .ct .ct-form {
     margin-top: 22px !important;
+  }
+}
+
+/* Keep the selected case study content directly on the page, without a card shell. */
+#root main.cs .cs-selected.cs-selected--showcase {
+  padding: clamp(18px, 2vw, 30px) 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#root main.cs .cs-selector {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Case study artwork and its summary share one card on the right side. */
+#root main.cs .cs-editorial__right {
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+#root main.cs .cs-case-card {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: #214b3d;
+  box-shadow: 0 20px 46px rgba(20, 48, 39, 0.2);
+}
+
+#root main.cs .cs-case-card .cs-editorial__visual {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#root main.cs .cs-case-card__content {
+  min-height: 125px;
+  padding: clamp(16px, 2vw, 24px) clamp(6px, 1vw, 12px) clamp(10px, 1vw, 14px);
+  color: #f4f8f5;
+}
+
+#root main.cs .cs-case-card__category {
+  display: block;
+  margin-bottom: 8px;
+  color: #b9d2c5;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#root main.cs .cs-case-card__content h3 {
+  margin: 0 0 10px;
+  color: #f4f8f5;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.15;
+}
+
+#root main.cs .cs-case-card__project {
+  margin: -3px 0 10px;
+  color: #c9ddd3;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#root main.cs .cs-case-card__content p {
+  margin: 0;
+  color: rgba(244, 248, 245, 0.82);
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.55;
+}
+
+#root main.cs .cs-case-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#root main.cs .cs-case-card__tags li {
+  padding: 6px 10px;
+  border: 1px solid rgba(225, 240, 231, 0.24);
+  border-radius: 999px;
+  color: #e2eee7;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1025px) {
+  #root main.cs .cs-selected.cs-selected--showcase {
+    height: clamp(600px, 44vw, 680px);
   }
 }
 

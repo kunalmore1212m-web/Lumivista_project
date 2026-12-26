@@ -1,28 +1,239 @@
 import { useLayoutEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Target, Route, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
   import: 'default',
 });
 
+const imageFor = (page) =>
+  projectImages[`../assets/work-projects/portfolio-${String(page).padStart(2, '0')}.jpg`];
+
 const studies = [
-  { slug: 'st-solutions', client: 'S.T. Solutions', project: 'Company Profile', page: 3, category: 'Print & Collateral', galleryPages: [3, 4], tags: ['Company Profile', 'Corporate Design'], tagline: 'A clear company profile built to present S.T. Solutions and its services.' },
-  { slug: 'ds-cables-switchgear', client: 'DS Cables & Switchgear', project: 'Brand Identity', page: 5, category: 'Brand Identity', galleryPages: [5, 6], tags: ['Branding', 'Visual Identity'], tagline: 'A confident visual identity for a specialist in cables and switchgear.' },
-  { slug: 'wudfactory', client: 'WudFactory', project: 'Sagwan Series Packaging', page: 8, category: 'Packaging', galleryPages: [8, 9], tags: ['Packaging', 'Product Design'], tagline: 'Product packaging that brings the WudFactory Sagwan series to life.' },
-  { slug: 'erfolge-energy', client: 'Erfolge Energy', project: '4-Page Flyer', page: 10, category: 'Print & Collateral', galleryPages: [10, 29], tags: ['Print Design', 'Marketing'], tagline: 'A focused four-page flyer for Erfolge Energy.' },
-  { slug: 'saiprasad-engineers', client: 'Saiprasad Engineers', project: 'Product Catalogue & Profile', page: 11, category: 'Industrial Branding', galleryPages: [11, 30], tags: ['Catalogue', 'Company Profile'], tagline: 'A practical catalogue and company profile for Saiprasad Engineers.' },
-  { slug: 'brk-techs', client: 'BRK / Techs Pty Ltd', project: 'Corporate Profile', page: 12, category: 'Industrial Branding', galleryPages: [12, 31], tags: ['Corporate Profile', 'Print Design'], tagline: 'A professional corporate profile for BRK / Techs Pty Ltd.' },
-  { slug: 'pacific-solargy', client: 'Pacific Solargy', project: 'Company Profile', page: 13, category: 'Print & Collateral', galleryPages: [13, 14], tags: ['Company Profile', 'Energy'], tagline: 'A company profile that presents Pacific Solargy’s clean-energy work.' },
-  { slug: 'everra-cleantech', client: 'Everra Cleantech', project: 'Brand Transformation & Identity', page: 16, category: 'Brand Identity', caseNumber: 1, galleryPages: [16, 21], galleryCaptions: [{ title: 'Identity System', text: 'An authentic, art-directed identity with a consistent visual system.' }, { title: 'Color & Packaging', text: 'Color palette, packaging layouts and brand guidelines.' }], tags: ['Branding', 'Corporate Identity', 'Marketing'], tagline: 'Building a strong and future-ready brand for a clean energy business.' },
-  { slug: 'rohan-energy-solutions', client: 'Rohan Energy Solutions', project: 'Company Profile', page: 18, category: 'Industrial Branding', galleryPages: [18, 19], tags: ['Company Profile', 'Energy'], tagline: 'A clear company profile for Rohan Energy Solutions.' },
-  { slug: 'aashwatth-growth-partners', client: 'Aashwatth Growth & Partners', project: 'Real Estate Campaign Flyers', page: 24, category: 'Ad Creatives', galleryPages: [24, 32], tags: ['Campaign', 'Real Estate'], tagline: 'Campaign flyers created for Aashwatth Growth & Partners.' },
-  { slug: 'spirituall-aura', client: 'Spirituall Aura', project: 'Brand Identity', page: 25, category: 'Brand Identity', galleryPages: [25, 26], tags: ['Branding', 'Visual Identity'], tagline: 'A distinctive identity for the Spirituall Aura brand.' },
-  { slug: 'multiple-businesses', client: 'Multiple Businesses', project: 'Business Card Gallery', page: 27, category: 'Print & Collateral', galleryPages: [27, 33], tags: ['Business Cards', 'Print Design'], tagline: 'A collection of business card identities designed for multiple businesses.' },
+  {
+    slug: 'st-solutions',
+    client: 'S.T. Solutions',
+    project: 'Company Profile',
+    page: 3,
+    category: 'Print & Collateral',
+    galleryPages: [3, 4],
+    tags: ['Company Profile', 'Corporate Design'],
+    tagline: 'A clear company profile built to present S.T. Solutions and its services.',
+    brandTagline: 'IT Solutions & Corporate Systems',
+    colors: ['#1C1F26', '#A68B46'],
+    logoCrop: { page: 3, x1: 0.04, y1: 0.04, x2: 0.22, y2: 0.28 },
+    artCrop: { page: 3, x1: 0.025, y1: 0.45, x2: 0.975, y2: 0.875 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'ds-cables-switchgear',
+    client: 'DS Cables & Switchgear',
+    project: 'Brand Identity',
+    page: 5,
+    category: 'Brand Identity',
+    galleryPages: [5, 6],
+    tags: ['Branding', 'Visual Identity'],
+    tagline: 'A confident visual identity for a specialist in cables and switchgear.',
+    brandTagline: 'Cables Jo Bharosa Dilaye',
+    colors: ['#FF0000', '#111111'],
+    logoCrop: { page: 5, x1: 0.055, y1: 0.03, x2: 0.165, y2: 0.285 },
+    artCrop: { page: 6, x1: 0.02, y1: 0.43, x2: 0.985, y2: 0.9 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'wudfactory',
+    client: 'WudFactory',
+    project: 'Sagwan Series Packaging',
+    page: 8,
+    category: 'Packaging',
+    galleryPages: [8, 9],
+    tags: ['Packaging', 'Product Design'],
+    tagline: 'Product packaging that brings the WudFactory Sagwan series to life.',
+    brandTagline: 'Handcrafted Premium Teak Wood',
+    colors: ['#755237', '#6E9A38'],
+    logoCrop: { page: 8, x1: 0.008, y1: 0.015, x2: 0.165, y2: 0.155 },
+    artCrop: { page: 8, x1: 0.48, y1: 0.32, x2: 0.95, y2: 0.89 },
+    artTheme: 'studio',
+  },
+  {
+    slug: 'erfolge-energy',
+    client: 'Erfolge Energy',
+    project: '4-Page Flyer',
+    page: 10,
+    category: 'Print & Collateral',
+    galleryPages: [10, 29],
+    tags: ['Print Design', 'Marketing'],
+    tagline: 'A focused four-page flyer for Erfolge Energy.',
+    brandTagline: 'Sustainable DEF Energy Solutions',
+    colors: ['#00A878', '#0B4F3E'],
+    logoCrop: { page: 10, x1: 0.045, y1: 0.03, x2: 0.175, y2: 0.285 },
+    artCrop: { page: 10, x1: 0.02, y1: 0.435, x2: 0.985, y2: 0.915 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'saiprasad-engineers',
+    client: 'Saiprasad Engineers',
+    project: 'Product Catalogue & Profile',
+    page: 11,
+    category: 'Industrial Branding',
+    galleryPages: [11, 30],
+    tags: ['Catalogue', 'Company Profile'],
+    tagline: 'A practical catalogue and company profile for Saiprasad Engineers.',
+    brandTagline: 'Driven by Quality, Powered by Trust',
+    colors: ['#E31E24', '#008752'],
+    logoCrop: { page: 11, x1: 0.018, y1: 0.03, x2: 0.315, y2: 0.165 },
+    artCrop: { page: 11, x1: 0.015, y1: 0.415, x2: 0.985, y2: 0.895 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'brk-techs',
+    client: 'BRK / Techs Pty Ltd',
+    project: 'Corporate Profile',
+    page: 12,
+    category: 'Industrial Branding',
+    galleryPages: [12, 31],
+    tags: ['Corporate Profile', 'Print Design'],
+    tagline: 'A professional corporate profile for BRK / Techs Pty Ltd.',
+    brandTagline: 'Builders, Construction & Developers',
+    colors: ['#D9381E', '#0B3D91'],
+    logoCrop: { page: 12, x1: 0.005, y1: 0.03, x2: 0.245, y2: 0.165 },
+    artCrop: { page: 12, x1: 0.018, y1: 0.405, x2: 0.985, y2: 0.885 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'pacific-solargy',
+    client: 'Pacific Solargy',
+    project: 'Company Profile',
+    page: 13,
+    category: 'Print & Collateral',
+    galleryPages: [13, 14],
+    tags: ['Company Profile', 'Energy'],
+    tagline: 'A company profile that presents Pacific Solargy’s clean-energy work.',
+    brandTagline: 'Turnkey Solar Energy Solutions',
+    colors: ['#163A70', '#E61E25'],
+    logoCrop: { page: 13, x1: 0.01, y1: 0.025, x2: 0.385, y2: 0.17 },
+    artCrop: { page: 13, x1: 0.018, y1: 0.415, x2: 0.982, y2: 0.895 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'everra-cleantech',
+    client: 'Everra Cleantech',
+    project: 'Brand Transformation & Identity',
+    page: 16,
+    category: 'Brand Identity',
+    caseNumber: 1,
+    galleryPages: [16, 21],
+    tags: ['Branding', 'Corporate Identity', 'Marketing'],
+    tagline: 'Building a strong and future-ready brand for a clean energy business.',
+    brandTagline: 'Power ka Damdaar Saathi',
+    colors: ['#FF1018', '#174987'],
+    logoCrop: { page: 21, x1: 0.012, y1: 0.025, x2: 0.305, y2: 0.155 },
+    artCrop: { page: 21, x1: 0.035, y1: 0.415, x2: 0.975, y2: 0.81 },
+    artTheme: 'dark',
+    customSections: [
+      { title: 'The Project', text: 'Everra Cleantech needed a brand identity that presents the brand and its work clearly.' },
+      { title: 'Our Approach', text: 'We shaped the visual direction and layout around the brand, keeping the design clear and consistent.' },
+      { title: 'The Deliverable', text: 'A polished identity prepared for Everra Cleantech’s brand communication.' },
+    ],
+  },
+  {
+    slug: 'rohan-energy-solutions',
+    client: 'Rohan Energy Solutions',
+    project: 'Company Profile',
+    page: 18,
+    category: 'Industrial Branding',
+    galleryPages: [18, 19],
+    tags: ['Company Profile', 'Energy'],
+    tagline: 'A clear company profile for Rohan Energy Solutions.',
+    brandTagline: 'Creating Healthier Tomorrow',
+    colors: ['#006837', '#F26522'],
+    logoCrop: { page: 18, x1: 0.018, y1: 0.025, x2: 0.112, y2: 0.175 },
+    artCrop: { page: 18, x1: 0.02, y1: 0.385, x2: 0.98, y2: 0.89 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'aashwatth-growth-partners',
+    client: 'Aashwatth Growth & Partners',
+    project: 'Real Estate Campaign Flyers',
+    page: 24,
+    category: 'Ad Creatives',
+    galleryPages: [24, 32],
+    tags: ['Campaign', 'Real Estate'],
+    tagline: 'Campaign flyers created for Aashwatth Growth & Partners.',
+    brandTagline: 'Real Estate Growth & Campaigns',
+    colors: ['#122D4F', '#D9A036'],
+    logoCrop: null,
+    artCrop: { page: 24, x1: 0.068, y1: 0.13, x2: 0.922, y2: 0.955 },
+    artTheme: 'light',
+  },
+  {
+    slug: 'spirituall-aura',
+    client: 'Spirituall Aura',
+    project: 'Brand Identity',
+    page: 25,
+    category: 'Brand Identity',
+    galleryPages: [25, 26],
+    tags: ['Branding', 'Visual Identity'],
+    tagline: 'A distinctive identity for the Spirituall Aura brand.',
+    brandTagline: 'Sacred Solutions for Modern Souls',
+    colors: ['#170E4E', '#F9D88A'],
+    logoCrop: { page: 25, x1: 0.055, y1: 0.465, x2: 0.285, y2: 0.9 },
+    artCrop: { page: 25, x1: 0.57, y1: 0.47, x2: 0.935, y2: 0.865 },
+    artTheme: 'studio',
+  },
+  {
+    slug: 'multiple-businesses',
+    client: 'Multiple Businesses',
+    project: 'Business Card Gallery',
+    page: 27,
+    category: 'Print & Collateral',
+    galleryPages: [27, 33],
+    tags: ['Business Cards', 'Print Design'],
+    tagline: 'A collection of business card identities designed for multiple businesses.',
+    brandTagline: 'Identity & Visiting Card Suite',
+    colors: ['#0D748B', '#14263B'],
+    logoCrop: null,
+    artCrop: { page: 27, x1: 0.045, y1: 0.135, x2: 0.975, y2: 0.92 },
+    artTheme: 'dark',
+  },
 ];
 
-const imageFor = (page) => projectImages[`../assets/work-projects/portfolio-${String(page).padStart(2, '0')}.jpg`];
+/**
+ * Aspect-ratio-safe crop frame that isolates a clean region of a portfolio
+ * slide without stretching or showing slide headers/watermarks.
+ */
+function SlideCrop({ crop, alt, className = '' }) {
+  const [imgRatio, setImgRatio] = useState(1.42);
+  const wFrac = crop.x2 - crop.x1;
+  const hFrac = crop.y2 - crop.y1;
+  const boxRatio = (wFrac / hFrac) * imgRatio;
+
+  return (
+    <div
+      className={`cs-crop ${className}`.trim()}
+      style={{ aspectRatio: `${boxRatio}` }}
+    >
+      <img
+        src={imageFor(crop.page)}
+        alt={alt}
+        loading="eager"
+        onLoad={(event) => {
+          const { naturalWidth, naturalHeight } = event.currentTarget;
+          if (naturalWidth > 0 && naturalHeight > 0) {
+            setImgRatio(naturalWidth / naturalHeight);
+          }
+        }}
+        style={{
+          left: `${(-crop.x1 / wFrac) * 100}%`,
+          top: `${(-crop.y1 / hFrac) * 100}%`,
+          width: `${(1 / wFrac) * 100}%`,
+          height: `${(1 / hFrac) * 100}%`,
+        }}
+      />
+    </div>
+  );
+}
 
 function CaseStudyCard({ study, selected, onSelect }) {
   return (
@@ -40,62 +251,101 @@ function CaseStudyCard({ study, selected, onSelect }) {
 }
 
 function CaseStudyDetail({ study }) {
-  const [activeImageStudy, setActiveImageStudy] = useState(study);
-  const carouselStudies = [study, ...studies.filter((item) => item.slug !== study.slug).slice(0, 2)];
-  const activeSlideIndex = carouselStudies.findIndex((item) => item.slug === activeImageStudy.slug);
-  const caseNumber = String(activeImageStudy.caseNumber || studies.findIndex((item) => item.slug === activeImageStudy.slug) + 1).padStart(2, '0');
-  const sections = [
-    { icon: Target, title: 'The Project', text: `${activeImageStudy.client} needed a ${activeImageStudy.project.toLowerCase()} that presents the brand and its work clearly.` },
-    { icon: Route, title: 'Our Approach', text: `We shaped the visual direction and layout around the needs of ${activeImageStudy.category.toLowerCase()}, keeping the design clear and consistent.` },
-    { icon: CheckCircle2, title: 'The Deliverable', text: `A polished ${activeImageStudy.project.toLowerCase()} prepared for ${activeImageStudy.client}'s brand communication.` },
-  ];
+  const caseNumber = String(
+    study.caseNumber || studies.findIndex((item) => item.slug === study.slug) + 1
+  ).padStart(2, '0');
+  const [primaryColor, secondaryColor] = study.colors || ['#FF1018', '#174987'];
 
-  function moveImage(direction) {
-    const nextIndex = (activeSlideIndex + direction + carouselStudies.length) % carouselStudies.length;
-    setActiveImageStudy(carouselStudies[nextIndex]);
-  }
-
-  const activeGalleryPages = activeImageStudy.galleryPages || [activeImageStudy.page];
-  const activeGalleryCaptions = activeImageStudy.galleryCaptions || [
-    { title: activeImageStudy.category, text: activeImageStudy.project },
+  const sections = study.customSections || [
+    {
+      title: 'The Project',
+      text: `${study.client} needed a ${study.project.toLowerCase()} that presents the brand and its work clearly.`,
+    },
+    {
+      title: 'Our Approach',
+      text: `We shaped the visual direction and layout around ${study.category.toLowerCase()}, keeping the design clear and consistent.`,
+    },
+    {
+      title: 'The Deliverable',
+      text: `A polished ${study.project.toLowerCase()} prepared for ${study.client}’s brand communication.`,
+    },
   ];
 
   return (
-    <section className="cs-selected" aria-label={`${activeImageStudy.client} case study`}>
-      <div className="cs-detail-layout">
-        <div className="cs-detail-copy">
-          <header className="cs-project-heading">
-            <span className="cs-badge"><i /> CASE STUDY / {caseNumber}</span>
-            <h2>{activeImageStudy.client}</h2>
-            <p className="cs-project-heading__subtitle">{activeImageStudy.project}</p>
-            <p className="cs-project-heading__tagline">{activeImageStudy.tagline}</p>
-            <ul className="cs-tags" aria-label="Services provided">
-              {activeImageStudy.tags.map((tag) => <li key={tag}>{tag}</li>)}
-            </ul>
+    <section
+      className="cs-selected cs-selected--showcase"
+      aria-label={`${study.client} case study`}
+    >
+      <div className="cs-editorial">
+        <div className="cs-editorial__left">
+          <header className="cs-editorial__header">
+            <span className="cs-editorial__eyebrow">CASE STUDY / {caseNumber}</span>
+            <h2 className="cs-editorial__title">{study.client}</h2>
+            <p className="cs-editorial__subtitle">{study.project}</p>
           </header>
-          <div className="cs-story" aria-label={`${activeImageStudy.client} project details`}>
-            {sections.map(({ icon: Icon, title, text }, index) => (
-              <article className="cs-item" key={title}>
-                <span className="cs-item__icon" aria-hidden="true"><Icon /></span>
-                <div><h3><span className="cs-item__num">{String(index + 1).padStart(2, '0')} / </span>{title}</h3><p>{text}</p></div>
+
+          <hr className="cs-editorial__rule" />
+
+          <div className="cs-editorial__story" aria-label={`${study.client} project details`}>
+            {sections.map(({ title, text }, index) => (
+              <article className="cs-editorial__step" key={title}>
+                <h3>
+                  <span className="cs-editorial__num">
+                    {String(index + 1).padStart(2, '0')} /{' '}
+                  </span>
+                  {title}
+                </h3>
+                <p>{text}</p>
               </article>
             ))}
           </div>
+
+          <div className="cs-editorial__meta" aria-label={`${study.client} brand palette and tagline`}>
+            <div className="cs-editorial__swatches">
+              <span className="cs-editorial__hex">
+                <i style={{ backgroundColor: primaryColor }} aria-hidden="true" />
+                {primaryColor.toUpperCase()}
+              </span>
+              <span className="cs-editorial__hex">
+                <i style={{ backgroundColor: secondaryColor }} aria-hidden="true" />
+                {secondaryColor.toUpperCase()}
+              </span>
+            </div>
+            <span className="cs-editorial__sep" aria-hidden="true" />
+            <span className="cs-editorial__tagline">
+              Brand Tagline: <strong>{study.brandTagline}</strong>
+            </span>
+          </div>
         </div>
-        <div className="cs-gallery cs-gallery--single">
-          <figure className="cs-kit">
-            <img src={imageFor(activeGalleryPages[0] || activeImageStudy.page)} alt={`${activeImageStudy.client} ${activeImageStudy.project} portfolio artwork`} loading="lazy" />
-            {activeGalleryCaptions[0] && !['st-solutions', 'ds-cables-switchgear', 'wudfactory', 'everra-cleantech'].includes(activeImageStudy.slug) && (
-              <figcaption>
-                <strong>{activeGalleryCaptions[0].title}</strong>
-                <span>{activeGalleryCaptions[0].text}</span>
-              </figcaption>
-            )}
-          </figure>
-          <div className="cs-gallery__controls" aria-label="Case study image carousel">
-            <button type="button" aria-label="Previous case study image" onClick={() => moveImage(-1)}><ChevronLeft aria-hidden="true" /></button>
-            <span>{String(activeSlideIndex + 1).padStart(2, '0')} / {String(carouselStudies.length).padStart(2, '0')}</span>
-            <button type="button" aria-label="Next case study image" onClick={() => moveImage(1)}><ChevronRight aria-hidden="true" /></button>
+
+        <div className="cs-editorial__right">
+          <div className="cs-editorial__brand-bar">
+            <div className="cs-editorial__logo-wrap">
+              {study.logoCrop ? (
+                <SlideCrop
+                  crop={study.logoCrop}
+                  alt={`${study.client} logo`}
+                  className="cs-crop--logo"
+                />
+              ) : (
+                <span className="cs-editorial__wordmark" style={{ color: primaryColor }}>
+                  {study.client}
+                </span>
+              )}
+            </div>
+            <span className="cs-editorial__brand-divider" aria-hidden="true" />
+            <div className="cs-editorial__blocks" aria-hidden="true">
+              <span style={{ backgroundColor: primaryColor }} />
+              <span style={{ backgroundColor: secondaryColor }} />
+            </div>
+          </div>
+
+          <div className={`cs-editorial__visual cs-editorial__visual--${study.artTheme || 'light'}`}>
+            <SlideCrop
+              crop={study.artCrop}
+              alt={`${study.client} — ${study.project}`}
+              className="cs-crop--art"
+            />
           </div>
         </div>
       </div>
@@ -107,7 +357,10 @@ export default function CaseStudies() {
   const [showAllStudies, setShowAllStudies] = useState(false);
   const { slug } = useParams();
   const navigate = useNavigate();
-  const selectedStudy = studies.find((item) => item.slug === slug) || studies.find((item) => item.slug === 'everra-cleantech');
+  const selectedStudy =
+    studies.find((item) => item.slug === slug) ||
+    studies.find((item) => item.slug === 'everra-cleantech');
+
   useLayoutEffect(() => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -121,7 +374,6 @@ export default function CaseStudies() {
           <header className="cs-index__heading">
             <span className="cs-badge"><i /> SELECTED PROJECTS</span>
             <h2 id="cs-selector-title">Explore more <span>case studies</span></h2>
-            {/* <p>Select a company to see its project details above.</p> */}
           </header>
           <div className="cs-grid">
             {studies.slice(0, showAllStudies ? studies.length : 3).map((study) => (
@@ -129,7 +381,7 @@ export default function CaseStudies() {
                 key={study.slug}
                 study={study}
                 selected={selectedStudy.slug === study.slug}
-                onSelect={(study) => navigate(`/case-study/${study.slug}`)}
+                onSelect={(selected) => navigate(`/case-study/${selected.slug}`)}
               />
             ))}
           </div>

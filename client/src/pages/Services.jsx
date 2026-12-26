@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, Compass, Factory, Layers, MousePointerClick, Package, PanelsTopLeft, Search, Share2, Sparkles, Target, TrendingUp, UsersRound } from 'lucide-react';
-import serviceHero from '../assets/service_hero.png';
+import serviceHero from '../assets/service_hero1_clean.png';
 
 const services = [
   {

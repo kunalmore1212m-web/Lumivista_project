@@ -54,18 +54,18 @@ export default function App() {
               <p>A 360° branding and marketing partner helping startups and growing businesses build strong, relevant, and memorable brands across every digital and offline touchpoint.</p>
             </div>
             <div className="home-hero-services__grid">
-              <Link to="/contact" className="home-hero-service-card">
+              <article className="home-hero-service-card">
                 <Layers3 aria-hidden="true" />
                 <span><h3>Branding &amp; Creative Design</h3><small>Distinctive identities, creative direction, and packaging that make your brand memorable.</small></span>
-              </Link>
-              <Link to="/contact" className="home-hero-service-card">
+              </article>
+              <article className="home-hero-service-card">
                 <Monitor aria-hidden="true" />
                 <span><h3>Digital Marketing</h3><small>Strategic content, social media, websites, and SEO that grow your online visibility.</small></span>
-              </Link>
-              <Link to="/contact" className="home-hero-service-card">
+              </article>
+              <article className="home-hero-service-card">
                 <ChartNoAxesColumnIncreasing aria-hidden="true" />
                 <span><h3>Performance Marketing</h3><small>Focused ad campaigns, landing pages, and clear reporting built for measurable leads.</small></span>
-              </Link>
+              </article>
             </div>
           </div>
         </div>

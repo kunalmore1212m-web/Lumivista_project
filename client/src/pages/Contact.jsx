@@ -69,7 +69,7 @@ export default function Contact() {
           </svg>
 
           <div className="ct-intro">
-            <span className="ct-eyebrow">GET IN TOUCH <i aria-hidden="true" /></span>
+            <span className="services-hero__eyebrow"><i /> GET IN TOUCH</span>
             <h2 id="contact-title">Let&apos;s Build Your<br />Brand <span>Together</span></h2>
             <p className="ct-lead">Have a project in mind? Let&apos;s explore how we can help your business grow.</p>
 

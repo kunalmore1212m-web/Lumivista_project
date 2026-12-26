@@ -1,7 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import workHero from '../assets/work_hero.png';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -53,11 +52,10 @@ function Work() {
   return (
     <main className="work-page">
       <section className="work-hero" aria-labelledby="work-title">
-        <img className="work-hero__art" src={workHero} alt="" aria-hidden="true" />
         <div className="work-hero__copy">
           <span className="work-hero__eyebrow"><i /> OUR WORK</span>
           <h2 id="work-title">A Showcase of Brands <span>We&apos;ve Built</span></h2>
-          <p>A curated collection of our branding, visual identity, packaging, and marketing projects crafted across diverse industries—each built to help ambitious businesses communicate clearly, stand out, and grow with confidence.</p>
+          <p>Explore selected branding, identity, packaging and marketing work crafted to help ambitious businesses stand out and grow.</p>
         </div>
       </section>
 

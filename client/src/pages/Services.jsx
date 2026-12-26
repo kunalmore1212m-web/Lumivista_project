@@ -69,13 +69,13 @@ function Services() {
         <div className="services-hero__copy">
           <span className="services-hero__eyebrow"><i /> OUR SERVICES</span>
           <h2 id="services-title">Complete Branding &amp; Marketing <span>Solutions</span></h2>
-          <p>End-to-end creative and performance marketing services designed to build distinctive identities, strengthen your digital presence, generate qualified leads, and scale your brand with measurable, long-term business impact.</p>
+          <p>From brand identity to performance marketing, we help businesses strengthen their presence, attract customers<br />and grow with purpose.</p>
         </div>
       </section>
       <section className="services-panels" aria-labelledby="services-panels-title">
         <div className="services-panels__inner">
           <header className="services-panels__header">
-            <p className="services-panels__label">Full-Service Brand Partner</p>
+             <span className="services-hero__eyebrow"><i />Full Service Brand Partner</span>
             <h2 id="services-panels-title">What <em>we do</em>{' '}<span>360&#176;</span></h2>
             <div className="services-panels__tagline">
               <p><strong>Build it. Tell it. Grow it.</strong></p>

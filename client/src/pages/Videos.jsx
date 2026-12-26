@@ -50,7 +50,7 @@ export default function Videos() {
         <div className="vid-hero__inner">
           <span className="vid-eyebrow"><i /> OUR VIDEOS</span>
           <h2 id="vid-heading">Stories, Campaigns and <span>Brand Films</span></h2>
-          <p>A curated showcase of our brand films, product stories, and performance marketing campaigns—capturing how strategic visual storytelling helps businesses connect with audiences and leave a lasting impression.</p>
+          <p>Explore brand films, product stories and campaigns that use thoughtful visual storytelling to connect with audiences.</p>
         </div>
       </section>
 

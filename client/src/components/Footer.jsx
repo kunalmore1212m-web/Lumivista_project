@@ -47,7 +47,7 @@ function Footer() {
         <address className="footer-column footer-contact">
           <h2>Get in touch</h2>
           <a href="tel:+917710979446">+91 77109 79446</a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rhitvikverma.1999%40gmail.com&su=Enquiry%20from%20Lumivista%20website" target="_blank" rel="noopener noreferrer">
+          <a href="mailto:rhitvikverma.1999@gmail.com?subject=Enquiry%20from%20Lumivista%20website">
             rhitvikverma.1999@gmail.com
           </a>
           <span>Nashik, Maharashtra, India</span>

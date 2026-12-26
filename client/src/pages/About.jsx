@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroArt from '../assets/aboutHero.png';
 import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, HeartHandshake, Sunrise, Leaf } from 'lucide-react';
@@ -26,6 +27,38 @@ const processSteps = [
   { title: 'Deliver Results', description: 'We track performance, refine campaigns and help your brand keep growing.', label: 'IMPACT & GROWTH' },
 ];
 
+function CountUp({ value, minDigits = 1 }) {
+  const [count, setCount] = useState(0);
+  const numberRef = useRef(null);
+
+  useEffect(() => {
+    const node = numberRef.current;
+    if (!node) return undefined;
+
+    let frame;
+    let startedAt;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const animate = (timestamp) => {
+        startedAt ??= timestamp;
+        const progress = Math.min((timestamp - startedAt) / 1400, 1);
+        setCount(Math.round(value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(animate);
+      };
+      frame = requestAnimationFrame(animate);
+    }, { threshold: 0.45 });
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return <span ref={numberRef}>{String(count).padStart(minDigits, '0')}</span>;
+}
+
 export default function About() {
   return (
       <main className="about-page">
@@ -46,7 +79,25 @@ export default function About() {
           <div className="about-hero__copy">
             <span className="about-eyebrow"><i /> ABOUT US</span>
             <h2 id="about-title">The Creative Force Behind <span>Growing Brands</span></h2>
-            <p>We are Lumivista, a branding and digital marketing studio that blends strategy, creativity, and performance to build brands that stand out, earn customer trust, and achieve sustainable long-term growth across competitive markets.</p>
+            <p>We blend strategy, creativity and performance marketing to build distinctive brands, earn customer trust and support lasting growth.</p>
+            <div className="about-hero__metrics" aria-label="Lumivista experience and impact">
+              <div className="about-hero__metric">
+                <strong><CountUp value={20} /><span className="about-hero__plus">+</span></strong>
+                <span>Projects Delivered</span>
+              </div>
+              <div className="about-hero__metric">
+                <strong><CountUp value={15} /><span className="about-hero__plus">+</span></strong>
+                <span>Brands Supported</span>
+              </div>
+              <div className="about-hero__metric">
+                <strong><CountUp value={5} minDigits={2} /></strong>
+                <span>Core Process Steps</span>
+              </div>
+              <div className="about-hero__metric">
+                <strong><CountUp value={3} minDigits={2} /></strong>
+                <span>Service Categories</span>
+              </div>
+            </div>
           </div>
         </section>
         <section className="about-story" aria-labelledby="about-story-title">

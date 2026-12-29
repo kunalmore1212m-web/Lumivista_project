@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BriefcaseBusiness,
   Mail,
@@ -16,6 +16,13 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+
+  useEffect(() => {
+    if (status?.type !== 'success') return undefined;
+
+    const timeoutId = window.setTimeout(() => setStatus(null), 5000);
+    return () => window.clearTimeout(timeoutId);
+  }, [status]);
 
   async function handleSubmit(event) {
     event.preventDefault();

@@ -88,7 +88,12 @@ export default function Contact() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) {
+      if (
+        !response.ok ||
+        !result.ok ||
+        result.adminSent === false ||
+        result.userSent === false
+      ) {
         if (result.errors && typeof result.errors === 'object') {
           setErrors(result.errors);
           const firstServerError = Object.keys(result.errors)[0];

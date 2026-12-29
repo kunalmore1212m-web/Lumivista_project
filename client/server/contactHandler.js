@@ -217,12 +217,15 @@ export async function processContactSubmission(rawBody) {
 
   const submittedAt = formatSubmissionTimestamp();
   const { text, html } = buildEmailContent(data, submittedAt);
+  const customerEmail = stripHeaderBreaks(data.email);
+  const customerAlreadyReceivesIt = customerEmail.toLowerCase() === receiver.toLowerCase();
 
   try {
     await transporter.sendMail({
       from: `"Lumivista Website" <${user}>`,
       to: receiver,
-      replyTo: stripHeaderBreaks(data.email),
+      ...(customerAlreadyReceivesIt ? {} : { cc: customerEmail }),
+      replyTo: customerEmail,
       subject: 'New Consultation Request – Lumivista',
       text,
       html,
@@ -232,7 +235,7 @@ export async function processContactSubmission(rawBody) {
       status: 200,
       body: {
         ok: true,
-        message: "Thank you! Your consultation request has been sent. We'll get back to you soon.",
+        message: "Thank you! Your request was sent, and a copy was emailed to the address you entered.",
       },
     };
   } catch (error) {

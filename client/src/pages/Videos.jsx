@@ -21,7 +21,9 @@ function FilmCard({ film, featured = false, onPlay }) {
       <button
         className="vid-card__image"
         type="button"
-        style={{ backgroundImage: `url(${imageFor(film.image)})` }}
+        style={{
+          backgroundImage: featured && film.video ? 'none' : `url(${imageFor(film.image)})`,
+        }}
         onClick={() => onPlay(film)}
         aria-label={`Play ${film.title} ${film.kind}`}
       >

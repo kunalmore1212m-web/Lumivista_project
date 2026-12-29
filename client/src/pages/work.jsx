@@ -1,6 +1,7 @@
 import { useLayoutEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import workHero from '../assets/workhero.jpeg';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -52,6 +53,9 @@ function Work() {
   return (
     <main className="work-page">
       <section className="work-hero" aria-labelledby="work-title">
+        <div className="work-hero__waves" aria-hidden="true">
+          <img className="work-hero__bg-img" src={workHero} alt="" />
+        </div>
         <div className="work-hero__copy">
           <span className="work-hero__eyebrow"><i /> OUR WORK</span>
           <h2 id="work-title">A Showcase of Brands <span>We&apos;ve Built</span></h2>

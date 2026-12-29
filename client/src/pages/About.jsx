@@ -35,6 +35,11 @@ function CountUp({ value, minDigits = 1 }) {
     const node = numberRef.current;
     if (!node) return undefined;
 
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setCount(value);
+      return undefined;
+    }
+
     let frame;
     let startedAt;
     const observer = new IntersectionObserver(([entry]) => {

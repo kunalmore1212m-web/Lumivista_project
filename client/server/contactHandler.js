@@ -1,14 +1,8 @@
 import nodemailer from 'nodemailer';
 
 const NAME_PATTERN = /^[A-Za-z\u00C0-\u024F\s.'-]+$/;
-const EMAIL_PATTERN = /^[^\s@]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/i;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?[\d\s()-]{7,20}$/;
-const LUMIVISTA_CONTACT_EMAIL = 'rhitvikverma.1999@gmail.com';
-const LUMIVISTA_CONTACT_PHONE = '+91 77109 79446';
-
-let smtpTransporter;
-let smtpVerification;
-let smtpConnectionKey;
 
 function escapeHtml(value) {
   return String(value)
@@ -96,46 +90,13 @@ export function validateContactPayload(body) {
   };
 }
 
-function getSmtpConfig() {
-  const host = String(process.env.SMTP_HOST || 'smtp.gmail.com').trim();
-  const port = Number(process.env.SMTP_PORT || 465);
-  const rawSecureValue = process.env.SMTP_SECURE;
-  const secureValue = rawSecureValue == null
-    ? (port === 465 ? 'true' : 'false')
-    : String(rawSecureValue).trim().toLowerCase();
-  const secureValid = ['true', 'false', '1', '0'].includes(secureValue);
-  const secure = secureValue === 'true' || secureValue === '1';
-  const user = String(process.env.SMTP_USER || process.env.GMAIL_USER || '').trim();
-  const pass = String(process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-  const adminEmail = String(process.env.ADMIN_EMAIL || process.env.CONTACT_RECEIVER || user).trim();
+function getGmailConfig() {
+  const user = String(process.env.GMAIL_USER || '').trim();
+  const rawPass = String(process.env.GMAIL_APP_PASSWORD || '').trim();
+  const pass = rawPass.replace(/\s+/g, '');
+  const receiver = String(process.env.CONTACT_RECEIVER || user).trim();
 
-  return { host, port, secure, secureValid, user, pass, adminEmail };
-}
-
-function getVerifiedTransporter(config) {
-  const connectionKey = `${config.host}:${config.port}:${config.secure}:${config.user}`;
-  if (!smtpTransporter || smtpConnectionKey !== connectionKey) {
-    smtpTransporter = nodemailer.createTransport({
-      host: config.host,
-      port: config.port,
-      secure: config.secure,
-      auth: { user: config.user, pass: config.pass },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 20000,
-    });
-    smtpConnectionKey = connectionKey;
-    smtpVerification = null;
-  }
-
-  if (!smtpVerification) {
-    smtpVerification = smtpTransporter.verify().catch((error) => {
-      smtpVerification = null;
-      throw error;
-    });
-  }
-
-  return smtpVerification.then(() => smtpTransporter);
+  return { user, pass, receiver };
 }
 
 function buildEmailContent(data, submittedAt) {
@@ -150,10 +111,10 @@ function buildEmailContent(data, submittedAt) {
     `Company Name: ${companyDisplay}`,
     `Email Address: ${data.email}`,
     `Phone Number: ${data.phone}`,
-    `Selected Service: ${data.need}`,
+    `Interested Service: ${data.need}`,
     `Submission Date and Time: ${submittedAt}`,
     '',
-    'Message:',
+    'Project Description:',
     descriptionDisplay,
   ].join('\n');
 
@@ -187,7 +148,7 @@ function buildEmailContent(data, submittedAt) {
               </td>
             </tr>
             <tr>
-              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Selected Service</td>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Interested Service</td>
               <td style="padding:10px 0;color:#0b4a66;font-weight:700;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.need)}</td>
             </tr>
             <tr>
@@ -197,7 +158,7 @@ function buildEmailContent(data, submittedAt) {
           </table>
 
           <div style="margin-top:20px;padding:16px 18px;background:#f4f9fc;border-left:3px solid #0bbbdc;border-radius:8px;">
-            <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0b4a66;">Message</p>
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0b4a66;">Project Description</p>
             <p style="margin:0;font-size:14px;line-height:1.6;color:#1a2e40;white-space:pre-wrap;">${escapeHtml(descriptionDisplay)}</p>
           </div>
 
@@ -207,62 +168,6 @@ function buildEmailContent(data, submittedAt) {
         </div>
       </div>
     </div>
-  `;
-
-  return { text, html };
-}
-
-function buildCustomerConfirmation(data) {
-  const safeName = escapeHtml(data.name);
-  const text = [
-    `Hi ${data.name},`,
-    '',
-    'Thank you for contacting Lumivista. We have received your enquiry successfully.',
-    'Our team will review the details and contact you shortly.',
-    '',
-    `Service: ${data.need}`,
-    '',
-    `Email: ${LUMIVISTA_CONTACT_EMAIL}`,
-    `Phone: ${LUMIVISTA_CONTACT_PHONE}`,
-    '',
-    'Lumivista',
-  ].join('\n');
-
-  const html = `
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Thank You for Contacting Lumivista!</title>
-      </head>
-      <body style="margin:0;padding:24px;background:#f1f7fa;font-family:Arial,Helvetica,sans-serif;color:#102030;">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d9e6ee;border-radius:14px;overflow:hidden;">
-          <tr>
-            <td style="padding:28px 30px;background:linear-gradient(135deg,#071d2c 0%,#0b4a66 60%,#007a9c 100%);color:#ffffff;">
-              <p style="margin:0 0 8px;color:#7de6f5;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">Lumivista</p>
-              <h1 style="margin:0;font-size:25px;line-height:1.3;">Thank you for contacting us!</h1>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:30px;">
-              <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Hi ${safeName},</p>
-              <p style="margin:0 0 14px;font-size:15px;line-height:1.7;color:#405466;">We have received your enquiry successfully. Our team will review it and contact you shortly.</p>
-              <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#405466;">You asked us about <strong style="color:#0b4a66;">${escapeHtml(data.need)}</strong>.</p>
-              <div style="padding:18px 20px;background:#f2f8fb;border-left:3px solid #0bbbdc;border-radius:8px;">
-                <p style="margin:0 0 10px;font-size:13px;font-weight:bold;color:#0b4a66;">Need to reach us?</p>
-                <p style="margin:0 0 6px;font-size:14px;line-height:1.5;color:#405466;">Email: <a href="mailto:${LUMIVISTA_CONTACT_EMAIL}" style="color:#007a9c;text-decoration:none;">${LUMIVISTA_CONTACT_EMAIL}</a></p>
-                <p style="margin:0;font-size:14px;line-height:1.5;color:#405466;">Phone: <a href="tel:+917710979446" style="color:#007a9c;text-decoration:none;">${LUMIVISTA_CONTACT_PHONE}</a></p>
-              </div>
-              <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#405466;">Regards,<br /><strong style="color:#102030;">The Lumivista Team</strong></p>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:16px 30px;background:#f7fafc;border-top:1px solid #e5edf2;color:#718192;font-size:12px;line-height:1.5;">This is an automatic confirmation that we received your message.</td>
-          </tr>
-        </table>
-      </body>
-    </html>
   `;
 
   return { text, html };
@@ -288,18 +193,9 @@ export async function processContactSubmission(rawBody) {
     };
   }
 
-  const config = getSmtpConfig();
-  if (
-    !config.host ||
-    !Number.isInteger(config.port) ||
-    config.port < 1 ||
-    config.port > 65535 ||
-    !config.secureValid ||
-    !EMAIL_PATTERN.test(config.user) ||
-    !config.pass ||
-    !EMAIL_PATTERN.test(config.adminEmail)
-  ) {
-    console.error('Contact SMTP configuration is incomplete.');
+  const { user, pass, receiver } = getGmailConfig();
+  if (!user || !pass || !receiver) {
+    console.error('Gmail SMTP environment variables missing. Set GMAIL_USER, GMAIL_APP_PASSWORD, and CONTACT_RECEIVER.');
     return {
       status: 503,
       body: {
@@ -309,62 +205,70 @@ export async function processContactSubmission(rawBody) {
     };
   }
 
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
+    auth: {
+      user,
+      pass,
+    },
+  });
+
   const submittedAt = formatSubmissionTimestamp();
-  const { text: adminText, html: adminHtml } = buildEmailContent(data, submittedAt);
-  const { text: customerText, html: customerHtml } = buildCustomerConfirmation(data);
+  const { text, html } = buildEmailContent(data, submittedAt);
   const customerEmail = stripHeaderBreaks(data.email);
-  const adminEmail = stripHeaderBreaks(config.adminEmail);
+  const businessEmail = stripHeaderBreaks(receiver);
+  const customerIsBusinessContact = customerEmail.toLowerCase() === businessEmail.toLowerCase();
 
-  try {
-    const transporter = await getVerifiedTransporter(config);
-    const deliveries = await Promise.allSettled([
-      transporter.sendMail({
-        from: `Lumivista <${config.user}>`,
-        to: adminEmail,
-        replyTo: customerEmail,
-        subject: 'New Consultation Request - Lumivista',
-        text: adminText,
-        html: adminHtml,
-      }),
-      transporter.sendMail({
-        from: `Lumivista <${config.user}>`,
-        to: customerEmail,
-        replyTo: adminEmail,
-        subject: 'Thank You for Contacting Lumivista!',
-        text: customerText,
-        html: customerHtml,
-      }),
-    ]);
-
-    const [adminDelivery, customerDelivery] = deliveries;
-    const smtpFailure = deliveries.find((delivery) => delivery.status === 'rejected');
-    if (smtpFailure) throw smtpFailure.reason;
-
-    const wasAccepted = (delivery, recipient) =>
-      delivery.value.accepted?.some(
-        (address) => String(address).toLowerCase() === recipient.toLowerCase(),
-      );
-    if (!wasAccepted(adminDelivery, adminEmail) || !wasAccepted(customerDelivery, customerEmail)) {
-      const error = new Error('SMTP server did not accept both email recipients.');
+  const sendToRecipient = async (recipient, replyTo) => {
+    const result = await transporter.sendMail({
+      from: `"Lumivista Website" <${user}>`,
+      to: recipient,
+      replyTo,
+      subject: 'New Consultation Request – Lumivista',
+      text,
+      html,
+    });
+    const accepted = result.accepted?.some(
+      (address) => String(address).toLowerCase() === recipient.toLowerCase(),
+    );
+    if (!accepted) {
+      const error = new Error('SMTP server did not accept the recipient address.');
       error.code = 'EINVALIDRECIPIENT';
       throw error;
+    }
+  };
+
+  try {
+    await sendToRecipient(businessEmail, customerEmail);
+
+    if (!customerIsBusinessContact) {
+      try {
+        await sendToRecipient(customerEmail, businessEmail);
+      } catch (error) {
+        error.contactRecipientFailure = true;
+        throw error;
+      }
     }
 
     return {
       status: 200,
       body: {
         ok: true,
-        message: 'Your enquiry was sent successfully. A confirmation email is on its way to you.',
+        message: 'Thank you! Your request was emailed to you and the Lumivista inbox.',
       },
     };
   } catch (error) {
-    console.error('Contact SMTP delivery failed:', error?.code || 'SMTP_ERROR');
+    console.error('Gmail SMTP send failed:', error?.code || error?.message || error);
     const isAuthError = error?.code === 'EAUTH' || error?.responseCode === 535;
     return {
       status: 500,
       body: {
         ok: false,
-        message: isAuthError
+        message: error?.contactRecipientFailure
+          ? 'Your request reached Lumivista, but the email address you entered could not receive the message. Please check the address and try again.'
+          : isAuthError
           ? 'Email authentication failed. Please check the Gmail App Password configuration.'
           : 'Could not send your message right now. Please try again or email us directly.',
       },

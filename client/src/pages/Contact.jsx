@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BriefcaseBusiness,
   Mail,
@@ -16,7 +16,6 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
-  const submitLockRef = useRef(false);
 
   useEffect(() => {
     if (status?.type !== 'success') return undefined;
@@ -27,7 +26,7 @@ export default function Contact() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (isSubmitting || submitLockRef.current) return;
+    if (isSubmitting) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -68,7 +67,6 @@ export default function Contact() {
       return;
     }
 
-    submitLockRef.current = true;
     setIsSubmitting(true);
     try {
       const response = await fetch(contactEndpoint, {
@@ -119,7 +117,6 @@ export default function Contact() {
         message: 'Could not reach the email server. Please check your connection and try again.',
       });
     } finally {
-      submitLockRef.current = false;
       setIsSubmitting(false);
     }
   }

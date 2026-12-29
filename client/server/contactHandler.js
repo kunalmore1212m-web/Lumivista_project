@@ -221,22 +221,42 @@ export async function processContactSubmission(rawBody) {
   const businessEmail = stripHeaderBreaks(receiver);
   const customerIsBusinessContact = customerEmail.toLowerCase() === businessEmail.toLowerCase();
 
-  try {
-    await transporter.sendMail({
+  const sendToRecipient = async (recipient, replyTo) => {
+    const result = await transporter.sendMail({
       from: `"Lumivista Website" <${user}>`,
-      to: customerEmail,
-      ...(customerIsBusinessContact ? {} : { bcc: businessEmail }),
-      replyTo: businessEmail,
+      to: recipient,
+      replyTo,
       subject: 'New Consultation Request – Lumivista',
       text,
       html,
     });
+    const accepted = result.accepted?.some(
+      (address) => String(address).toLowerCase() === recipient.toLowerCase(),
+    );
+    if (!accepted) {
+      const error = new Error('SMTP server did not accept the recipient address.');
+      error.code = 'EINVALIDRECIPIENT';
+      throw error;
+    }
+  };
+
+  try {
+    await sendToRecipient(businessEmail, customerEmail);
+
+    if (!customerIsBusinessContact) {
+      try {
+        await sendToRecipient(customerEmail, businessEmail);
+      } catch (error) {
+        error.contactRecipientFailure = true;
+        throw error;
+      }
+    }
 
     return {
       status: 200,
       body: {
         ok: true,
-        message: 'Thank you! Your message has been sent to the email address you entered.',
+        message: 'Thank you! Your request was emailed to you and the Lumivista inbox.',
       },
     };
   } catch (error) {
@@ -246,7 +266,9 @@ export async function processContactSubmission(rawBody) {
       status: 500,
       body: {
         ok: false,
-        message: isAuthError
+        message: error?.contactRecipientFailure
+          ? 'Your request reached Lumivista, but the email address you entered could not receive the message. Please check the address and try again.'
+          : isAuthError
           ? 'Email authentication failed. Please check the Gmail App Password configuration.'
           : 'Could not send your message right now. Please try again or email us directly.',
       },

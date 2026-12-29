@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { processContactSubmission } from './contactHandler.js';
+import { processContactSubmission } from '../client/server/contactHandler.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 5000);

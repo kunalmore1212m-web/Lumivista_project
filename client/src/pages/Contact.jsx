@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BriefcaseBusiness,
   Mail,
@@ -16,10 +16,18 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+  const submitLockRef = useRef(false);
+
+  useEffect(() => {
+    if (status?.type !== 'success') return undefined;
+
+    const timeoutId = window.setTimeout(() => setStatus(null), 5000);
+    return () => window.clearTimeout(timeoutId);
+  }, [status]);
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || submitLockRef.current) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -60,6 +68,7 @@ export default function Contact() {
       return;
     }
 
+    submitLockRef.current = true;
     setIsSubmitting(true);
     try {
       const response = await fetch(contactEndpoint, {
@@ -79,7 +88,12 @@ export default function Contact() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) {
+      if (
+        !response.ok ||
+        !result.ok ||
+        result.adminSent === false ||
+        result.userSent === false
+      ) {
         if (result.errors && typeof result.errors === 'object') {
           setErrors(result.errors);
           const firstServerError = Object.keys(result.errors)[0];
@@ -110,6 +124,7 @@ export default function Contact() {
         message: 'Could not reach the email server. Please check your connection and try again.',
       });
     } finally {
+      submitLockRef.current = false;
       setIsSubmitting(false);
     }
   }

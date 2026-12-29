@@ -1,4 +1,4 @@
-import { processContactSubmission } from '../server/contactHandler.js';
+import { processContactSubmission } from '../client/server/contactHandler.js';
 
 function parseBody(req) {
   if (!req.body) return {};

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Building, ClipboardList, Lightbulb, MoveHorizontal, Target } from 'lucide-react';
 import './CaseStudies.css';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
@@ -20,12 +20,12 @@ const studies = [
     category: 'Print & Collateral',
     galleryPages: [3, 4],
     tags: ['Company Profile', 'Corporate Design'],
-    tagline: 'A clear company profile built to present S.T. Solutions and its services.',
+    tagline: 'Action-oriented company profile built to present S.T. Solutions and its services.',
     detail: {
-      overview: 'S.T. Solutions presents IT, networking and related technology services through a company profile and branded business stationery.',
-      objective: 'Introduce the company and make its services, products and contact information easy to find in a clear profile.',
+      overview: 'S.T. Solutions presents IT, networking and reliability technology services through a company profile and branded business stationery.',
+      objective: 'Introduce the company and make its materials, services, products and contact information easy to find in a clear profile.',
       challenge: 'Bring the company overview and a broad range of technology services together in one structured presentation.',
-      approach: 'The profile groups the company story, service categories and supporting visuals into a consistent layout. The identity carries through to the letterhead and envelope.',
+      approach: 'The profile groups the company story, service categories and supporting visuals into a coordinated layout. The identity carries through to the letterhead and envelope.',
       outcome: 'The project deliverables include a company profile, letterhead and envelope design.',
       gallery: [{ page: 4, caption: 'Letterhead and envelope' }],
     },
@@ -176,8 +176,11 @@ const studies = [
 
 export default function CaseStudies() {
   const [galleryEdges, setGalleryEdges] = useState({ start: true, end: false });
+  const [visualIndex, setVisualIndex] = useState(0);
   const galleryRef = useRef(null);
   const dragRef = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 });
+  const visualCarouselRef = useRef(null);
+  const visualDragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
   const { slug } = useParams();
 
   const defaultStudy = studies.find((item) => item.slug === 'everra-cleantech');
@@ -190,8 +193,15 @@ export default function CaseStudies() {
     selectedStudy.caseNumber || studies.findIndex((item) => item.slug === selectedStudy.slug) + 1
   ).padStart(2, '0');
 
-  const heroImagePage = selectedStudy.galleryPages?.[0] || selectedStudy.page;
-  const mockupImagePage = selectedStudy.galleryPages?.[1] || selectedStudy.galleryPages?.[0] || selectedStudy.page;
+  const visualItems = (selectedStudy.galleryPages?.length ? selectedStudy.galleryPages : [selectedStudy.page]).map((page, index) => ({
+    page,
+    caption: selectedStudy.slug === 'st-solutions'
+      ? (index === 0 ? 'Company Profile Brochure' : 'Letterhead & Envelope')
+      : (index === 0 ? selectedStudy.project : selectedStudy.tags?.[index] || `Project Visual ${index + 1}`),
+  }));
+  const deliverables = selectedStudy.slug === 'st-solutions'
+    ? 'Company Profile, Letterhead & Envelope'
+    : selectedStudy.project;
 
   const sections = selectedStudy.detail
     ? [
@@ -201,20 +211,15 @@ export default function CaseStudies() {
         { title: 'Our approach', text: selectedStudy.detail.approach },
         { title: 'Outcome and deliverables', text: selectedStudy.detail.outcome },
       ]
-    : selectedStudy.customSections || [
-    {
-      title: 'The Project',
-      text: `${selectedStudy.client} needed a ${selectedStudy.project.toLowerCase()} that presents the brand and its work clearly.`,
-    },
-    {
-      title: 'Our Approach',
-      text: `We shaped the visual direction and layout around ${selectedStudy.category.toLowerCase()}, keeping the design clear and consistent.`,
-    },
-    {
-      title: 'The Deliverable',
-      text: `A polished ${selectedStudy.project.toLowerCase()} prepared for ${selectedStudy.client}'s brand communication.`,
-    },
-  ];
+    : [
+        { title: 'Client overview', text: `${selectedStudy.client} needed a ${selectedStudy.project.toLowerCase()} to present its work and brand clearly.` },
+        { title: 'Project objectives', text: selectedStudy.customSections?.[0]?.text || `Create a ${selectedStudy.project.toLowerCase()} that makes ${selectedStudy.client}'s work easy to understand.` },
+        { title: 'Challenges', text: `Bring the key messages and visual elements together in a focused, cohesive ${selectedStudy.category.toLowerCase()} presentation.` },
+        { title: 'Our approach', text: selectedStudy.customSections?.[1]?.text || `We shaped the ${selectedStudy.category.toLowerCase()} direction around the project, keeping visuals and messaging consistent.` },
+        { title: 'Outcome and deliverables', text: selectedStudy.customSections?.[2]?.text || `The deliverable is a polished ${selectedStudy.project.toLowerCase()} prepared for ${selectedStudy.client}.` },
+      ];
+
+  const phaseIcons = [Building, Target, ClipboardList, Lightbulb, BadgeCheck];
 
   // Keep every other existing project in the gallery, without duplicating the active one.
   const moreStudies = studies.filter((item) => item.slug !== selectedStudy.slug);
@@ -312,10 +317,17 @@ export default function CaseStudies() {
   };
 
   useEffect(() => {
-    const handlePointerMove = (event) => moveGalleryDrag(event);
-    const handlePointerUp = () => stopGalleryDrag();
+    const handlePointerMove = (event) => {
+      moveGalleryDrag(event);
+      moveVisualDrag(event);
+    };
+    const handlePointerUp = () => {
+      stopGalleryDrag();
+      stopVisualDrag();
+    };
     const handlePointerCancel = () => {
       stopGalleryDrag();
+      stopVisualDrag();
       dragRef.current.moved = false;
     };
 
@@ -343,21 +355,61 @@ export default function CaseStudies() {
     }
   };
 
+  const moveVisualCarousel = (direction) => {
+    const rail = visualCarouselRef.current;
+    if (!rail) return;
+    const slides = [...rail.querySelectorAll('.cs-ed__visual-slide')];
+    const nextIndex = Math.max(0, Math.min(slides.length - 1, visualIndex + direction));
+    slides[nextIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+  };
+
+  const updateVisualIndex = (event) => {
+    const rail = event.currentTarget;
+    const slides = [...rail.querySelectorAll('.cs-ed__visual-slide')];
+    if (!slides.length) return;
+    const railStart = rail.getBoundingClientRect().left;
+    const nearest = slides.reduce((best, slide, index) => {
+      const distance = Math.abs(slide.getBoundingClientRect().left - railStart);
+      return distance < best.distance ? { index, distance } : best;
+    }, { index: 0, distance: Infinity });
+    setVisualIndex(nearest.index);
+  };
+
+  const startVisualDrag = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const rail = visualCarouselRef.current;
+    if (!rail) return;
+    visualDragRef.current = { active: true, startX: event.clientX, scrollLeft: rail.scrollLeft };
+    rail.classList.add('is-dragging');
+  };
+
+  const moveVisualDrag = (event) => {
+    const drag = visualDragRef.current;
+    const rail = visualCarouselRef.current;
+    if (!drag.active || !rail) return;
+    rail.scrollLeft = drag.scrollLeft - (event.clientX - drag.startX);
+  };
+
+  const stopVisualDrag = () => {
+    visualDragRef.current.active = false;
+    visualCarouselRef.current?.classList.remove('is-dragging');
+  };
+
+  useEffect(() => {
+    setVisualIndex(0);
+    if (visualCarouselRef.current) visualCarouselRef.current.scrollLeft = 0;
+  }, [slug]);
+
   useLayoutEffect(() => {
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, [slug]);
 
   return (
-    <main className="cs-ed">
+    <main className="cs-ed cs-ed--showcase">
       {/* 2. Full-width navy hero band */}
       <section className="cs-ed__hero" aria-labelledby="cs-ed-title">
         <div className="cs-ed__container">
-          {isDetailPage && (
-            <Link className="cs-ed__back-link" to="/case-studies#cs-ed-more-title">
-              <ArrowLeft aria-hidden="true" /> Back to Case Studies
-            </Link>
-          )}
           <p className="cs-ed__eyebrow">
             CASE STUDY {caseNumber} <span aria-hidden="true">·</span> {selectedStudy.category.toUpperCase()}
           </p>
@@ -373,76 +425,111 @@ export default function CaseStudies() {
               ))}
             </ul>
           )}
+          <div className="cs-ed__metadata" aria-label="Project details">
+            <span><strong>Client:</strong> {selectedStudy.client}</span>
+            <span><strong>Category:</strong> {selectedStudy.category}</span>
+            <span><strong>Deliverables:</strong> {deliverables}</span>
+          </div>
         </div>
       </section>
 
-      {/* 3. Wide project image overlapping the bottom of the hero */}
-      <section className="cs-ed__overview-media" aria-label={`${selectedStudy.client} project overview`}>
-        <div className="cs-ed__container cs-ed__container--wide">
-          <figure className="cs-ed__figure">
-            <img
-              src={imageFor(heroImagePage)}
-              alt={`${selectedStudy.client} — ${selectedStudy.project}`}
-            />
-          </figure>
-        </div>
-      </section>
+      <section className="cs-ed__visuals" aria-labelledby="cs-ed-visuals-title">
+          <div className="cs-ed__container cs-ed__container--wide">
+            <header className="cs-ed__visuals-header">
+              <div className="cs-ed__visuals-heading">
+                <h2 id="cs-ed-visuals-title" className="cs-ed__section-heading">
+                  Project <span className="cs-ed__accent">visuals</span>
+                </h2>
+                <span className="cs-ed__visuals-count">• SWIPE TO EXPLORE • 0{visualIndex + 1} / 02</span>
+              </div>
+              <button className="cs-ed__visuals-swipe" type="button" onClick={() => moveVisualCarousel(1)}>
+                &lt; Swipe to Explore &gt;
+              </button>
+            </header>
+            <div className="cs-ed__visuals-stage">
+              <button
+                className="cs-ed__visuals-arrow cs-ed__visuals-arrow--previous"
+                type="button"
+                aria-label="Previous deliverable"
+                onClick={() => moveVisualCarousel(-1)}
+                disabled={visualIndex === 0}
+              >
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <div
+                className="cs-ed__visuals-viewport"
+                ref={visualCarouselRef}
+                aria-label={`${selectedStudy.client} project deliverables`}
+                tabIndex={0}
+                onScroll={updateVisualIndex}
+                onPointerDown={startVisualDrag}
+              >
+                <div className="cs-ed__visuals-track">
+                  {visualItems.map(({ page, caption }, index) => (
+                    <figure className="cs-ed__visual-slide" key={page}>
+                      <img
+                        src={imageFor(page)}
+                        alt={`${selectedStudy.client} ${caption.toLowerCase()} design`}
+                        draggable="false"
+                      />
+                      <figcaption><span>0{index + 1}</span> / {caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+              <button
+                className="cs-ed__visuals-arrow cs-ed__visuals-arrow--next"
+                type="button"
+                aria-label="Next deliverable"
+                onClick={() => moveVisualCarousel(1)}
+                disabled={visualIndex >= visualItems.length - 1}
+              >
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
+            <footer className="cs-ed__visuals-footer">
+              <div className="cs-ed__visuals-progress" aria-label={`Deliverable ${visualIndex + 1} of ${visualItems.length}`}>
+                <span>01</span>
+                <span className="cs-ed__visuals-progress-track"><i style={{ transform: `translateX(${visualIndex * 100}%)` }} /></span>
+                <span>02</span>
+              </div>
+              <span className="cs-ed__visuals-hint"><MoveHorizontal aria-hidden="true" /> Swipe or drag to view deliverables</span>
+            </footer>
+          </div>
+        </section>
 
-      {/* 4. "From brief to brand": 3 horizontal rows divided by thin lines */}
+      {/* 4. Responsive five-phase brief-to-brand overview */}
       <section className="cs-ed__brief" aria-labelledby="cs-ed-brief-title">
         <div className="cs-ed__container">
-          <h2 id="cs-ed-brief-title" className="cs-ed__section-heading">
-            From brief <span className="cs-ed__accent">to brand</span>
-          </h2>
-          <ol className="cs-ed__rows">
-            {sections.map(({ title, text }, index) => (
-              <li className="cs-ed__row" key={title}>
-                <span className="cs-ed__row-num">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="cs-ed__row-title">{title}</h3>
-                <p className="cs-ed__row-text">{text}</p>
-              </li>
-            ))}
-          </ol>
+          <header className="cs-ed__brief-header">
+            <h2 id="cs-ed-brief-title" className="cs-ed__section-heading">
+              From brief <span className="cs-ed__accent">to brand</span>
+            </h2>
+            <p>The five key phases of this {selectedStudy.project.toLowerCase()} project.</p>
+          </header>
+          <div className="cs-ed__brief-layout">
+            <aside className="cs-ed__brief-summary" aria-label="Project phases summary">
+              <h3><span>5</span> PHASES</h3>
+              <p>How the brief became a cohesive, ready-to-use {selectedStudy.project.toLowerCase()}.</p>
+            </aside>
+            <ol className="cs-ed__rows">
+              {sections.map(({ title, text }, index) => {
+                const Icon = phaseIcons[index];
+                return (
+                  <li className="cs-ed__row" key={title}>
+                    <span className="cs-ed__row-marker">
+                      <Icon aria-hidden="true" />
+                      <small>{String(index + 1).padStart(2, '0')}</small>
+                    </span>
+                    <h3 className="cs-ed__row-title">{title}</h3>
+                    <p className="cs-ed__row-text">{text}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
       </section>
-
-      {/* 5. Project imagery uses the supplied portfolio pages. */}
-      {selectedStudy.detail ? (
-        <section className="cs-ed__project-gallery" aria-labelledby="cs-ed-project-gallery-title">
-          <div className="cs-ed__container cs-ed__container--wide">
-            <h2 id="cs-ed-project-gallery-title" className="cs-ed__section-heading">
-              Project <span className="cs-ed__accent">visuals</span>
-            </h2>
-            <div className="cs-ed__project-gallery-grid">
-              {selectedStudy.detail.gallery.map(({ page, caption }) => (
-                <figure className="cs-ed__project-gallery-item" key={page}>
-                  <img
-                    src={imageFor(page)}
-                    alt={`${selectedStudy.client}: ${caption}`}
-                    loading="lazy"
-                  />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="cs-ed__identity" aria-labelledby="cs-ed-identity-title">
-          <div className="cs-ed__container cs-ed__container--wide">
-            <h2 id="cs-ed-identity-title" className="cs-ed__section-heading">
-              The identity <span className="cs-ed__accent">in use</span>
-            </h2>
-            <figure className="cs-ed__mockup">
-              <img
-                src={imageFor(mockupImagePage)}
-                alt={`${selectedStudy.client} brand identity in use`}
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </section>
-      )}
 
       {isDetailPage && (
         <nav className="cs-ed__project-nav" aria-label="Previous and next projects">
@@ -453,7 +540,7 @@ export default function CaseStudies() {
             </Link>
             <Link className="cs-ed__project-nav-link cs-ed__project-nav-link--next" to={`/case-studies/${nextStudy.routeSlug || nextStudy.slug}`}>
               <span>Next project <ArrowRight aria-hidden="true" /></span>
-              <strong>{nextStudy.client}</strong>
+              <strong>Let's work together</strong>
             </Link>
           </div>
         </nav>

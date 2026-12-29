@@ -1,6 +1,7 @@
-import { useLayoutEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import './CaseStudies.css';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
   eager: true,
@@ -20,9 +21,14 @@ const studies = [
     galleryPages: [3, 4],
     tags: ['Company Profile', 'Corporate Design'],
     tagline: 'A clear company profile built to present S.T. Solutions and its services.',
-    logoCrop: { page: 3, x1: 0.04, y1: 0.04, x2: 0.22, y2: 0.28 },
-    artCrop: { page: 3, x1: 0.025, y1: 0.45, x2: 0.975, y2: 0.875 },
-    artTheme: 'light',
+    detail: {
+      overview: 'S.T. Solutions presents IT, networking and related technology services through a company profile and branded business stationery.',
+      objective: 'Introduce the company and make its services, products and contact information easy to find in a clear profile.',
+      challenge: 'Bring the company overview and a broad range of technology services together in one structured presentation.',
+      approach: 'The profile groups the company story, service categories and supporting visuals into a consistent layout. The identity carries through to the letterhead and envelope.',
+      outcome: 'The project deliverables include a company profile, letterhead and envelope design.',
+      gallery: [{ page: 4, caption: 'Letterhead and envelope' }],
+    },
   },
   {
     slug: 'ds-cables-switchgear',
@@ -33,9 +39,15 @@ const studies = [
     galleryPages: [5, 6],
     tags: ['Branding', 'Visual Identity'],
     tagline: 'A confident visual identity for a specialist in cables and switchgear.',
-    logoCrop: { page: 5, x1: 0.055, y1: 0.03, x2: 0.165, y2: 0.285 },
-    artCrop: { page: 6, x1: 0.02, y1: 0.43, x2: 0.985, y2: 0.9 },
-    artTheme: 'light',
+    routeSlug: 'ds-cables',
+    detail: {
+      overview: 'DS Cables & Switchgear presents cables, switchgear, lighting and electrical products for its customers.',
+      objective: 'Refresh the brand identity and make the company stand out while presenting its product range clearly.',
+      challenge: 'Organize a wide catalogue of cables, switches, accessories and lighting alongside the company identity.',
+      approach: 'The work explores a new logo, a red and black palette and a RailWay font profile, then applies the identity to stationery and catalogue layouts.',
+      outcome: 'The project includes a refreshed brand identity, stationery mockups and a product catalogue/profile.',
+      gallery: [{ page: 6, caption: 'Product catalogue and company profile' }],
+    },
   },
   {
     slug: 'wudfactory',
@@ -46,11 +58,14 @@ const studies = [
     galleryPages: [8, 9],
     tags: ['Packaging', 'Product Design'],
     tagline: 'Product packaging that brings the WudFactory Sagwan series to life.',
-    brandTagline: 'Handcrafted Premium Teak Wood',
-    colors: ['#755237', '#6E9A38'],
-    logoCrop: { page: 8, x1: 0.008, y1: 0.015, x2: 0.165, y2: 0.155 },
-    artCrop: { page: 8, x1: 0.48, y1: 0.32, x2: 0.95, y2: 0.89 },
-    artTheme: 'studio',
+    detail: {
+      overview: 'WudFactory’s Sagwan and Premium series feature wooden chopping boards and related kitchen products.',
+      objective: 'Create branded packaging that introduces each chopping board series and communicates its product information.',
+      challenge: 'Fit product details, care and feature information into a tall package format while keeping the two series visually distinct.',
+      approach: 'The packaging uses warm wood-inspired tones, product imagery and clear information panels, with product mockups showing how the designs sit on the boards.',
+      outcome: 'The deliverables include packaging designs and product mockups for the Sagwan and Premium chopping board series.',
+      gallery: [{ page: 9, caption: 'Premium series packaging and mockups' }],
+    },
   },
   {
     slug: 'erfolge-energy',
@@ -61,11 +76,6 @@ const studies = [
     galleryPages: [10, 29],
     tags: ['Print Design', 'Marketing'],
     tagline: 'A focused four-page flyer for Erfolge Energy.',
-    brandTagline: 'Sustainable DEF Energy Solutions',
-    colors: ['#00A878', '#0B4F3E'],
-    logoCrop: { page: 10, x1: 0.045, y1: 0.03, x2: 0.175, y2: 0.285 },
-    artCrop: { page: 10, x1: 0.02, y1: 0.435, x2: 0.985, y2: 0.915 },
-    artTheme: 'light',
   },
   {
     slug: 'saiprasad-engineers',
@@ -76,11 +86,6 @@ const studies = [
     galleryPages: [11, 30],
     tags: ['Catalogue', 'Company Profile'],
     tagline: 'A practical catalogue and company profile for Saiprasad Engineers.',
-    brandTagline: 'Driven by Quality, Powered by Trust',
-    colors: ['#E31E24', '#008752'],
-    logoCrop: { page: 11, x1: 0.018, y1: 0.03, x2: 0.315, y2: 0.165 },
-    artCrop: { page: 11, x1: 0.015, y1: 0.415, x2: 0.985, y2: 0.895 },
-    artTheme: 'light',
   },
   {
     slug: 'brk-techs',
@@ -91,11 +96,6 @@ const studies = [
     galleryPages: [12, 31],
     tags: ['Corporate Profile', 'Print Design'],
     tagline: 'A professional corporate profile for BRK / Techs Pty Ltd.',
-    brandTagline: 'Builders, Construction & Developers',
-    colors: ['#D9381E', '#0B3D91'],
-    logoCrop: { page: 12, x1: 0.005, y1: 0.03, x2: 0.245, y2: 0.165 },
-    artCrop: { page: 12, x1: 0.018, y1: 0.405, x2: 0.985, y2: 0.885 },
-    artTheme: 'light',
   },
   {
     slug: 'pacific-solargy',
@@ -106,11 +106,6 @@ const studies = [
     galleryPages: [13, 14],
     tags: ['Company Profile', 'Energy'],
     tagline: 'A company profile that presents Pacific Solargy’s clean-energy work.',
-    brandTagline: 'Turnkey Solar Energy Solutions',
-    colors: ['#163A70', '#E61E25'],
-    logoCrop: { page: 13, x1: 0.01, y1: 0.025, x2: 0.385, y2: 0.17 },
-    artCrop: { page: 13, x1: 0.018, y1: 0.415, x2: 0.982, y2: 0.895 },
-    artTheme: 'light',
   },
   {
     slug: 'everra-cleantech',
@@ -122,13 +117,19 @@ const studies = [
     galleryPages: [16, 21],
     tags: ['Branding', 'Corporate Identity', 'Marketing'],
     tagline: 'Building a strong and future-ready brand for a clean energy business.',
-    logoCrop: { page: 21, x1: 0.012, y1: 0.025, x2: 0.305, y2: 0.155 },
-    artCrop: { page: 21, x1: 0.035, y1: 0.415, x2: 0.975, y2: 0.81 },
-    artTheme: 'dark',
     customSections: [
-      { title: 'The Project', text: 'Everra Cleantech needed a brand identity that presents the brand and its work clearly.' },
-      { title: 'Our Approach', text: 'We shaped the visual direction and layout around the brand, keeping the design clear and consistent.' },
-      { title: 'The Deliverable', text: 'A polished identity prepared for Everra Cleantech’s brand communication.' },
+      {
+        title: 'The Project',
+        text: 'Everra Cleantech needed a brand identity that presents the brand and its work clearly.',
+      },
+      {
+        title: 'Our Approach',
+        text: 'We shaped the visual direction and layout around the brand, keeping the design clear and consistent.',
+      },
+      {
+        title: 'The Deliverable',
+        text: "A polished identity prepared for Everra Cleantech's brand communication.",
+      },
     ],
   },
   {
@@ -140,11 +141,6 @@ const studies = [
     galleryPages: [18, 19],
     tags: ['Company Profile', 'Energy'],
     tagline: 'A clear company profile for Rohan Energy Solutions.',
-    brandTagline: 'Creating Healthier Tomorrow',
-    colors: ['#006837', '#F26522'],
-    logoCrop: { page: 18, x1: 0.018, y1: 0.025, x2: 0.112, y2: 0.175 },
-    artCrop: { page: 18, x1: 0.02, y1: 0.385, x2: 0.98, y2: 0.89 },
-    artTheme: 'light',
   },
   {
     slug: 'aashwatth-growth-partners',
@@ -155,11 +151,6 @@ const studies = [
     galleryPages: [24, 32],
     tags: ['Campaign', 'Real Estate'],
     tagline: 'Campaign flyers created for Aashwatth Growth & Partners.',
-    brandTagline: 'Real Estate Growth & Campaigns',
-    colors: ['#122D4F', '#D9A036'],
-    logoCrop: null,
-    artCrop: { page: 24, x1: 0.068, y1: 0.13, x2: 0.922, y2: 0.955 },
-    artTheme: 'light',
   },
   {
     slug: 'spirituall-aura',
@@ -170,11 +161,6 @@ const studies = [
     galleryPages: [25, 26],
     tags: ['Branding', 'Visual Identity'],
     tagline: 'A distinctive identity for the Spirituall Aura brand.',
-    brandTagline: 'Sacred Solutions for Modern Souls',
-    colors: ['#170E4E', '#F9D88A'],
-    logoCrop: { page: 25, x1: 0.055, y1: 0.465, x2: 0.285, y2: 0.9 },
-    artCrop: { page: 25, x1: 0.57, y1: 0.47, x2: 0.935, y2: 0.865 },
-    artTheme: 'studio',
   },
   {
     slug: 'multiple-businesses',
@@ -185,192 +171,177 @@ const studies = [
     galleryPages: [27, 33],
     tags: ['Business Cards', 'Print Design'],
     tagline: 'A collection of business card identities designed for multiple businesses.',
-    brandTagline: 'Identity & Visiting Card Suite',
-    colors: ['#0D748B', '#14263B'],
-    logoCrop: null,
-    artCrop: { page: 27, x1: 0.045, y1: 0.135, x2: 0.975, y2: 0.92 },
-    artTheme: 'dark',
   },
 ];
 
-/**
- * Aspect-ratio-safe crop frame that isolates a clean region of a portfolio
- * slide without stretching or showing slide headers/watermarks.
- */
-function SlideCrop({ crop, alt, className = '', frameRatio }) {
-  const [imgRatio, setImgRatio] = useState(1.42);
-  let { x1, y1, x2, y2 } = crop;
-  let wFrac = x2 - x1;
-  let hFrac = y2 - y1;
-  if (frameRatio) {
-    const targetCropRatio = frameRatio / imgRatio;
-    const currentCropRatio = wFrac / hFrac;
-    if (currentCropRatio > targetCropRatio) {
-      const nextWidth = hFrac * targetCropRatio;
-      const centerX = (x1 + x2) / 2;
-      x1 = Math.max(0, Math.min(1 - nextWidth, centerX - nextWidth / 2));
-      x2 = x1 + nextWidth;
-      wFrac = nextWidth;
-    } else {
-      const nextHeight = wFrac / targetCropRatio;
-      const centerY = (y1 + y2) / 2;
-      y1 = Math.max(0, Math.min(1 - nextHeight, centerY - nextHeight / 2));
-      y2 = y1 + nextHeight;
-      hFrac = nextHeight;
-    }
-  }
-  const boxRatio = frameRatio || (wFrac / hFrac) * imgRatio;
+export default function CaseStudies() {
+  const [galleryEdges, setGalleryEdges] = useState({ start: true, end: false });
+  const galleryRef = useRef(null);
+  const dragRef = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 });
+  const { slug } = useParams();
 
-  return (
-    <div
-      className={`cs-crop ${className}`.trim()}
-      style={{ aspectRatio: `${boxRatio}` }}
-    >
-      <img
-        src={imageFor(crop.page)}
-        alt={alt}
-        loading="eager"
-        onLoad={(event) => {
-          const { naturalWidth, naturalHeight } = event.currentTarget;
-          if (naturalWidth > 0 && naturalHeight > 0) {
-            setImgRatio(naturalWidth / naturalHeight);
-          }
-        }}
-        style={{
-          left: `${(-x1 / wFrac) * 100}%`,
-          top: `${(-y1 / hFrac) * 100}%`,
-          width: `${(1 / wFrac) * 100}%`,
-          height: `${(1 / hFrac) * 100}%`,
-        }}
-      />
-    </div>
-  );
-}
-
-function CaseStudyCard({ study, selected, onSelect }) {
-  return (
-    <button className="cs-card" type="button" aria-pressed={selected} onClick={() => onSelect(study)}>
-      <img src={imageFor(study.page)} alt={`${study.client}: ${study.project}`} loading="lazy" />
-      <span className="cs-card__shade" />
-      <span className="cs-card__copy">
-        <small>{study.category}</small>
-        <strong>{study.client}</strong>
-        <span>{study.project}</span>
-      </span>
-      <span className="cs-card__arrow" aria-hidden="true"><ArrowRight /></span>
-    </button>
-  );
-}
-
-function CaseStudyDetail({ study }) {
+  const defaultStudy = studies.find((item) => item.slug === 'everra-cleantech');
+  const selectedStudy = studies.find((item) => item.slug === slug || item.routeSlug === slug) || defaultStudy;
+  const selectedIndex = studies.indexOf(selectedStudy);
+  const previousStudy = studies[(selectedIndex - 1 + studies.length) % studies.length];
+  const nextStudy = studies[(selectedIndex + 1) % studies.length];
+  const isDetailPage = Boolean(slug);
   const caseNumber = String(
-    study.caseNumber || studies.findIndex((item) => item.slug === study.slug) + 1
+    selectedStudy.caseNumber || studies.findIndex((item) => item.slug === selectedStudy.slug) + 1
   ).padStart(2, '0');
-  const [primaryColor, secondaryColor] = study.colors || [];
 
-  const sections = study.customSections || [
+  const heroImagePage = selectedStudy.galleryPages?.[0] || selectedStudy.page;
+  const mockupImagePage = selectedStudy.galleryPages?.[1] || selectedStudy.galleryPages?.[0] || selectedStudy.page;
+
+  const sections = selectedStudy.detail
+    ? [
+        { title: 'Client overview', text: selectedStudy.detail.overview },
+        { title: 'Project objectives', text: selectedStudy.detail.objective },
+        { title: 'Challenges', text: selectedStudy.detail.challenge },
+        { title: 'Our approach', text: selectedStudy.detail.approach },
+        { title: 'Outcome and deliverables', text: selectedStudy.detail.outcome },
+      ]
+    : selectedStudy.customSections || [
     {
       title: 'The Project',
-      text: `${study.client} needed a ${study.project.toLowerCase()} that presents the brand and its work clearly.`,
+      text: `${selectedStudy.client} needed a ${selectedStudy.project.toLowerCase()} that presents the brand and its work clearly.`,
     },
     {
       title: 'Our Approach',
-      text: `We shaped the visual direction and layout around ${study.category.toLowerCase()}, keeping the design clear and consistent.`,
+      text: `We shaped the visual direction and layout around ${selectedStudy.category.toLowerCase()}, keeping the design clear and consistent.`,
     },
     {
       title: 'The Deliverable',
-      text: `A polished ${study.project.toLowerCase()} prepared for ${study.client}’s brand communication.`,
+      text: `A polished ${selectedStudy.project.toLowerCase()} prepared for ${selectedStudy.client}'s brand communication.`,
     },
   ];
 
-  return (
-    <section
-      className="cs-selected cs-selected--showcase"
-      aria-label={`${study.client} case study`}
-    >
-      <div className="cs-editorial">
-        <div className="cs-editorial__left">
-          <header className="cs-editorial__header">
-            <span className="cs-editorial__eyebrow">CASE STUDY / {caseNumber}</span>
-            <h2 className="cs-editorial__title">{study.client}</h2>
-            <p className="cs-editorial__subtitle">{study.project}</p>
-          </header>
+  // Keep every other existing project in the gallery, without duplicating the active one.
+  const moreStudies = studies.filter((item) => item.slug !== selectedStudy.slug);
 
-          <hr className="cs-editorial__rule" />
+  useEffect(() => {
+    const rail = galleryRef.current;
+    if (!rail) return undefined;
+    rail.scrollLeft = 0;
 
-          <div className="cs-editorial__story" aria-label={`${study.client} project details`}>
-            {sections.map(({ title, text }, index) => (
-              <article className="cs-editorial__step" key={title}>
-                <h3>
-                  <span className="cs-editorial__num">
-                    {String(index + 1).padStart(2, '0')} /{' '}
-                  </span>
-                  {title}
-                </h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
+    const updateEdges = () => {
+      const start = rail.scrollLeft <= 2;
+      const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      setGalleryEdges((current) => (
+        current.start === start && current.end === end ? current : { start, end }
+      ));
+    };
 
-          {(study.colors || study.brandTagline) && (
-            <div className="cs-editorial__meta" aria-label={`${study.client} brand palette and tagline`}>
-              {study.colors?.length > 0 && (
-                <div className="cs-editorial__swatches">
-                  {[primaryColor, secondaryColor].filter(Boolean).map((color) => (
-                    <span className="cs-editorial__hex" key={color}>
-                      <i style={{ backgroundColor: color }} aria-hidden="true" />
-                      {color.toUpperCase()}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {study.colors?.length > 0 && study.brandTagline && (
-                <span className="cs-editorial__sep" aria-hidden="true" />
-              )}
-              {study.brandTagline && (
-                <span className="cs-editorial__tagline">
-                  Brand Tagline: <strong>{study.brandTagline}</strong>
-                </span>
-              )}
-            </div>
-          )}
-        </div>
+    updateEdges();
+    rail.addEventListener('scroll', updateEdges, { passive: true });
+    const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(updateEdges) : null;
+    resizeObserver?.observe(rail);
 
-        <div className="cs-editorial__right">
-          <article className="cs-case-card">
-            <div className={`cs-editorial__visual cs-editorial__visual--${study.artTheme || 'light'}`}>
-              <SlideCrop
-                crop={study.artCrop}
-                alt={`${study.client} — ${study.project}`}
-                className="cs-crop--art"
-                frameRatio={2.35}
-              />
-            </div>
-            <div className="cs-case-card__content">
-              <span className="cs-case-card__category">{study.category}</span>
-              <h3>{study.client}</h3>
-              <h4 className="cs-case-card__project">{study.project}</h4>
-              <p>{study.tagline}</p>
-              {study.tags?.length > 0 && (
-                <ul className="cs-case-card__tags" aria-label="Project services">
-                  {study.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              )}
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  );
-}
+    const cards = rail.querySelectorAll('.cs-ed__project');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { root: rail, threshold: 0.12 });
+      cards.forEach((card) => revealObserver.observe(card));
+      return () => {
+        rail.removeEventListener('scroll', updateEdges);
+        resizeObserver?.disconnect();
+        revealObserver.disconnect();
+      };
+    }
 
-export default function CaseStudies() {
-  const [showAllStudies, setShowAllStudies] = useState(false);
-  const { slug } = useParams();
-  const navigate = useNavigate();
-  const selectedStudy =
-    studies.find((item) => item.slug === slug) ||
-    studies.find((item) => item.slug === 'everra-cleantech');
+    cards.forEach((card) => card.classList.add('is-visible'));
+    return () => {
+      rail.removeEventListener('scroll', updateEdges);
+      resizeObserver?.disconnect();
+    };
+  }, [slug, moreStudies.length]);
+
+  const moveGallery = (direction) => {
+    const rail = galleryRef.current;
+    if (!rail) return;
+
+    const cards = [...rail.querySelectorAll('.cs-ed__project')];
+    const current = rail.scrollLeft;
+    const positions = cards.map((card) => card.offsetLeft);
+    const target = direction > 0
+      ? positions.find((position) => position > current + 8) ?? rail.scrollWidth
+      : [...positions].reverse().find((position) => position < current - 8) ?? 0;
+
+    rail.scrollTo({ left: target, behavior: 'smooth' });
+  };
+
+  const startGalleryDrag = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const rail = galleryRef.current;
+    if (!rail) return;
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: event.clientX,
+      scrollLeft: rail.scrollLeft,
+    };
+    rail.classList.add('is-dragging');
+  };
+
+  const moveGalleryDrag = (event) => {
+    const drag = dragRef.current;
+    const rail = galleryRef.current;
+    if (!drag.active || !rail) return;
+    const delta = event.clientX - drag.startX;
+    if (Math.abs(delta) > 8) drag.moved = true;
+    if (drag.moved) {
+      event.preventDefault();
+      rail.scrollLeft = drag.scrollLeft - delta;
+    }
+  };
+
+  const stopGalleryDrag = () => {
+    dragRef.current.active = false;
+    galleryRef.current?.classList.remove('is-dragging');
+    if (dragRef.current.moved) {
+      window.setTimeout(() => {
+        dragRef.current.moved = false;
+      }, 0);
+    }
+  };
+
+  useEffect(() => {
+    const handlePointerMove = (event) => moveGalleryDrag(event);
+    const handlePointerUp = () => stopGalleryDrag();
+    const handlePointerCancel = () => {
+      stopGalleryDrag();
+      dragRef.current.moved = false;
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerCancel);
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerCancel);
+    };
+  }, []);
+
+  const preventDraggedLinkClick = (event) => {
+    if (!dragRef.current.moved) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragRef.current.moved = false;
+  };
+
+  const handleGalleryWheel = (event) => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      event.currentTarget.scrollLeft += event.deltaY;
+      event.preventDefault();
+    }
+  };
 
   useLayoutEffect(() => {
     document.documentElement.scrollTop = 0;
@@ -378,40 +349,196 @@ export default function CaseStudies() {
   }, [slug]);
 
   return (
-    <main className="cs">
-      <div className="cs-shell">
-        <CaseStudyDetail key={selectedStudy.slug} study={selectedStudy} />
-        <section className="cs-selector" aria-labelledby="cs-selector-title">
-          <header className="cs-index__heading">
-            <span className="cs-badge"><i /> SELECTED PROJECTS</span>
-            <h2 id="cs-selector-title">Explore more <span>case studies</span></h2>
-          </header>
-          <div className="cs-grid">
-            {studies.slice(0, showAllStudies ? studies.length : 3).map((study) => (
-              <CaseStudyCard
-                key={study.slug}
-                study={study}
-                selected={selectedStudy.slug === study.slug}
-                onSelect={(selected) => navigate(`/case-study/${selected.slug}`)}
-              />
+    <main className="cs-ed">
+      {/* 2. Full-width navy hero band */}
+      <section className="cs-ed__hero" aria-labelledby="cs-ed-title">
+        <div className="cs-ed__container">
+          {isDetailPage && (
+            <Link className="cs-ed__back-link" to="/case-studies#cs-ed-more-title">
+              <ArrowLeft aria-hidden="true" /> Back to Case Studies
+            </Link>
+          )}
+          <p className="cs-ed__eyebrow">
+            CASE STUDY {caseNumber} <span aria-hidden="true">·</span> {selectedStudy.category.toUpperCase()}
+          </p>
+          <h1 id="cs-ed-title" className="cs-ed__title">
+            {selectedStudy.client}
+          </h1>
+          <p className="cs-ed__project-type">{selectedStudy.project}</p>
+          <p className="cs-ed__lead">{selectedStudy.tagline}</p>
+          {selectedStudy.tags?.length > 0 && (
+            <ul className="cs-ed__tags" aria-label="Services provided">
+              {selectedStudy.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      {/* 3. Wide project image overlapping the bottom of the hero */}
+      <section className="cs-ed__overview-media" aria-label={`${selectedStudy.client} project overview`}>
+        <div className="cs-ed__container cs-ed__container--wide">
+          <figure className="cs-ed__figure">
+            <img
+              src={imageFor(heroImagePage)}
+              alt={`${selectedStudy.client} — ${selectedStudy.project}`}
+            />
+          </figure>
+        </div>
+      </section>
+
+      {/* 4. "From brief to brand": 3 horizontal rows divided by thin lines */}
+      <section className="cs-ed__brief" aria-labelledby="cs-ed-brief-title">
+        <div className="cs-ed__container">
+          <h2 id="cs-ed-brief-title" className="cs-ed__section-heading">
+            From brief <span className="cs-ed__accent">to brand</span>
+          </h2>
+          <ol className="cs-ed__rows">
+            {sections.map(({ title, text }, index) => (
+              <li className="cs-ed__row" key={title}>
+                <span className="cs-ed__row-num">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="cs-ed__row-title">{title}</h3>
+                <p className="cs-ed__row-text">{text}</p>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Project imagery uses the supplied portfolio pages. */}
+      {selectedStudy.detail ? (
+        <section className="cs-ed__project-gallery" aria-labelledby="cs-ed-project-gallery-title">
+          <div className="cs-ed__container cs-ed__container--wide">
+            <h2 id="cs-ed-project-gallery-title" className="cs-ed__section-heading">
+              Project <span className="cs-ed__accent">visuals</span>
+            </h2>
+            <div className="cs-ed__project-gallery-grid">
+              {selectedStudy.detail.gallery.map(({ page, caption }) => (
+                <figure className="cs-ed__project-gallery-item" key={page}>
+                  <img
+                    src={imageFor(page)}
+                    alt={`${selectedStudy.client}: ${caption}`}
+                    loading="lazy"
+                  />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-          {!showAllStudies && studies.length > 3 && (
-            <div className="cs-show-more-wrap">
-              <button className="cs-show-more" type="button" onClick={() => setShowAllStudies(true)}>
-                Show more case studies
+        </section>
+      ) : (
+        <section className="cs-ed__identity" aria-labelledby="cs-ed-identity-title">
+          <div className="cs-ed__container cs-ed__container--wide">
+            <h2 id="cs-ed-identity-title" className="cs-ed__section-heading">
+              The identity <span className="cs-ed__accent">in use</span>
+            </h2>
+            <figure className="cs-ed__mockup">
+              <img
+                src={imageFor(mockupImagePage)}
+                alt={`${selectedStudy.client} brand identity in use`}
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </section>
+      )}
+
+      {isDetailPage && (
+        <nav className="cs-ed__project-nav" aria-label="Previous and next projects">
+          <div className="cs-ed__container cs-ed__container--wide">
+            <Link className="cs-ed__project-nav-link" to={`/case-studies/${previousStudy.routeSlug || previousStudy.slug}`}>
+              <span><ArrowLeft aria-hidden="true" /> Previous project</span>
+              <strong>{previousStudy.client}</strong>
+            </Link>
+            <Link className="cs-ed__project-nav-link cs-ed__project-nav-link--next" to={`/case-studies/${nextStudy.routeSlug || nextStudy.slug}`}>
+              <span>Next project <ArrowRight aria-hidden="true" /></span>
+              <strong>{nextStudy.client}</strong>
+            </Link>
+          </div>
+        </nav>
+      )}
+
+      {/* 6. Explore more case studies: horizontal project gallery */}
+      <section className="cs-ed__more" aria-labelledby="cs-ed-more-title">
+        <div className="cs-ed__container cs-ed__container--wide">
+          <header className="cs-ed__gallery-header">
+            <div className="cs-ed__gallery-heading">
+              <p className="cs-ed__gallery-label">Our selected work</p>
+              <h2 id="cs-ed-more-title" className="cs-ed__section-heading">
+                Explore more <span className="cs-ed__accent">case studies</span>
+              </h2>
+              <p className="cs-ed__gallery-intro">
+                A closer look at identities, campaigns and work built for ambitious brands.
+              </p>
+            </div>
+            <div className="cs-ed__gallery-controls" aria-label="Project gallery controls">
+              <button
+                className="cs-ed__gallery-arrow"
+                type="button"
+                aria-label="Previous projects"
+                onClick={() => moveGallery(-1)}
+                disabled={galleryEdges.start}
+              >
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <button
+                className="cs-ed__gallery-arrow"
+                type="button"
+                aria-label="Next projects"
+                onClick={() => moveGallery(1)}
+                disabled={galleryEdges.end}
+              >
+                <ArrowRight aria-hidden="true" />
               </button>
             </div>
-          )}
-          <section className="closing-cta cs-closing-cta" aria-label="Book a discovery call">
-            <div className="closing-cta__copy">
-              <h2>Want results like this?</h2>
-              <p>Book a free 20-minute discovery call.</p>
-            </div>
-            <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
-          </section>
-        </section>
-      </div>
+          </header>
+          <div className="cs-ed__gallery-viewport">
+            <ul
+              className="cs-ed__gallery-track"
+              ref={galleryRef}
+              aria-label="More case studies"
+              onWheel={handleGalleryWheel}
+              onPointerDown={startGalleryDrag}
+              onClickCapture={preventDraggedLinkClick}
+            >
+              {moreStudies.map((item, index) => (
+                <li className="cs-ed__project" key={item.slug} style={{ '--card-index': index }}>
+                  <Link className="cs-ed__project-link" to={`/case-studies/${item.routeSlug || item.slug}`}>
+                    <span className="cs-ed__project-image-wrap">
+                      <img
+                        className="cs-ed__project-image"
+                        src={imageFor(item.galleryPages?.[0] || item.page)}
+                        alt={`${item.client} ${item.project} project preview`}
+                        loading="lazy"
+                      />
+                      <span className="cs-ed__project-number">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="cs-ed__project-open" aria-hidden="true">
+                        <ArrowRight />
+                      </span>
+                    </span>
+                    <span className="cs-ed__project-copy">
+                      <span className="cs-ed__project-title">{item.client}</span>
+                      <span className="cs-ed__project-category">{item.project}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Full-width navy booking band */}
+      <section className="closing-cta about-process__cta" aria-label="Book a discovery call">
+        <div className="closing-cta__copy">
+          <h2>Let’s build a brand that shines</h2>
+          <p>Book a free 20-minute discovery call</p>
+        </div>
+        <Link className="closing-cta__button" to="/contact">Book a Free Call</Link>
+      </section>
     </main>
   );
 }

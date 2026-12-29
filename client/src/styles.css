@@ -20834,6 +20834,155 @@ body,
   }
 }
 
+/* Keep the home hero content fully visible on narrow screens. */
+@media (max-width: 760px) {
+  #root main.site-shell .home-hero-top {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 24px var(--page-pad) 28px !important;
+    overflow: visible !important;
+  }
+
+  #root main.site-shell .home-hero-copy {
+    display: block !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #root main.site-shell .home-hero-copy__eyebrow,
+  #root main.site-shell .home-hero-copy h1,
+  #root main.site-shell .home-hero-copy > p,
+  #root main.site-shell .home-hero-copy__actions,
+  #root main.site-shell .home-hero-copy__specialties {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-inline: 0 !important;
+  }
+
+  #root main.site-shell .home-hero-copy h1 {
+    margin: 12px 0 !important;
+  }
+
+  #root main.site-shell .home-hero-copy > p {
+    margin: 0 !important;
+  }
+
+  #root main.site-shell .home-hero-art-collage {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 0 !important;
+    width: min(62%, 300px) !important;
+    height: 210px !important;
+    opacity: 0.22 !important;
+  }
+
+  #root main.site-shell .home-hero-copy__actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    margin-top: 18px !important;
+  }
+
+  #root main.site-shell .home-hero-copy__actions > .button {
+    justify-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 44px !important;
+    height: auto !important;
+    padding: 11px 16px !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+
+  #root main.site-shell .home-hero-copy__specialties {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 8px 16px !important;
+    margin: 16px 0 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  #root main.site-shell .home-hero-copy__specialties span {
+    font-size: 12px !important;
+    white-space: normal !important;
+  }
+}
+
+/* Keep the Services hero copy clear of its artwork on mobile. */
+@media (max-width: 640px) {
+  #root main.services-page .services-hero {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 30px 16px 220px !important;
+    overflow: hidden !important;
+  }
+
+  #root main.services-page .services-hero__copy {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  #root main.services-page .services-hero h2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 14px 0 12px !important;
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.04em !important;
+    overflow-wrap: normal !important;
+  }
+
+  #root main.services-page .services-hero__copy p {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    white-space: normal !important;
+  }
+
+  #root main.services-page .services-hero__copy p br {
+    display: none !important;
+  }
+
+  #root main.services-page .services-hero__art {
+    inset: auto 0 0 !important;
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: cover !important;
+    object-position: right bottom !important;
+  }
+
+  #root main.services-page .services-hero::after {
+    z-index: 1 !important;
+    background: linear-gradient(
+      180deg,
+      rgba(244, 249, 252, 0.99) 0%,
+      rgba(244, 249, 252, 0.98) 48%,
+      rgba(244, 249, 252, 0.78) 66%,
+      rgba(244, 249, 252, 0.12) 100%
+    ) !important;
+  }
+}
+
 /* ---- 1. Home Page ---- */
 #root main.site-shell .home-hero-bottom {
   padding-top: var(--section-space) !important;
@@ -21693,4 +21842,182 @@ body,
   z-index: 2;
 }
 
+/* About page: four step horizontal highlight timeline. */
+#root main.about-page .about-highlights {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+  width: min(var(--container-max), calc(100% - 2 * var(--page-pad))) !important;
+  margin-inline: auto !important;
+  padding: 22px 16px 24px !important;
+  border: 1px solid #c6e5ea !important;
+  border-top: 3px solid #14bfd6 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, #fbfefe 0%, #f1f9fa 60%, #e8f5f7 100%) !important;
+  box-shadow: 0 12px 28px rgba(7, 29, 44, 0.08), 0 3px 10px rgba(8, 126, 160, 0.06) !important;
+}
+
+#root main.about-page .about-highlights::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 75px !important;
+  left: 12.5% !important;
+  right: 12.5% !important;
+  border-top: 2px dashed rgba(20, 191, 214, 0.56) !important;
+}
+
+#root main.about-page .about-highlight {
+  position: relative !important;
+  display: grid !important;
+  grid-template-rows: auto 56px auto auto !important;
+  justify-items: center !important;
+  align-content: start !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  text-align: center !important;
+}
+
+#root main.about-page .about-highlight__step {
+  color: #0aa9c0 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.13em !important;
+  line-height: 1.2 !important;
+}
+
+#root main.about-page .about-highlight__icon {
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 52px !important;
+  height: 52px !important;
+  border: 4px solid #f7fcfd !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, #1bc9dc, #079cb9) !important;
+  box-shadow: 0 4px 12px rgba(8, 160, 185, 0.2) !important;
+}
+
+#root main.about-page .about-highlight__icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke-width: 1.9 !important;
+}
+
+#root main.about-page .about-highlight strong {
+  max-width: 235px !important;
+  color: #112b3c !important;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.02em !important;
+  white-space: normal !important;
+}
+
+#root main.about-page .about-highlight small {
+  color: #617380 !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 760px) {
+  #root main.about-page .about-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 24px !important;
+    padding: 20px 12px 22px !important;
+  }
+
+  #root main.about-page .about-highlights::before {
+    content: none !important;
+  }
+
+  #root main.about-page .about-highlight {
+    padding-inline: 8px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  #root main.about-page .about-highlights {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 18px !important;
+  }
+
+  #root main.about-page .about-highlight {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Align all timeline titles and subtitles to shared rows. */
+#root main.about-page .about-highlight {
+  grid-template-rows: auto 56px 44px minmax(36px, auto) !important;
+  align-items: start !important;
+}
+
+#root main.about-page .about-highlight strong {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+}
+
+#root main.about-page .about-highlight small {
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* Reduce the vertical footprint of the About timeline. */
+#root main.about-page .about-highlights {
+  padding-top: 14px !important;
+  padding-bottom: 16px !important;
+}
+
+#root main.about-page .about-highlights::before {
+  top: 61px !important;
+}
+
+#root main.about-page .about-highlight {
+  grid-template-rows: auto 44px 36px minmax(24px, auto) !important;
+  gap: 5px !important;
+}
+
+#root main.about-page .about-highlight__icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-width: 3px !important;
+}
+
+#root main.about-page .about-highlight__icon svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+#root main.about-page .about-highlight strong {
+  min-height: 36px !important;
+  font-size: 15px !important;
+}
+
+#root main.about-page .about-highlight small {
+  font-size: 12px !important;
+}
+
+/* Case study hero text colors matched to the site's navy/slate typography. */
+#root main.cs-ed .cs-ed__eyebrow,
+#root main.cs-ed .cs-ed__eyebrow span,
+#root main.cs-ed .cs-ed__title,
+#root main.cs-ed .cs-ed__project-type,
+#root main.cs-ed .cs-ed__lead,
+#root main.cs-ed .cs-ed__tags li,
+#root main.cs-ed .cs-ed__back-link {
+  color: #102436 !important;
+}
 

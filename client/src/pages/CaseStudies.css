@@ -1105,3 +1105,687 @@
     transition: none;
   }
 }
+
+/* S.T. Solutions: deliverables-focused case study presentation. */
+#root main.cs-ed--showcase .cs-ed__hero {
+  padding: clamp(42px, 4.5vw, 68px) 0 38px !important;
+  background: linear-gradient(110deg, #0e5e72 0%, #075367 54%, #053b47 100%) !important;
+  color: #fff !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__eyebrow {
+  margin-bottom: 14px !important;
+  color: #63e4f6 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__title {
+  margin-bottom: 10px !important;
+  color: #fff !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__project-type {
+  margin: 0 0 8px !important;
+  color: #fff !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__lead {
+  max-width: 800px !important;
+  margin-bottom: 18px !important;
+  color: #e4f6f8 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags {
+  gap: 8px !important;
+  margin-bottom: 20px !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li {
+  padding: 7px 12px !important;
+  border: 1px solid rgba(173, 239, 247, 0.54) !important;
+  border-radius: 999px !important;
+  color: #e9fbff !important;
+  background: rgba(2, 35, 44, 0.15) !important;
+  letter-spacing: 0.06em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li + li::before {
+  display: none !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  padding-top: 15px;
+  border-top: 1px solid rgba(206, 242, 246, 0.26);
+  color: #e4f6f8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata span + span {
+  margin-left: 18px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(206, 242, 246, 0.32);
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata strong {
+  color: #fff;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals {
+  padding: 34px 0 28px;
+  background: linear-gradient(180deg, #f7fcfd 0%, #edf8fa 100%);
+  border-bottom: 1px solid #d8ebef;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-header,
+#root main.cs-ed--showcase .cs-ed__visuals-heading {
+  display: flex;
+  align-items: center;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-header {
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-heading {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-header .cs-ed__section-heading {
+  margin: 0 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-count {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #087f98;
+  background: #d8f1f5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-swipe {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid #c7dfe5;
+  border-radius: 999px;
+  color: #17384b;
+  background: rgba(255, 255, 255, 0.76);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-stage {
+  position: relative;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-track {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+#root main.cs-ed--showcase .cs-ed__visual-slide {
+  position: relative;
+  flex: 0 0 62%;
+  min-width: 0;
+  aspect-ratio: 1.9 / 1;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(16, 77, 94, 0.12);
+  border-radius: 16px;
+  background: #081c2c;
+  box-shadow: 0 12px 26px rgba(8, 52, 67, 0.12);
+  scroll-snap-align: start;
+}
+
+#root main.cs-ed--showcase .cs-ed__visual-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+
+#root main.cs-ed--showcase .cs-ed__visual-slide figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  max-width: calc(100% - 28px);
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: #17384b;
+  background: rgba(244, 250, 252, 0.92);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+#root main.cs-ed--showcase .cs-ed__visual-slide figcaption span {
+  color: #087f98;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #0eabc2;
+  box-shadow: 0 5px 14px rgba(8, 84, 102, 0.2);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-arrow:disabled {
+  color: #0d8298;
+  background: #fff;
+  opacity: 0.88;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-arrow--previous { left: -18px; }
+#root main.cs-ed--showcase .cs-ed__visuals-arrow--next { right: -18px; }
+
+#root main.cs-ed--showcase .cs-ed__visuals-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-progress,
+#root main.cs-ed--showcase .cs-ed__visuals-hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #54717e;
+  font-size: 11px;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-progress-track {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #cfdee2;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-progress-track i {
+  display: block;
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background: #0eabc2;
+  transition: transform 220ms ease;
+}
+
+#root main.cs-ed--showcase .cs-ed__visuals-hint svg {
+  width: 15px;
+  height: 15px;
+  color: #0a8299;
+}
+
+@media (max-width: 760px) {
+  #root main.cs-ed--showcase .cs-ed__hero {
+    padding: 36px 0 28px !important;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__metadata {
+    display: grid;
+    gap: 8px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__metadata span + span {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visuals {
+    padding: 28px 0 24px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visuals-header {
+    align-items: flex-start;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visuals-swipe {
+    display: none;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visuals-track {
+    gap: 14px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visual-slide {
+    flex-basis: 84%;
+    aspect-ratio: 1.55 / 1;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__visuals-arrow--previous { left: -10px; }
+  #root main.cs-ed--showcase .cs-ed__visuals-arrow--next { right: -10px; }
+
+  #root main.cs-ed--showcase .cs-ed__visuals-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* Responsive two-column "From brief to brand" phase overview. */
+#root main.cs-ed--showcase .cs-ed__brief {
+  padding: clamp(38px, 5vw, 64px) 0 !important;
+  background: #f6fafc !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-header {
+  margin-bottom: 24px;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-header .cs-ed__section-heading {
+  margin: 0 0 6px !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-header > p {
+  margin: 0 !important;
+  color: #617481;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary {
+  position: relative;
+  padding: 4px 0 4px 30px;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 13px;
+  min-height: 56px;
+  background: linear-gradient(180deg, #11c1d8, #0a94b2);
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 6px !important;
+  color: #102436 !important;
+  font-size: clamp(25px, 3vw, 36px) !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.035em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary h3 span {
+  color: #102436;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary p {
+  max-width: 270px;
+  margin: 0 !important;
+  color: #586c79 !important;
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__rows {
+  border-top: 0 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__row {
+  display: grid !important;
+  grid-template-columns: 44px minmax(120px, 0.68fr) minmax(0, 1.5fr) !important;
+  align-items: center !important;
+  gap: 10px 14px !important;
+  padding: 11px 0 !important;
+  border-bottom: 1px solid rgba(8, 28, 44, 0.1) !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-marker {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  width: 38px;
+  height: 42px;
+  border: 1px solid #d9e9ee;
+  border-radius: 50%;
+  color: #0c8ea8;
+  background: #f0f8fa;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-marker svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-marker small {
+  color: #0b7e98;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-title {
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.3 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-text {
+  max-width: none !important;
+  font-size: 12px !important;
+  line-height: 1.48 !important;
+}
+
+@media (max-width: 760px) {
+  #root main.cs-ed--showcase .cs-ed__brief-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__brief-summary {
+    padding-left: 24px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__brief-summary::before {
+    width: 9px;
+    min-height: 48px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__row {
+    grid-template-columns: 42px minmax(0, 0.65fr) minmax(0, 1.35fr) !important;
+    gap: 8px 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #root main.cs-ed--showcase .cs-ed__brief-header {
+    margin-bottom: 18px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__brief-layout {
+    gap: 18px;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__row {
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 4px 12px !important;
+    padding: 12px 0 !important;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__row-marker {
+    grid-row: span 2;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__row-title,
+  #root main.cs-ed--showcase .cs-ed__row-text {
+    grid-column: 2;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__row-text {
+    font-size: 13px !important;
+  }
+}
+
+/* Match the case study hero artwork and typography to the Videos hero. */
+#root main.cs-ed--showcase .cs-ed__hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: clamp(300px, 26vw, 380px) !important;
+  padding: clamp(42px, 5vw, 70px) 0 54px !important;
+  background-color: #f4f9fc !important;
+  background-image:
+    linear-gradient(90deg, rgba(244, 249, 252, 0.97) 0%, rgba(244, 249, 252, 0.9) 42%, rgba(244, 249, 252, 0.42) 68%, rgba(244, 249, 252, 0.08) 100%),
+    url('../assets/videohero_clean.png') !important;
+  background-position: center, right center !important;
+  background-size: cover, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  color: #0b1b33 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  height: 44px !important;
+  background: linear-gradient(180deg, rgba(247, 252, 253, 0) 0%, #f7fcfd 100%) !important;
+  pointer-events: none !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__hero > .cs-ed__container {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__eyebrow {
+  margin-bottom: 14px !important;
+  color: #0b9fbd !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.14em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__title {
+  max-width: 860px !important;
+  margin: 0 0 10px !important;
+  color: #0b1b33 !important;
+  font-size: clamp(36px, 4.4vw, 62px) !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__project-type {
+  margin: 0 0 8px !important;
+  color: #243b50 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__lead {
+  max-width: 560px !important;
+  margin: 0 0 16px !important;
+  color: #55657a !important;
+  font-size: clamp(14.5px, 1.15vw, 17px) !important;
+  font-weight: 400 !important;
+  line-height: 1.58 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags {
+  margin-bottom: 18px !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li {
+  border-color: rgba(11, 159, 189, 0.4) !important;
+  color: #145064 !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata {
+  border-color: rgba(18, 80, 101, 0.2) !important;
+  color: #55657a !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata strong {
+  color: #243b50 !important;
+}
+
+@media (max-width: 640px) {
+  #root main.cs-ed--showcase .cs-ed__hero {
+    min-height: 0 !important;
+    padding: 36px 0 42px !important;
+    background-image:
+      linear-gradient(90deg, rgba(244, 249, 252, 0.96) 0%, rgba(244, 249, 252, 0.88) 62%, rgba(244, 249, 252, 0.62) 100%),
+      url('../assets/videohero_clean.png') !important;
+    background-position: center, right center !important;
+    background-size: cover, cover !important;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__title {
+    max-width: 100% !important;
+    font-size: clamp(32px, 9vw, 42px) !important;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__lead {
+    max-width: 100% !important;
+  }
+}
+
+/* Keep hero project labels understated and remove the metadata divider. */
+#root main.cs-ed--showcase .cs-ed__tags {
+  gap: 12px !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #145064 !important;
+  background: transparent !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.09em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li + li::before {
+  display: inline-block !important;
+  content: "•" !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 12px 0 0 !important;
+  border-radius: 0 !important;
+  color: #11abc3 !important;
+  background: transparent !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__metadata {
+  margin-top: 4px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+@media (max-width: 760px) {
+  #root main.cs-ed--showcase .cs-ed__metadata span + span {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+
+  #root main.cs-ed--showcase .cs-ed__metadata span + span::before {
+    display: none !important;
+  }
+}
+
+/* Match the case study typography scale and ink colors used on the About page. */
+#root main.cs-ed--showcase {
+  font-family: 'Manrope', Arial, sans-serif !important;
+  color: #102436 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__title {
+  font-size: var(--type-hero-h1) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.048em !important;
+  color: #0a1d2b !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__eyebrow {
+  font-size: var(--type-label) !important;
+  letter-spacing: 0.07em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__project-type {
+  font-size: var(--type-body) !important;
+  line-height: 1.58 !important;
+  color: #243b50 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__lead,
+#root main.cs-ed--showcase .cs-ed__row-text {
+  font-size: var(--type-body) !important;
+  line-height: 1.58 !important;
+  color: #405466 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__tags li {
+  font-size: var(--type-label) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__row-title {
+  font-size: var(--type-card-h3) !important;
+  font-weight: 700 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.025em !important;
+  color: #102436 !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary h3 {
+  color: #102436 !important;
+  letter-spacing: -0.038em !important;
+}
+
+#root main.cs-ed--showcase .cs-ed__brief-summary p {
+  font-size: var(--type-body) !important;
+  line-height: 1.58 !important;
+  color: #405466 !important;
+}

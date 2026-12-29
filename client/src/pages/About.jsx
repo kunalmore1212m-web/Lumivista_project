@@ -5,10 +5,10 @@ import { Lightbulb, Orbit, BriefcaseBusiness, TrendingUp, Sprout, Paintbrush, He
 import { Card, CardBody } from '../components/ui/mors-card';
 
 const highlights = [
-  { icon: Lightbulb, text: <>Creative<br />Brand Thinking</> },
-  { icon: Orbit, text: <>Multi-Industry<br />Experience</> },
-  { icon: BriefcaseBusiness, text: <>Design + Marketing<br />Under One Roof</> },
-  { icon: TrendingUp, text: <>Growth<br />Focused Approach</> },
+  { icon: Lightbulb, title: 'Creative Brand Thinking', description: 'Strategic vision & identity' },
+  { icon: Orbit, title: 'Multi-Industry Experience', description: 'Cross-sector insights & agility' },
+  { icon: BriefcaseBusiness, title: 'Design + Marketing Under One Roof', description: 'Unified creative & strategy' },
+  { icon: TrendingUp, title: 'Growth Focused Approach', description: 'Measurable, scalable outcomes' },
 ];
 
 const reasons = [
@@ -124,11 +124,13 @@ export default function About() {
           </div>
         </section>
         <section className="about-highlights" aria-label="What makes Lumivista different">
-          {highlights.map(({ icon: Icon, text }) => (
-            <div className="about-highlight" key={Icon.displayName || Icon.name}>
+          {highlights.map(({ icon: Icon, title, description }, index) => (
+            <article className="about-highlight" key={title}>
+              <span className="about-highlight__step">STEP {String(index + 1).padStart(2, '0')}</span>
               <span className="about-highlight__icon"><Icon strokeWidth={1.8} /></span>
-              <strong>{text}</strong>
-            </div>
+              <strong>{title}</strong>
+              <small>{description}</small>
+            </article>
           ))}
         </section>
         <section className="about-why" aria-labelledby="about-why-title">

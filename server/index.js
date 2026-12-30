@@ -57,5 +57,5 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Lumivista contact API running on http://127.0.0.1:${PORT} (dual-email SMTP: admin + user)`);
+  console.log(`Lumivista contact API running on http://127.0.0.1:${PORT} (dual-email SMTP, hosted logo, no attachments)`);
 });

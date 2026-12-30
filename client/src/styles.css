@@ -20200,8 +20200,8 @@ body,
 #root .ct .ct-form textarea {
   box-sizing: border-box !important;
   width: 100% !important;
-  min-height: 42px !important;
-  height: 42px !important;
+  min-height: 44px !important;
+  height: 44px !important;
   padding: 0 12px 0 36px !important;
   border: 1px solid #d5dfe7 !important;
   border-radius: 8px !important;

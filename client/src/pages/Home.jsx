@@ -1,26 +1,21 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers3, Monitor, ChartNoAxesColumnIncreasing } from 'lucide-react';
 import hero1 from '../assets/Hero1.png';
 import hero2 from '../assets/Hero2.png';
-import logo from '../assets/logo.png';
 
 const featuredProjects = [
-  { name: 'Everra Cleantech', category: 'Branding · Corporate Identity', image: '/portfolio/everra-flyers.jpg', alt: 'Everra Cleantech branding and product flyer designs' },
-  { name: 'Pacific Solargy', category: 'Branding · Company Profile', image: '/portfolio/pacific-profile.jpg', alt: 'Pacific Solargy company profile and solar project designs' },
-  { name: 'DS Cables & Switchgear', category: 'Rebrand · Brand Identity', image: '/portfolio/ds-cables-switchgear.jpg', alt: 'DS Cables and Switchgear brand and product designs' },
-  { name: 'WudFactory', category: 'Packaging · Brand Design', image: '/portfolio/wudfactory.jpg', alt: 'WudFactory product packaging and branding' },
-  { name: 'S.I.T Solutions', category: 'Corporate Profile · Collateral', image: '/portfolio/shobhit-it-solutions.jpg', alt: 'S.I.T Solutions corporate profile and collateral' },
-  { name: 'Erfolge Energy', category: 'Brochure · Marketing Collateral', image: '/portfolio/erfolge-flyer.jpg', alt: 'Erfolge Energy brochure and marketing collateral' },
+  { page: 16, slug: 'everra-cleantech', name: 'Everra Cleantech', category: 'Logos & Identity', project: 'Brand Identity', alt: 'Everra Cleantech brand identity' },
+  { page: 13, slug: 'pacific-solargy', name: 'Pacific Solargy', category: 'Print & Collateral', project: 'Company Profile', alt: 'Pacific Solargy company profile' },
+  { page: 5, slug: 'ds-cables-switchgear', name: 'DS Cables & Switchgear', category: 'Logos & Identity', project: 'Brand Identity', alt: 'DS Cables & Switchgear brand identity' },
+  { page: 8, slug: 'wudfactory', name: 'WudFactory', category: 'Packaging', project: 'Sagwan Series Packaging', alt: 'WudFactory Sagwan Series packaging' },
+  { page: 3, slug: 'st-solutions', name: 'S.T. Solutions', category: 'Print & Collateral', project: 'Company Profile', alt: 'S.T. Solutions company profile' },
+  { page: 10, slug: 'erfolge-energy', name: 'Erfolge Energy', category: 'Print & Collateral', project: '4-Page Flyer', alt: 'Erfolge Energy 4-page flyer' },
 ];
 
-function Logo() {
-  return (
-    <a className="brand" href="#home" aria-label="Lumivista home">
-      <img className="brand__logo" src={logo} alt="Lumivista — Illuminate. Inspire. Impact." />
-    </a>
-  );
-}
+const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
+  eager: true,
+  import: 'default',
+});
 
 export default function App() {
   return (
@@ -80,12 +75,13 @@ export default function App() {
         </div>
         <div className="featured-work__grid">
           {featuredProjects.map((project) => (
-            <Link className="project-card" to="/contact" key={project.name} aria-label={`${project.name}: ${project.category}`}>
-              <img src={project.image} alt={project.alt} loading="lazy" />
+            <Link className="project-card" to={`/case-study/${project.slug}`} key={project.name} aria-label={`View ${project.name} case study`}>
+              <img src={projectImages[`../assets/work-projects/portfolio-${String(project.page).padStart(2, '0')}.jpg`]} alt={project.alt} loading="lazy" />
               <span className="project-card__shade" />
               <span className="project-card__details">
+                <small className="project-card__label">{project.category}</small>
                 <strong>{project.name}</strong>
-                <small>{project.category}</small>
+                <small className="project-card__title">{project.project}</small>
               </span>
               <span className="project-card__arrow" aria-hidden="true"><ArrowRight size={17} /></span>
             </Link>

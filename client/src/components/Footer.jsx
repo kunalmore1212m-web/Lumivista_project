@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import logo from "../assets/logo.png";
 
+const contactEmail = "rhitvikverma.1999@gmail.com";
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent("Enquiry from Lumivista website")}`;
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -38,17 +41,17 @@ function Footer() {
 
         <nav className="footer-column" aria-label="Services">
           <h2>Services</h2>
-          <Link to="/services">Branding &amp; Creative Design</Link>
-          <Link to="/services">Digital Marketing</Link>
-          <Link to="/services">Performance Marketing</Link>
-          <Link to="/services">Industrial Branding</Link>
+          <Link to="/work">Branding &amp; Creative Design</Link>
+          <Link to="/work">Digital Marketing</Link>
+          <Link to="/work">Performance Marketing</Link>
+          <Link to="/work">Industrial Branding</Link>
         </nav>
 
         <address className="footer-column footer-contact">
           <h2>Get in touch</h2>
           <a href="tel:+917710979446">+91 77109 79446</a>
-          <a href="mailto:rhitvikverma.1999@gmail.com?subject=Enquiry%20from%20Lumivista%20website">
-            rhitvikverma.1999@gmail.com
+          <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer">
+            {contactEmail}
           </a>
           <span>Nashik, Maharashtra, India</span>
         </address>

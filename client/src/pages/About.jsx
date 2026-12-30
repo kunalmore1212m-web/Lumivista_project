@@ -28,7 +28,11 @@ const processSteps = [
 ];
 
 function CountUp({ value, minDigits = 1 }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      ? value
+      : 0
+  ));
   const numberRef = useRef(null);
 
   useEffect(() => {
@@ -36,7 +40,6 @@ function CountUp({ value, minDigits = 1 }) {
     if (!node) return undefined;
 
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setCount(value);
       return undefined;
     }
 
@@ -137,7 +140,7 @@ export default function About() {
           <span className="about-why__eyebrow"><i /> WHY LUMIVISTA</span>
           <h2 id="about-why-title">Startup Energy, <span>Big Ideas</span></h2>
           <div className="about-why__grid">
-            {reasons.map(({ icon: Icon, title, description }, index) => (
+            {reasons.map(({ icon: Icon, title, description }) => (
               <Card as="article" className="about-why__card" elevation="raised" padding="md" key={title}>
                 <CardBody>
                   <span className="about-why__icon"><Icon strokeWidth={1.8} /></span>

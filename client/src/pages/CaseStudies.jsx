@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BadgeCheck, Building, ClipboardList, Lightbulb, MoveHorizontal, Target } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BadgeCheck, Building, ClipboardList, Lightbulb, Target } from 'lucide-react';
 import './CaseStudies.css';
 
 const projectImages = import.meta.glob('../assets/work-projects/portfolio-*.jpg', {
@@ -175,13 +175,15 @@ const studies = [
 ];
 
 export default function CaseStudies() {
+  const { slug } = useParams();
   const [galleryEdges, setGalleryEdges] = useState({ start: true, end: false });
-  const [visualIndex, setVisualIndex] = useState(0);
+  const [visualIndexState, setVisualIndexState] = useState({ slug, index: 0 });
+  const visualIndex = visualIndexState.slug === slug ? visualIndexState.index : 0;
+  const setVisualIndex = (index) => setVisualIndexState({ slug, index });
   const galleryRef = useRef(null);
   const dragRef = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 });
   const visualCarouselRef = useRef(null);
   const visualDragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
-  const { slug } = useParams();
 
   const defaultStudy = studies.find((item) => item.slug === 'everra-cleantech');
   const selectedStudy = studies.find((item) => item.slug === slug || item.routeSlug === slug) || defaultStudy;
@@ -199,10 +201,6 @@ export default function CaseStudies() {
       ? (index === 0 ? 'Company Profile Brochure' : 'Letterhead & Envelope')
       : (index === 0 ? selectedStudy.project : selectedStudy.tags?.[index] || `Project Visual ${index + 1}`),
   }));
-  const deliverables = selectedStudy.slug === 'st-solutions'
-    ? 'Company Profile, Letterhead & Envelope'
-    : selectedStudy.project;
-
   const sections = selectedStudy.detail
     ? [
         { title: 'Client overview', text: selectedStudy.detail.overview },
@@ -316,6 +314,18 @@ export default function CaseStudies() {
     }
   };
 
+  const moveVisualDrag = (event) => {
+    const drag = visualDragRef.current;
+    const rail = visualCarouselRef.current;
+    if (!drag.active || !rail) return;
+    rail.scrollLeft = drag.scrollLeft - (event.clientX - drag.startX);
+  };
+
+  const stopVisualDrag = () => {
+    visualDragRef.current.active = false;
+    visualCarouselRef.current?.classList.remove('is-dragging');
+  };
+
   useEffect(() => {
     const handlePointerMove = (event) => {
       moveGalleryDrag(event);
@@ -359,8 +369,21 @@ export default function CaseStudies() {
     const rail = visualCarouselRef.current;
     if (!rail) return;
     const slides = [...rail.querySelectorAll('.cs-ed__visual-slide')];
-    const nextIndex = Math.max(0, Math.min(slides.length - 1, visualIndex + direction));
-    slides[nextIndex]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    if (!slides.length) return;
+    const nextIndex = (visualIndex + direction + slides.length) % slides.length;
+    const slide = slides[nextIndex];
+    const targetLeft = rail.scrollLeft + slide.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    setVisualIndex(nextIndex);
+    rail.scrollTo({ left: targetLeft, top: 0, behavior: 'smooth' });
+  };
+
+  const goToVisual = (index) => {
+    const rail = visualCarouselRef.current;
+    const slide = rail?.querySelectorAll('.cs-ed__visual-slide')[index];
+    if (!rail || !slide) return;
+    const targetLeft = rail.scrollLeft + slide.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    setVisualIndex(index);
+    rail.scrollTo({ left: targetLeft, top: 0, behavior: 'smooth' });
   };
 
   const updateVisualIndex = (event) => {
@@ -383,22 +406,15 @@ export default function CaseStudies() {
     rail.classList.add('is-dragging');
   };
 
-  const moveVisualDrag = (event) => {
-    const drag = visualDragRef.current;
-    const rail = visualCarouselRef.current;
-    if (!drag.active || !rail) return;
-    rail.scrollLeft = drag.scrollLeft - (event.clientX - drag.startX);
-  };
-
-  const stopVisualDrag = () => {
-    visualDragRef.current.active = false;
-    visualCarouselRef.current?.classList.remove('is-dragging');
-  };
-
   useEffect(() => {
-    setVisualIndex(0);
     if (visualCarouselRef.current) visualCarouselRef.current.scrollLeft = 0;
   }, [slug]);
+
+  useEffect(() => {
+    if (visualItems.length < 2) return undefined;
+    const timer = window.setInterval(() => moveVisualCarousel(1), 4500);
+    return () => window.clearInterval(timer);
+  }, [slug, visualIndex, visualItems.length]);
 
   useLayoutEffect(() => {
     document.documentElement.scrollTop = 0;
@@ -416,8 +432,6 @@ export default function CaseStudies() {
           <h1 id="cs-ed-title" className="cs-ed__title">
             {selectedStudy.client}
           </h1>
-          <p className="cs-ed__project-type">{selectedStudy.project}</p>
-          <p className="cs-ed__lead">{selectedStudy.tagline}</p>
           {selectedStudy.tags?.length > 0 && (
             <ul className="cs-ed__tags" aria-label="Services provided">
               {selectedStudy.tags.map((tag) => (
@@ -425,11 +439,6 @@ export default function CaseStudies() {
               ))}
             </ul>
           )}
-          <div className="cs-ed__metadata" aria-label="Project details">
-            <span><strong>Client:</strong> {selectedStudy.client}</span>
-            <span><strong>Category:</strong> {selectedStudy.category}</span>
-            <span><strong>Deliverables:</strong> {deliverables}</span>
-          </div>
         </div>
       </section>
 
@@ -440,11 +449,7 @@ export default function CaseStudies() {
                 <h2 id="cs-ed-visuals-title" className="cs-ed__section-heading">
                   Project <span className="cs-ed__accent">visuals</span>
                 </h2>
-                <span className="cs-ed__visuals-count">• SWIPE TO EXPLORE • 0{visualIndex + 1} / 02</span>
               </div>
-              <button className="cs-ed__visuals-swipe" type="button" onClick={() => moveVisualCarousel(1)}>
-                &lt; Swipe to Explore &gt;
-              </button>
             </header>
             <div className="cs-ed__visuals-stage">
               <button
@@ -452,7 +457,6 @@ export default function CaseStudies() {
                 type="button"
                 aria-label="Previous deliverable"
                 onClick={() => moveVisualCarousel(-1)}
-                disabled={visualIndex === 0}
               >
                 <ArrowLeft aria-hidden="true" />
               </button>
@@ -482,18 +486,23 @@ export default function CaseStudies() {
                 type="button"
                 aria-label="Next deliverable"
                 onClick={() => moveVisualCarousel(1)}
-                disabled={visualIndex >= visualItems.length - 1}
               >
                 <ArrowRight aria-hidden="true" />
               </button>
             </div>
             <footer className="cs-ed__visuals-footer">
-              <div className="cs-ed__visuals-progress" aria-label={`Deliverable ${visualIndex + 1} of ${visualItems.length}`}>
-                <span>01</span>
-                <span className="cs-ed__visuals-progress-track"><i style={{ transform: `translateX(${visualIndex * 100}%)` }} /></span>
-                <span>02</span>
+              <div className="cs-ed__visuals-pagination" role="group" aria-label="Choose a project visual">
+                {visualItems.map((item, index) => (
+                  <button
+                    className={`cs-ed__visual-page${visualIndex === index ? ' is-active' : ''}`}
+                    key={item.page}
+                    type="button"
+                    aria-label={`Show project visual ${index + 1}`}
+                    aria-pressed={visualIndex === index}
+                    onClick={() => goToVisual(index)}
+                  />
+                ))}
               </div>
-              <span className="cs-ed__visuals-hint"><MoveHorizontal aria-hidden="true" /> Swipe or drag to view deliverables</span>
             </footer>
           </div>
         </section>
@@ -519,7 +528,6 @@ export default function CaseStudies() {
                   <li className="cs-ed__row" key={title}>
                     <span className="cs-ed__row-marker">
                       <Icon aria-hidden="true" />
-                      <small>{String(index + 1).padStart(2, '0')}</small>
                     </span>
                     <h3 className="cs-ed__row-title">{title}</h3>
                     <p className="cs-ed__row-text">{text}</p>

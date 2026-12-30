@@ -9,6 +9,7 @@ import {
 
 const contactEmail = 'rhitvikverma.1999@gmail.com';
 const contactPhone = '+91 77109 79446';
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent('Enquiry from Lumivista website')}`;
 const apiBaseUrl = String(import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 const contactEndpoint = `${apiBaseUrl}/api/contact`;
 
@@ -172,7 +173,7 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a href={`mailto:${contactEmail}`}>
+                <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer">
                   <span className="ct-info__icon"><Mail aria-hidden="true" /></span>
                   <span className="ct-info__text"><small>EMAIL US</small><strong>{contactEmail}</strong></span>
                 </a>

@@ -1,22 +1,8 @@
 import nodemailer from 'nodemailer';
 
-const DEFAULT_LOGO_URL = 'https://lumivista-project.vercel.app/logo.png';
-
-function getLogoUrl() {
-  const configuredUrl = String(process.env.EMAIL_LOGO_URL || '').trim();
-  if (configuredUrl && /^https?:\/\//i.test(configuredUrl)) {
-    return configuredUrl;
-  }
-  const siteUrl = String(process.env.SITE_URL || '').trim().replace(/\/+$/, '');
-  if (siteUrl && /^https?:\/\//i.test(siteUrl)) {
-    return `${siteUrl}/logo.png`;
-  }
-  return DEFAULT_LOGO_URL;
-}
-
-const NAME_PATTERN = /^[A-Za-z\u00C0-\u024F\s]+$/;
+const NAME_PATTERN = /^[A-Za-z\u00C0-\u024F\s.'-]+$/;
 const EMAIL_PATTERN = /^[^\s@]+@(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z]{2,63}$/i;
-const PHONE_PATTERN = /^\d{10}$/;
+const PHONE_PATTERN = /^\+?[\d\s()-]{7,20}$/;
 
 let smtpTransporter;
 let smtpConnectionKey;
@@ -54,6 +40,7 @@ export function validateContactPayload(body) {
   const business = String(body?.business || '').trim();
   const email = String(body?.email || '').trim();
   const phone = String(body?.phone || '').trim();
+  const phoneDigits = phone.replace(/\D/g, '');
   const need = String(body?.need || '').trim();
   const description = String(body?.description || '').trim();
 
@@ -61,16 +48,14 @@ export function validateContactPayload(body) {
     errors.name = 'Please enter your name.';
   } else if (!NAME_PATTERN.test(name)) {
     errors.name = 'Name can only contain letters and spaces.';
-  } else if (name.replace(/\s+/g, '').length < 2) {
+  } else if (name.replace(/[^A-Za-z\u00C0-\u024F]/g, '').length < 2) {
     errors.name = 'Please enter at least 2 letters.';
   } else if (name.length > 60) {
     errors.name = 'Name must be 60 characters or fewer.';
   }
 
-  if (!business) {
-    errors.business = 'Please enter your business / company name.';
-  } else if (business.length < 2) {
-    errors.business = 'Business name must be at least 2 characters.';
+  if (business && business.length < 2) {
+    errors.business = 'Enter at least 2 characters or leave blank.';
   } else if (business.length > 100) {
     errors.business = 'Business name must be 100 characters or fewer.';
   }
@@ -83,8 +68,8 @@ export function validateContactPayload(body) {
 
   if (!phone) {
     errors.phone = 'Please enter your phone number.';
-  } else if (!PHONE_PATTERN.test(phone)) {
-    errors.phone = 'Phone number must be exactly 10 digits.';
+  } else if (!PHONE_PATTERN.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+    errors.phone = 'Enter a valid 10-digit phone number.';
   }
 
   if (!need) {
@@ -93,9 +78,7 @@ export function validateContactPayload(body) {
     errors.need = 'Please select a valid service.';
   }
 
-  if (!description) {
-    errors.description = 'Please tell us about your project.';
-  } else if (description.length > 1000) {
+  if (description.length > 1000) {
     errors.description = 'Message must be 1000 characters or fewer.';
   }
 
@@ -149,7 +132,7 @@ function getTransporter(config) {
   return smtpTransporter;
 }
 
-function buildAdminEmail(data, submittedAt, logoSrc = DEFAULT_LOGO_URL) {
+function buildAdminEmail(data, submittedAt) {
   const companyDisplay = data.business || 'Not provided';
   const messageDisplay = data.description || 'Not provided';
 
@@ -169,63 +152,61 @@ function buildAdminEmail(data, submittedAt, logoSrc = DEFAULT_LOGO_URL) {
   ].join('\n');
 
   const html = `
-    <div style="margin:0;padding:24px 12px;background:#eef5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#102030;">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d9e6ee;border-radius:14px;overflow:hidden;border-collapse:separate;">
-        <tr>
-          <td style="background-color:#062336;background-image:linear-gradient(108deg,#041724 0%,#062c42 46%,#046885 82%,#01809e 100%);padding:20px 28px 22px;color:#ffffff;">
-            <img src="${logoSrc}" alt="Lumivista" width="132" style="display:block;width:132px;max-width:100%;height:auto;border:0;margin:0 0 12px;" />
-            <h2 style="margin:0;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;color:#ffffff;">New Consultation Request</h2>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:26px 28px 28px;">
-            <p style="margin:0 0 18px;font-size:14.5px;line-height:1.55;color:#2e3f4f;">You have received a new consultation request from <strong>${escapeHtml(data.name)}</strong>.</p>
-            <p style="margin:0 0 12px;font-size:14px;line-height:1.4;font-weight:700;color:#084b63;">Submitted inquiry details:</p>
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;width:136px;border-bottom:1px solid #e6eef2;vertical-align:top;">Name</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.name)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Company</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(companyDisplay)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Email</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">
-                  <a href="mailto:${escapeHtml(data.email)}" style="color:#102030;text-decoration:none;">${escapeHtml(data.email)}</a>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Phone</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">
-                  <a href="tel:${escapeHtml(data.phone.replace(/\s+/g, ''))}" style="color:#102030;text-decoration:none;">${escapeHtml(data.phone)}</a>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Service</td>
-                <td style="padding:11px 0;color:#084b63;font-weight:700;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.need)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Submitted On</td>
-                <td style="padding:11px 0;color:#3d5060;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(submittedAt)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;vertical-align:top;">Message</td>
-                <td style="padding:11px 0;color:#2e3f4f;white-space:pre-wrap;vertical-align:top;">${escapeHtml(messageDisplay)}</td>
-              </tr>
-            </table>
-            <p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#6c7a89;">Click <strong style="color:#102030;">Reply</strong> to respond directly to ${escapeHtml(data.name)}.</p>
-          </td>
-        </tr>
-      </table>
+    <div style="margin:0;padding:24px;background:#f4f9fc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#102030;">
+      <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d9e6ee;border-radius:14px;overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#071d2c 0%,#0b4a66 60%,#007a9c 100%);padding:22px 26px;color:#ffffff;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7de6f5;">LumiVista Website Inquiry</p>
+          <h2 style="margin:0;font-size:21px;line-height:1.25;font-weight:700;">New Consultation Request</h2>
+        </div>
+        <div style="padding:24px 26px;">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;width:150px;border-bottom:1px solid #edf3f7;vertical-align:top;">Name</td>
+              <td style="padding:10px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.name)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Company Name</td>
+              <td style="padding:10px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(companyDisplay)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Email Address</td>
+              <td style="padding:10px 0;border-bottom:1px solid #edf3f7;vertical-align:top;">
+                <a href="mailto:${escapeHtml(data.email)}" style="color:#007a9c;text-decoration:none;font-weight:600;">${escapeHtml(data.email)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Phone Number</td>
+              <td style="padding:10px 0;border-bottom:1px solid #edf3f7;vertical-align:top;">
+                <a href="tel:${escapeHtml(data.phone.replace(/\s+/g, ''))}" style="color:#102030;text-decoration:none;">${escapeHtml(data.phone)}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Service</td>
+              <td style="padding:10px 0;color:#0b4a66;font-weight:700;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.need)}</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px 10px 0;color:#5b6d7e;font-weight:600;vertical-align:top;">Submitted On</td>
+              <td style="padding:10px 0;color:#4a5d6e;vertical-align:top;">${escapeHtml(submittedAt)}</td>
+            </tr>
+          </table>
+
+          <div style="margin-top:20px;padding:16px 18px;background:#f4f9fc;border-left:3px solid #0bbbdc;border-radius:8px;">
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0b4a66;">Message</p>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#1a2e40;white-space:pre-wrap;">${escapeHtml(messageDisplay)}</p>
+          </div>
+
+          <p style="margin:18px 0 0;font-size:12px;color:#6c7f91;">
+            Click <strong>Reply</strong> to respond directly to ${escapeHtml(data.name)} (${escapeHtml(data.email)}).
+          </p>
+        </div>
+      </div>
     </div>
   `;
 
   return { text, html };
 }
 
-function buildUserConfirmationEmail(data, logoSrc = DEFAULT_LOGO_URL) {
+function buildUserConfirmationEmail(data) {
   const companyDisplay = data.business || 'Not provided';
   const messageDisplay = data.description || 'Not provided';
 
@@ -251,50 +232,46 @@ function buildUserConfirmationEmail(data, logoSrc = DEFAULT_LOGO_URL) {
   ].join('\n');
 
   const html = `
-    <div style="margin:0;padding:24px 12px;background:#eef5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#102030;">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d9e6ee;border-radius:14px;overflow:hidden;border-collapse:separate;">
-        <tr>
-          <td style="background-color:#062336;background-image:linear-gradient(108deg,#041724 0%,#062c42 46%,#046885 82%,#01809e 100%);padding:20px 28px 22px;color:#ffffff;">
-            <img src="${logoSrc}" alt="Lumivista" width="132" style="display:block;width:132px;max-width:100%;height:auto;border:0;margin:0 0 12px;" />
-            <h2 style="margin:0;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-0.01em;color:#ffffff;">Thank You for Contacting LumiVista</h2>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:26px 28px 30px;">
-            <p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#102030;">Hello ${escapeHtml(data.name)},</p>
-            <p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#2e3f4f;">Thank you for contacting LumiVista!</p>
-            <p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:#2e3f4f;">We have successfully received your consultation request.<br />Our team will contact you shortly.</p>
-            <p style="margin:0 0 12px;font-size:14px;line-height:1.4;font-weight:700;color:#084b63;">Here is a copy of your submitted details:</p>
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;width:136px;border-bottom:1px solid #e6eef2;vertical-align:top;">Name</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.name)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Company</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(companyDisplay)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Email</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.email)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Phone</td>
-                <td style="padding:11px 0;color:#102030;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.phone)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;border-bottom:1px solid #e6eef2;vertical-align:top;">Service</td>
-                <td style="padding:11px 0;color:#084b63;font-weight:700;border-bottom:1px solid #e6eef2;vertical-align:top;">${escapeHtml(data.need)}</td>
-              </tr>
-              <tr>
-                <td style="padding:11px 14px 11px 0;color:#6c7a89;font-weight:500;vertical-align:top;">Message</td>
-                <td style="padding:11px 0;color:#2e3f4f;white-space:pre-wrap;vertical-align:top;">${escapeHtml(messageDisplay)}</td>
-              </tr>
-            </table>
-            <p style="margin:24px 0 0;font-size:15px;line-height:1.55;color:#2e3f4f;">Thank you,<br /><strong style="color:#102030;">LumiVista Team</strong></p>
-          </td>
-        </tr>
-      </table>
+    <div style="margin:0;padding:24px;background:#f4f9fc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#102030;">
+      <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #d9e6ee;border-radius:14px;overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#071d2c 0%,#0b4a66 60%,#007a9c 100%);padding:22px 26px;color:#ffffff;">
+          <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7de6f5;">LumiVista</p>
+          <h2 style="margin:0;font-size:21px;line-height:1.25;font-weight:700;">Thank You for Contacting LumiVista</h2>
+        </div>
+        <div style="padding:24px 26px;">
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.6;">Hello ${escapeHtml(data.name)},</p>
+          <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#344a5c;">Thank you for contacting LumiVista!</p>
+          <p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#344a5c;">We have successfully received your consultation request.<br />Our team will contact you shortly.</p>
+          <p style="margin:0 0 12px;font-size:14px;font-weight:700;color:#0b4a66;">Here is a copy of your submitted details:</p>
+          <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;width:130px;border-bottom:1px solid #edf3f7;vertical-align:top;">Name</td>
+              <td style="padding:9px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.name)}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Company</td>
+              <td style="padding:9px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(companyDisplay)}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Email</td>
+              <td style="padding:9px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.email)}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Phone</td>
+              <td style="padding:9px 0;color:#102030;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.phone)}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;border-bottom:1px solid #edf3f7;vertical-align:top;">Service</td>
+              <td style="padding:9px 0;color:#0b4a66;font-weight:700;border-bottom:1px solid #edf3f7;vertical-align:top;">${escapeHtml(data.need)}</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 12px 9px 0;color:#5b6d7e;font-weight:600;vertical-align:top;">Message</td>
+              <td style="padding:9px 0;color:#344a5c;white-space:pre-wrap;vertical-align:top;">${escapeHtml(messageDisplay)}</td>
+            </tr>
+          </table>
+          <p style="margin:22px 0 0;font-size:14.5px;line-height:1.6;color:#344a5c;">Thank you,<br /><strong style="color:#102030;">LumiVista Team</strong></p>
+        </div>
+      </div>
     </div>
   `;
 
@@ -356,10 +333,8 @@ export async function processContactSubmission(rawBody) {
   const adminEmail = stripHeaderBreaks(config.adminEmail);
   const userEmail = stripHeaderBreaks(data.email);
 
-  const logoSrc = getLogoUrl();
-
-  const adminContent = buildAdminEmail(data, submittedAt, logoSrc);
-  const userContent = buildUserConfirmationEmail(data, logoSrc);
+  const adminContent = buildAdminEmail(data, submittedAt);
+  const userContent = buildUserConfirmationEmail(data);
 
   let adminSent = false;
   let adminError = null;

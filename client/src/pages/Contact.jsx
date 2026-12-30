@@ -9,7 +9,6 @@ import {
 
 const contactEmail = 'rhitvikverma.1999@gmail.com';
 const contactPhone = '+91 77109 79446';
-const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent('Enquiry from Lumivista website')}`;
 const apiBaseUrl = String(import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 const contactEndpoint = `${apiBaseUrl}/api/contact`;
 
@@ -37,28 +36,29 @@ export default function Contact() {
     const business = String(data.get('business') || '').trim();
     const email = String(data.get('email') || '').trim();
     const phone = String(data.get('phone') || '').trim();
+    const phoneDigits = phone.replace(/\D/g, '');
     const need = String(data.get('need') || '').trim();
     const description = String(data.get('description') || '').trim();
 
     if (!name) nextErrors.name = 'Please enter your name.';
-    else if (!/^[A-Za-z\u00C0-\u024F\s]+$/.test(name)) nextErrors.name = 'Name can only contain letters and spaces.';
-    else if (name.replace(/\s+/g, '').length < 2) nextErrors.name = 'Please enter at least 2 letters.';
+    else if (!/^[A-Za-z\u00C0-\u024F\s.'-]+$/.test(name)) nextErrors.name = 'Name can only contain letters and spaces.';
+    else if (name.replace(/[^A-Za-z\u00C0-\u024F]/g, '').length < 2) nextErrors.name = 'Please enter at least 2 letters.';
     else if (name.length > 60) nextErrors.name = 'Name must be 60 characters or fewer.';
 
-    if (!business) nextErrors.business = 'Please enter your business / company name.';
-    else if (business.length < 2) nextErrors.business = 'Business name must be at least 2 characters.';
+    if (business && business.length < 2) nextErrors.business = 'Enter at least 2 characters or leave blank.';
     else if (business.length > 100) nextErrors.business = 'Business name must be 100 characters or fewer.';
 
     if (!email) nextErrors.email = 'Please enter your email address.';
     else if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = 'Enter a valid email address.';
 
     if (!phone) nextErrors.phone = 'Please enter your phone number.';
-    else if (!/^\d{10}$/.test(phone)) nextErrors.phone = 'Phone number must be exactly 10 digits.';
+    else if (!/^\+?[\d\s()-]{7,20}$/.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      nextErrors.phone = 'Enter a valid 10-digit phone number.';
+    }
 
     if (!need) nextErrors.need = 'Please choose a service.';
 
-    if (!description) nextErrors.description = 'Please tell us about your project.';
-    else if (description.length > 1000) nextErrors.description = 'Message must be 1000 characters or fewer.';
+    if (description.length > 1000) nextErrors.description = 'Message must be 1000 characters or fewer.';
 
     setErrors(nextErrors);
     setStatus(null);
@@ -172,7 +172,7 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a href={gmailComposeUrl} target="_blank" rel="noopener noreferrer">
+                <a href={`mailto:${contactEmail}`}>
                   <span className="ct-info__icon"><Mail aria-hidden="true" /></span>
                   <span className="ct-info__text"><small>EMAIL US</small><strong>{contactEmail}</strong></span>
                 </a>
@@ -199,42 +199,14 @@ export default function Contact() {
             <div className="ct-field">
               <UserRound aria-hidden="true" />
               <label className="visually-hidden" htmlFor="consultation-name">Your Name</label>
-              <input
-                id="consultation-name"
-                name="name"
-                type="text"
-                placeholder="Your Name"
-                autoComplete="name"
-                minLength={2}
-                maxLength={60}
-                pattern="[A-Za-z\u00C0-\u024F\s]+"
-                required
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'consultation-name-error' : undefined}
-                onChange={(event) => {
-                  event.target.value = event.target.value.replace(/[^A-Za-z\u00C0-\u024F\s]/g, '');
-                  clearError('name');
-                }}
-              />
+              <input id="consultation-name" name="name" placeholder="Your Name" autoComplete="name" minLength={2} maxLength={60} required aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'consultation-name-error' : undefined} onChange={() => clearError('name')} />
               {errors.name && <span className="ct-field__error" id="consultation-name-error" role="alert">{errors.name}</span>}
             </div>
 
             <div className="ct-field">
               <BriefcaseBusiness aria-hidden="true" />
               <label className="visually-hidden" htmlFor="consultation-business">Business / Company Name</label>
-              <input
-                id="consultation-business"
-                name="business"
-                type="text"
-                placeholder="Business / Company Name"
-                autoComplete="organization"
-                minLength={2}
-                maxLength={100}
-                required
-                aria-invalid={Boolean(errors.business)}
-                aria-describedby={errors.business ? 'consultation-business-error' : undefined}
-                onChange={() => clearError('business')}
-              />
+              <input id="consultation-business" name="business" placeholder="Business / Company Name" autoComplete="organization" maxLength={100} aria-invalid={Boolean(errors.business)} aria-describedby={errors.business ? 'consultation-business-error' : undefined} onChange={() => clearError('business')} />
               {errors.business && <span className="ct-field__error" id="consultation-business-error" role="alert">{errors.business}</span>}
             </div>
 
@@ -248,23 +220,7 @@ export default function Contact() {
               <div className="ct-field">
                 <Phone aria-hidden="true" />
                 <label className="visually-hidden" htmlFor="consultation-phone">Phone Number</label>
-                <input
-                  id="consultation-phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  placeholder="Phone Number"
-                  autoComplete="tel"
-                  maxLength={10}
-                  pattern="\d{10}"
-                  required
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? 'consultation-phone-error' : undefined}
-                  onChange={(event) => {
-                    event.target.value = event.target.value.replace(/\D/g, '').slice(0, 10);
-                    clearError('phone');
-                  }}
-                />
+                <input id="consultation-phone" name="phone" type="tel" placeholder="Phone Number" autoComplete="tel" required aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? 'consultation-phone-error' : undefined} onChange={() => clearError('phone')} />
                 {errors.phone && <span className="ct-field__error" id="consultation-phone-error" role="alert">{errors.phone}</span>}
               </div>
             </div>
@@ -284,7 +240,7 @@ export default function Contact() {
 
             <div className="ct-field ct-field--textarea">
               <label className="visually-hidden" htmlFor="consultation-description">Tell us about your project</label>
-              <textarea id="consultation-description" name="description" placeholder="Tell us about your project" rows="3" maxLength={1000} required aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? 'consultation-description-error' : undefined} onChange={() => clearError('description')} />
+              <textarea id="consultation-description" name="description" placeholder="Tell us about your project" rows="3" maxLength={1000} aria-invalid={Boolean(errors.description)} aria-describedby={errors.description ? 'consultation-description-error' : undefined} onChange={() => clearError('description')} />
               {errors.description && <span className="ct-field__error" id="consultation-description-error" role="alert">{errors.description}</span>}
             </div>
 
